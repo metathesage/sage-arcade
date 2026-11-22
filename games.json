@@ -1,0 +1,1750 @@
+{
+  "generated": "2026-11-21 19:13",
+  "games": [
+    {
+      "id": "nulight",
+      "title": "NU LIGHT",
+      "subtitle": "Web Arena Shooter // FINAL",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/NU-LIGHT-DEV/nulightfinal",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "Arena",
+        "4v4"
+      ],
+      "url": "https://nulight-7xg.pages.dev/",
+      "desc": "Celestial 4v4 arena shooter: Search & Destroy with a full buy economy, Slayer, Domination and more; 11 cyber-angel operators, bots or online friends. Live on the web.",
+      "size_bytes": 570090178,
+      "file_count": 3673,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nulight.jpg",
+      "assets": {
+        "models3d": 287,
+        "images": 1440,
+        "audio": 648
+      },
+      "models_detected": [
+        [
+          "Meshy",
+          14
+        ],
+        [
+          "Suno/Udio",
+          5
+        ],
+        [
+          "TripoSR / Tripo3D",
+          2
+        ]
+      ],
+      "api_cost_est": {
+        "low": 147.3,
+        "high": 695.46,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 85,
+        "systems": 80,
+        "content": 85,
+        "polish": 75,
+        "tooling": 70,
+        "overall": 79
+      },
+      "port": 8901
+    },
+    {
+      "id": "nyx",
+      "title": "NYX: CONTINGENCY",
+      "subtitle": "Director's Cut // UE 5.9 WebGPU",
+      "engine": "Unreal Engine 5.9",
+      "path": null,
+      "status": "playable",
+      "kind": "native",
+      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop/PLAY_NYX_DIRECTORS_CUT.bat",
+      "tags": [
+        "Action",
+        "Jam 2026",
+        "Epic MegaJam"
+      ],
+      "desc": "The Epic AI MegaJam 2026 entry. Live on itch.io (v0.17.0). Local Wasm staging was purged for disk space; PLAY opens the Director's Cut build.",
+      "size_bytes": 4354472332,
+      "file_count": 2421,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nyx.jpg",
+      "assets": {
+        "models3d": 30,
+        "images": 368,
+        "audio": 259
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          4
+        ],
+        [
+          "TripoSR / Tripo3D",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 29.31,
+        "high": 123.92,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 80,
+        "systems": 72,
+        "content": 78,
+        "polish": 75,
+        "tooling": 70,
+        "overall": 75
+      }
+    },
+    {
+      "id": "noir-last-stand",
+      "title": "NOIR: LAST STAND",
+      "subtitle": "Waifu Horde Survivor",
+      "engine": "Three.js + esbuild",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/spooky-waifu-laststand",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Horde Survivor",
+        "Waves",
+        "Roguelite"
+      ],
+      "desc": "Brutalist-luxury horde survivor: 8 biomes, shop/augment greed phases, rigged GLB roster, LOS, hazards. Strongest test harness on this PC (~2,900 assertions).",
+      "size_bytes": 441399610,
+      "file_count": 1205,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/noir-last-stand.jpg",
+      "assets": {
+        "models3d": 306,
+        "images": 264,
+        "audio": 136
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          5
+        ]
+      ],
+      "api_cost_est": {
+        "low": 103.88,
+        "high": 509.64,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 88,
+        "systems": 85,
+        "content": 80,
+        "polish": 78,
+        "tooling": 92,
+        "overall": 85
+      },
+      "port": 8902
+    },
+    {
+      "id": "mon-defense",
+      "title": "MON DEFENSE",
+      "subtitle": "Cozy Monster Tower Defense",
+      "engine": "Vanilla JS",
+      "path": null,
+      "status": "playable",
+      "kind": "web-single",
+      "single_file": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/MON FENSE STORY.html",
+      "tags": [
+        "Tower Defense",
+        "Cozy"
+      ],
+      "desc": "Story-mode monster tower defense (6.9 MB self-contained build). Sister builds/iterations: MON FENSE STORY, mon dfns 1, index (3-9).html.",
+      "size_bytes": 7094719,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/mon-defense.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 78,
+        "systems": 62,
+        "content": 75,
+        "polish": 80,
+        "tooling": 55,
+        "overall": 70
+      },
+      "port": 8903
+    },
+    {
+      "id": "zenkai-busters",
+      "title": "ZENKAI BUSTERS",
+      "subtitle": "Isometric Horde Defense",
+      "engine": "Three.js",
+      "path": null,
+      "status": "playable",
+      "kind": "web-single",
+      "single_file": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/DBZFENSE.html",
+      "tags": [
+        "Tower Defense",
+        "Isometric",
+        "Horde"
+      ],
+      "desc": "40 MB self-contained isometric horde-defense build. Source project: isometric-pixel-horde-game/.",
+      "size_bytes": 41761712,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/zenkai-busters.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 72,
+        "systems": 65,
+        "content": 70,
+        "polish": 72,
+        "tooling": 60,
+        "overall": 68
+      },
+      "port": 8904
+    },
+    {
+      "id": "muse-zen-garden",
+      "title": "MUSE ZEN GARDEN",
+      "subtitle": "FPS Match (Lucy)",
+      "engine": "Three.js",
+      "path": null,
+      "status": "playable",
+      "kind": "web-single",
+      "single_file": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/muse-graybox-fps.html",
+      "tags": [
+        "FPS",
+        "Match"
+      ],
+      "desc": "8.8 MB self-contained graybox FPS match with Lucy.",
+      "size_bytes": 9056712,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/muse-zen-garden.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 55,
+        "systems": 40,
+        "content": 35,
+        "polish": 50,
+        "tooling": 40,
+        "overall": 44
+      },
+      "port": 8905
+    },
+    {
+      "id": "ashfall-county",
+      "title": "ASHFALL COUNTY",
+      "subtitle": "YEAR 3000",
+      "engine": "Web",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/ashfall-county",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Open World",
+        "Wasteland"
+      ],
+      "desc": "Year-3000 wasteland outside the dead cities.",
+      "size_bytes": 5139798,
+      "file_count": 57,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/ashfall-county.jpg",
+      "assets": {
+        "models3d": 13,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 3.9,
+        "high": 19.5,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 35,
+        "systems": 28,
+        "content": 30,
+        "polish": 30,
+        "tooling": 25,
+        "overall": 30
+      },
+      "port": 8906
+    },
+    {
+      "id": "ashveil",
+      "title": "ASHVEIL: THE DROWNED REACH",
+      "subtitle": "Mission 01",
+      "engine": "WebGPU",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/sci-fi-webgpu-game-mission/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Sci-Fi",
+        "WebGPU",
+        "Mission"
+      ],
+      "desc": "WebGPU mission build \u2014 Ashveil, the Drowned Reach.",
+      "size_bytes": 1887918,
+      "file_count": 1,
+      "thumb": null,
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 40,
+        "systems": 35,
+        "content": 40,
+        "polish": 45,
+        "tooling": 40,
+        "overall": 40
+      },
+      "port": 8907
+    },
+    {
+      "id": "hexbound",
+      "title": "HEXBOUND // THE LAST COVEN",
+      "subtitle": "Pixel Roguelite",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/threejs-pixel-roguelite-game/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Roguelite",
+        "Pixel"
+      ],
+      "desc": "Pixel-art roguelite, Three.js.",
+      "size_bytes": 844600,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/hexbound.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 45,
+        "systems": 40,
+        "content": 45,
+        "polish": 45,
+        "tooling": 40,
+        "overall": 43
+      },
+      "port": 8908
+    },
+    {
+      "id": "arcana-hollow-vale",
+      "title": "ARCANA: HOLLOW VALE",
+      "subtitle": "Tarot Roguelite",
+      "engine": "Web",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/tarot-wizard-roguelite-adventure/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Roguelite",
+        "Tarot"
+      ],
+      "desc": "Tarot-driven wizard roguelite adventure.",
+      "size_bytes": 2037381,
+      "file_count": 3,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/arcana-hollow-vale.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 2,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.04,
+        "high": 0.26,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 40,
+        "systems": 35,
+        "content": 40,
+        "polish": 40,
+        "tooling": 35,
+        "overall": 38
+      },
+      "port": 8909
+    },
+    {
+      "id": "dead-girl-walking",
+      "title": "DEAD GIRL WALKING",
+      "subtitle": "Outpost 7",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/dead girl walking",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Survival FPS",
+        "Undead"
+      ],
+      "desc": "Waifu-vs-undead round-based survival FPS. Twin copy in zombie-waifu-survival/.",
+      "size_bytes": 29499286,
+      "file_count": 90,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/dead-girl-walking.jpg",
+      "assets": {
+        "models3d": 21,
+        "images": 3,
+        "audio": 6
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 6.66,
+        "high": 32.61,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 62,
+        "systems": 55,
+        "content": 55,
+        "polish": 60,
+        "tooling": 55,
+        "overall": 57
+      },
+      "port": 8910
+    },
+    {
+      "id": "yuuka-arena",
+      "title": "YUUKA ARENA",
+      "subtitle": "Pit FPS",
+      "engine": "React + Three Fiber + TS",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/yuuka-arena-next/dist",
+      "status": "alpha",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "Arena"
+      ],
+      "desc": "Earliest-stage arena scaffold with a committed dist/ build \u2014 playable pit match, very much in progress.",
+      "size_bytes": 1161790,
+      "file_count": 5,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/yuuka-arena.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 44,
+        "systems": 25,
+        "content": 30,
+        "polish": 40,
+        "tooling": 45,
+        "overall": 37
+      },
+      "port": 8911
+    },
+    {
+      "id": "goodneighbor",
+      "title": "GOODNEIGHBOR",
+      "subtitle": "Small Acts. Big Heart.",
+      "engine": "Three.js + TS",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES/city-cleanup-game-development/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Cozy",
+        "3D"
+      ],
+      "desc": "Cozy 3D litter-cleanup sim in Sunnyvale. A quieter kind of hero.",
+      "size_bytes": 2975315,
+      "file_count": 3,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/goodneighbor.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 1,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.02,
+        "high": 0.13,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 70,
+        "systems": 60,
+        "content": 70,
+        "polish": 75,
+        "tooling": 60,
+        "overall": 67
+      },
+      "port": 8912
+    },
+    {
+      "id": "halloween-battle-royale",
+      "title": "HALLOWEEN PROTOCOL",
+      "subtitle": "Battle Royale",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/halloween-battle-royale/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Battle Royale",
+        "Halloween"
+      ],
+      "desc": "Halloween-branded battle royale, Vite + Three.js, committed dist/.",
+      "size_bytes": 51923257,
+      "file_count": 14,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/halloween-battle-royale.jpg",
+      "assets": {
+        "models3d": 7,
+        "images": 0,
+        "audio": 4
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 2.3,
+        "high": 10.98,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 60,
+        "systems": 55,
+        "content": 60,
+        "polish": 60,
+        "tooling": 55,
+        "overall": 58
+      },
+      "port": 8913
+    },
+    {
+      "id": "sakura-protocol",
+      "title": "SAKURA PROTOCOL",
+      "subtitle": "Anime Zombie Operations",
+      "engine": "Phaser 3",
+      "path": "C:\\Users\\young/sakura-protocol",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Zombies",
+        "Ops"
+      ],
+      "desc": "Phaser 3 anime zombie-operations game. CDN Phaser vendored locally so it runs fully offline.",
+      "size_bytes": 12166465,
+      "file_count": 33,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/sakura-protocol.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 8,
+        "audio": 0
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 0.16,
+        "high": 1.04,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 58,
+        "systems": 55,
+        "content": 60,
+        "polish": 60,
+        "tooling": 50,
+        "overall": 57
+      },
+      "port": 8914
+    },
+    {
+      "id": "arena-ixara",
+      "title": "ARENA // IXARA",
+      "subtitle": "Team Deathmatch",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/ARENA-IXARA",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "TDM",
+        "Arena"
+      ],
+      "desc": "Team deathmatch arena. Solo static build works from here; `node server.mjs` adds the match server on :8092.",
+      "size_bytes": 35758848,
+      "file_count": 103,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/arena-ixara.jpg",
+      "assets": {
+        "models3d": 29,
+        "images": 14,
+        "audio": 34
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 10.68,
+        "high": 49.4,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 52,
+        "systems": 55,
+        "content": 45,
+        "polish": 55,
+        "tooling": 45,
+        "overall": 50
+      },
+      "port": 8915
+    },
+    {
+      "id": "simple-dungeon",
+      "title": "SIMPLE DUNGEON CRAWLER",
+      "subtitle": "Reach the Gold",
+      "engine": "Vanilla Canvas",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES/simple-dungeon-game",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Dungeon",
+        "Toy"
+      ],
+      "desc": "161-line finished toy: WASD dungeon, reach the gold square. The 'does the browser work' smoke test.",
+      "size_bytes": 6044,
+      "file_count": 3,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/simple-dungeon.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 55,
+        "systems": 20,
+        "content": 25,
+        "polish": 55,
+        "tooling": 60,
+        "overall": 43
+      },
+      "port": 8916
+    },
+    {
+      "id": "agi-combat-matrix",
+      "title": "AGI COMBAT MATRIX",
+      "subtitle": "25 Fighters Sandbox Arena",
+      "engine": "Web",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/AGI_ARENA",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Arena",
+        "Sandbox",
+        "Fighters"
+      ],
+      "desc": "25-fighter sandbox combat arena with portrait roster.",
+      "size_bytes": 1341499985,
+      "file_count": 3920,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/agi-combat-matrix.jpg",
+      "assets": {
+        "models3d": 367,
+        "images": 2385,
+        "audio": 274
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          7
+        ]
+      ],
+      "api_cost_est": {
+        "low": 171.5,
+        "high": 893.43,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 50,
+        "systems": 45,
+        "content": 60,
+        "polish": 55,
+        "tooling": 40,
+        "overall": 50
+      },
+      "port": 8917
+    },
+    {
+      "id": "waifu-destiny",
+      "title": "WAIFU DESTINY",
+      "subtitle": "Aurelia Firing Range // Alpha",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/waifu-destiny-(4.3)",
+      "status": "alpha",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "Gacha",
+        "Firing Range"
+      ],
+      "desc": "Destiny-lite Aurelia firing range shell (inline JS). Godot 4.3 source alongside; CDN three.js vendored locally for offline play.",
+      "size_bytes": 13007898,
+      "file_count": 38,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/waifu-destiny.jpg",
+      "assets": {
+        "models3d": 4,
+        "images": 7,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 1.34,
+        "high": 6.91,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 68,
+        "systems": 55,
+        "content": 75,
+        "polish": 65,
+        "tooling": 45,
+        "overall": 62
+      },
+      "port": 8918
+    },
+    {
+      "id": "night-plaza",
+      "title": "NU LIGHT: NIGHT PLAZA",
+      "subtitle": "Demo // Archive",
+      "engine": "Web",
+      "path": null,
+      "status": "alpha",
+      "kind": "web-single",
+      "single_file": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/index.html",
+      "tags": [
+        "Demo",
+        "Archive"
+      ],
+      "desc": "Early Night Plaza web demo (SAGEGAMES archive copy).",
+      "size_bytes": 36613,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/night-plaza.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 48,
+        "systems": 30,
+        "content": 35,
+        "polish": 45,
+        "tooling": 30,
+        "overall": 38
+      },
+      "port": 8919
+    },
+    {
+      "id": "nulight-ue5",
+      "title": "NU LIGHT \u2014 REVISION",
+      "subtitle": "UE 5.8 // TDM Lockout Arena",
+      "engine": "Unreal Engine 5.8",
+      "path": null,
+      "status": "playable",
+      "kind": "native",
+      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop/PLAY_NULIGHT_TDM.bat",
+      "tags": [
+        "FPS",
+        "UE5",
+        "TDM"
+      ],
+      "desc": "The UE5 Revision: 4v4 team slayer (Lockout). More modes on Desktop: SKYDECK, LUCY combat, STRIKE mission, campaign M01, main menu \u2014 all UE 5.8 bats.",
+      "size_bytes": 3255983991,
+      "file_count": 4894,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nulight-ue5.jpg",
+      "assets": {
+        "models3d": 5,
+        "images": 80,
+        "audio": 0
+      },
+      "models_detected": [
+        [
+          "TripoSR / Tripo3D",
+          32
+        ],
+        [
+          "Meshy",
+          9
+        ],
+        [
+          "Suno/Udio",
+          9
+        ],
+        [
+          "Hunyuan3D",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 3.1,
+        "high": 17.9,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 55,
+        "systems": 70,
+        "content": 60,
+        "polish": 45,
+        "tooling": 50,
+        "overall": 56
+      }
+    },
+    {
+      "id": "nova-dungeon",
+      "title": "NOVA DUNGEON",
+      "subtitle": "The Dune Tomb // Lost Sector",
+      "engine": "Unreal Engine 5.8",
+      "path": null,
+      "status": "playable",
+      "kind": "native",
+      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/LAUNCH_NOVA_DUNGEON.bat",
+      "tags": [
+        "Dungeon",
+        "UE5"
+      ],
+      "desc": "UE 5.8 dungeon crawler: Lucy & Nova, 1st/3rd-person toggle, Diablo-style inventory.",
+      "size_bytes": 8065894641,
+      "file_count": 4242,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nova-dungeon.jpg",
+      "assets": {
+        "models3d": 162,
+        "images": 200,
+        "audio": 151
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          2
+        ],
+        [
+          "Hunyuan3D",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 60.15,
+        "high": 287.12,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 48,
+        "systems": 45,
+        "content": 50,
+        "polish": 45,
+        "tooling": 40,
+        "overall": 46
+      }
+    },
+    {
+      "id": "duskmourne",
+      "title": "DUSKMOURNE",
+      "subtitle": "Desktop Build",
+      "engine": "Unity 6000",
+      "path": null,
+      "status": "playable",
+      "kind": "native",
+      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\Duskmourne\\Builds\\Duskmourne.exe",
+      "tags": [
+        "Horror",
+        "Unity"
+      ],
+      "desc": "Unity 6000 desktop build (Builds/Duskmourne.exe).",
+      "size_bytes": 1280311193,
+      "file_count": 1147,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/duskmourne.jpg",
+      "assets": {
+        "models3d": 45,
+        "images": 121,
+        "audio": 17
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          11
+        ]
+      ],
+      "api_cost_est": {
+        "low": 16.77,
+        "high": 85.27,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 42,
+        "systems": 40,
+        "content": 45,
+        "polish": 45,
+        "tooling": 40,
+        "overall": 42
+      }
+    },
+    {
+      "id": "apex-waifu-royale",
+      "title": "WAIFU APEX ROYALE",
+      "subtitle": "Desktop Build // Testing Ground",
+      "engine": "Unity",
+      "path": null,
+      "status": "playable",
+      "kind": "native",
+      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\ApexWaifuRoyale.exe",
+      "tags": [
+        "Royale",
+        "Unity"
+      ],
+      "desc": "The big testing-ground BR build (Unity, 111 MB exe, Oct 2026). Source in WAIFU_APEX_ROYALE/.",
+      "size_bytes": 23996674176,
+      "file_count": 20237,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/apex-waifu-royale.jpg",
+      "assets": {
+        "models3d": 1818,
+        "images": 4354,
+        "audio": 1184
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          68
+        ],
+        [
+          "Meshy",
+          46
+        ],
+        [
+          "TripoSR / Tripo3D",
+          10
+        ],
+        [
+          "GPT-Image",
+          1
+        ],
+        [
+          "FLUX",
+          1
+        ],
+        [
+          "Hunyuan3D",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 691.68,
+        "high": 3435.1,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 45,
+        "systems": 60,
+        "content": 60,
+        "polish": 40,
+        "tooling": 45,
+        "overall": 50
+      }
+    },
+    {
+      "id": "projrvsn",
+      "title": "NU LIGHT REDUX",
+      "subtitle": "PROJRVSN // In Development",
+      "engine": "Unreal Engine 5.9",
+      "path": "C:\\Users\\young/PROJRVSN",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "RPG",
+        "Open World",
+        "UE5"
+      ],
+      "desc": "The Redux: open-world cell-shaded action RPG on the Alcyone canon, UE 5.9 C++. Chapter One slice: Dead Field \u2192 Passage \u2192 Alcyone gate.",
+      "size_bytes": 3640986006,
+      "file_count": 1460,
+      "thumb": "C:\\Users\\young/PROJRVSN/docs/shots/br_menu_nulight.png",
+      "assets": {
+        "models3d": 98,
+        "images": 150,
+        "audio": 15
+      },
+      "models_detected": [
+        [
+          "TripoSR / Tripo3D",
+          78
+        ],
+        [
+          "Meshy",
+          52
+        ],
+        [
+          "Suno/Udio",
+          2
+        ],
+        [
+          "Hyper3D Rodin",
+          2
+        ]
+      ],
+      "api_cost_est": {
+        "low": 33.15,
+        "high": 168.3,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 20,
+        "systems": 15,
+        "content": 10,
+        "polish": 15,
+        "tooling": 15,
+        "overall": 15
+      }
+    },
+    {
+      "id": "vanguardshift",
+      "title": "VANGUARDSHIFT",
+      "subtitle": "In Development",
+      "engine": "Unreal Engine",
+      "path": "C:\\Users\\young/VanguardShift",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "UE5"
+      ],
+      "desc": "Active UE project \u2014 specs and loop log in-repo.",
+      "size_bytes": 18878959,
+      "file_count": 119,
+      "thumb": "C:\\Users\\young/VanguardShift/Docs/shot_loop_anchor_cover.png",
+      "assets": {
+        "models3d": 0,
+        "images": 46,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.92,
+        "high": 5.98,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 15,
+        "systems": 10,
+        "content": 10,
+        "polish": 10,
+        "tooling": 10,
+        "overall": 11
+      }
+    },
+    {
+      "id": "sage-strike",
+      "title": "SAGE STRIKE",
+      "subtitle": "Counter-Strike: Source \u2014 Rewritten in Rust",
+      "engine": "Rust",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop/rea\\sage strike\\sage strike",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "FPS",
+        "Rust",
+        "CS"
+      ],
+      "desc": "Ground-up Rust rewrite of CS:S (physics, netcode, HUD). Cargo workspace under rea/sage strike/.",
+      "size_bytes": 123083142,
+      "file_count": 320,
+      "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop/rea\\sage strike\\sage strike/menu.png",
+      "assets": {
+        "models3d": 0,
+        "images": 95,
+        "audio": 0
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 1.9,
+        "high": 12.35,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 25,
+        "systems": 45,
+        "content": 15,
+        "polish": 20,
+        "tooling": 35,
+        "overall": 28
+      }
+    },
+    {
+      "id": "aetherbloom",
+      "title": "AETHERBLOOM",
+      "subtitle": "Viceroy of the Verdant Sea",
+      "engine": "Vanilla JS",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/sophos\\aetherbloom",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Pixel",
+        "Fantasy"
+      ],
+      "desc": "Pixel-art verdant-sea fantasy, vanilla JS (no build step).",
+      "size_bytes": 131077,
+      "file_count": 13,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/aetherbloom.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 75,
+        "systems": 55,
+        "content": 70,
+        "polish": 78,
+        "tooling": 50,
+        "overall": 66
+      },
+      "port": 8920
+    },
+    {
+      "id": "elysium-null-protocol",
+      "title": "ELYSIUM // NULL PROTOCOL",
+      "subtitle": "Waifu Platformer",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/sophos\\waifu-style-platformer-game\\dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Platformer",
+        "Waifu"
+      ],
+      "desc": "Elysium null-protocol waifu platformer; committed dist/.",
+      "size_bytes": 2996630,
+      "file_count": 11,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/elysium-null-protocol.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 10,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.2,
+        "high": 1.3,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 62,
+        "systems": 60,
+        "content": 60,
+        "polish": 65,
+        "tooling": 58,
+        "overall": 61
+      },
+      "port": 8921
+    },
+    {
+      "id": "silent-gardens",
+      "title": "ECHOES OF ELYSIUM",
+      "subtitle": "The Silent Gardens",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/sophos\\pnthrgarden\\dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Story",
+        "Garden",
+        "3D"
+      ],
+      "desc": "Silent Gardens \u2014 an Elysium echo, in Three.js. Committed dist/. (Twin copies: sophos/yooooooo \u2014 same build.)",
+      "size_bytes": 3861424,
+      "file_count": 11,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/silent-gardens.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 10,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.2,
+        "high": 1.3,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 66,
+        "systems": 58,
+        "content": 68,
+        "polish": 70,
+        "tooling": 60,
+        "overall": 64
+      },
+      "port": 8922
+    },
+    {
+      "id": "astraea",
+      "title": "ASTRAEA: AETHER RESISTANCE",
+      "subtitle": "Neo-Imperial Waifu Platformer",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/sophos\\snes-lucy\\dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Platformer",
+        "SNES",
+        "Waifu"
+      ],
+      "desc": "SNES-style waifu platformer, Three.js. Committed dist/.",
+      "size_bytes": 3220077,
+      "file_count": 9,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/astraea.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 8,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.16,
+        "high": 1.04,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 64,
+        "systems": 62,
+        "content": 66,
+        "polish": 68,
+        "tooling": 58,
+        "overall": 64
+      },
+      "port": 8923
+    },
+    {
+      "id": "halo-light",
+      "title": "HALO//LIGHT",
+      "subtitle": "Ringfall Dungeons \u2014 Top-Down Sci-Fi ARPG",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/assets\\BUILDINGS AND PROPS\\sci-fi-top-down-arpg\\dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "ARPG",
+        "Top-Down",
+        "Sci-Fi"
+      ],
+      "desc": "Top-down sci-fi ARPG \u2014 Halo ringfall dungeons. Committed dist/.",
+      "size_bytes": 965670,
+      "file_count": 3,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/halo-light.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 58,
+        "systems": 55,
+        "content": 62,
+        "polish": 60,
+        "tooling": 55,
+        "overall": 58
+      },
+      "port": 8924
+    },
+    {
+      "id": "daybreak-plaza",
+      "title": "NU LIGHT: DAYBREAK PLAZA",
+      "subtitle": "Early Hub Build",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V\\GAMES\\SAGEGAMES/AGI_ARENA\\agi-graybox-demo (1)\\agi-graybox-demo\\daybreak-protocol-demo\\daybreak-plaza-demo",
+      "status": "alpha",
+      "kind": "web",
+      "tags": [
+        "Hub",
+        "Archive",
+        "NU LIGHT"
+      ],
+      "desc": "Early Daybreak Plaza hub build \u2014 an ancestor of Night Plaza. Deep inside a worktree tree (AGI_ARENA/agi-graybox-demo).",
+      "size_bytes": 33780482,
+      "file_count": 3,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/daybreak-plaza.jpg",
+      "assets": {
+        "models3d": 2,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.6,
+        "high": 3.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 40,
+        "systems": 30,
+        "content": 35,
+        "polish": 40,
+        "tooling": 25,
+        "overall": 34
+      },
+      "port": 8925
+    },
+    {
+      "id": "waifu-arena-halo",
+      "title": "WAIFU ARENA // HALO HAVEN",
+      "subtitle": "Tactical PvP",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES/halo-waifu-arena",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "PvP",
+        "Halo"
+      ],
+      "desc": "Tactical Halo-Haven PvP arena. Moved mid-session to GAMES/halo-waifu-arena; Unity WebGL twin below.",
+      "size_bytes": 2506456709,
+      "file_count": 1981,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/waifu-arena-halo.jpg",
+      "assets": {
+        "models3d": 236,
+        "images": 440,
+        "audio": 78
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          8
+        ]
+      ],
+      "api_cost_est": {
+        "low": 83.5,
+        "high": 420.56,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 55,
+        "systems": 50,
+        "content": 55,
+        "polish": 55,
+        "tooling": 45,
+        "overall": 52
+      },
+      "port": 8926
+    },
+    {
+      "id": "waifu-arena-unity",
+      "title": "WAIFU ARENA \u2014 UNITY",
+      "subtitle": "Unity WebGL Build",
+      "engine": "Unity 6000 WebGL",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES/halo-waifu-arena/halo-waifu-unity/Build/WebGL",
+      "status": "alpha",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "Unity",
+        "WebGL"
+      ],
+      "desc": "Committed Unity WebGL build (halo-waifu-unity*/Build/WebGL). Served with gzip content-encoding.",
+      "size_bytes": 117583986,
+      "file_count": 21,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/waifu-arena-unity.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 10,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.2,
+        "high": 1.3,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 45,
+        "systems": 55,
+        "content": 40,
+        "polish": 45,
+        "tooling": 40,
+        "overall": 45
+      },
+      "port": 8927
+    },
+    {
+      "id": "arrakis",
+      "title": "ARRRAKIS: THE SPICE TRIALS",
+      "subtitle": "Arrakis Roguelite FPS",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES/dune-inspired-fps-roguelite/dist",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "FPS",
+        "Roguelite",
+        "Spice"
+      ],
+      "desc": "Dune-inspired Arrakis roguelite FPS. Committed dist/. (Twin 'SPICEBORNE' copy nested inside.)",
+      "size_bytes": 830456,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/arrakis.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 55,
+        "systems": 50,
+        "content": 55,
+        "polish": 55,
+        "tooling": 45,
+        "overall": 52
+      },
+      "port": 8928
+    },
+    {
+      "id": "overwatch",
+      "title": "OVERWATCH",
+      "subtitle": "Tactical Shooter",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\tools\\claude_of_duty\\Claude-of-Duty-main",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "FPS",
+        "Tactical"
+      ],
+      "desc": "Tactical shooter, source only \u2014 needs npm install && npm run build. In WAIFU_APEX_ROYALE/tools/claude_of_duty/.",
+      "size_bytes": 2681107,
+      "file_count": 185,
+      "thumb": null,
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 25,
+        "systems": 40,
+        "content": 30,
+        "polish": 20,
+        "tooling": 20,
+        "overall": 27
+      }
+    },
+    {
+      "id": "fpsdev",
+      "title": "FPS DEV",
+      "subtitle": "UE 5.8 Arena-Shooter Prototype",
+      "engine": "Unreal Engine 5.8",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/Unreal Projects\\fpsDEV",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "FPS",
+        "Arena",
+        "UE5"
+      ],
+      "desc": "UE 5.8 first-person/arena-shooter prototype (Lvl_ArenaShooter).",
+      "size_bytes": 156887601,
+      "file_count": 462,
+      "thumb": null,
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 18,
+        "systems": 15,
+        "content": 15,
+        "polish": 12,
+        "tooling": 12,
+        "overall": 14
+      }
+    },
+    {
+      "id": "tfpfl-viewmodel",
+      "title": "TFPFL",
+      "subtitle": "FPS Viewmodel Demo (UE 5.3)",
+      "engine": "Unreal Engine 5.3",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/FPS_VIEWMODEL_KIT\\FPS UNREAL DEMO\\TFPFL_Example",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "FPS",
+        "Viewmodel",
+        "UE5"
+      ],
+      "desc": "Showcase demo for the FPS viewmodel kit (L_Default_* maps).",
+      "size_bytes": 1008332479,
+      "file_count": 1109,
+      "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/FPS_VIEWMODEL_KIT\\FPS UNREAL DEMO\\TFPFL_Example/Content/Splash/EdSplash.png",
+      "assets": {
+        "models3d": 0,
+        "images": 10,
+        "audio": 275
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 13.95,
+        "high": 34.3,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 22,
+        "systems": 30,
+        "content": 12,
+        "polish": 15,
+        "tooling": 25,
+        "overall": 21
+      }
+    },
+    {
+      "id": "nulight-demo-deadfield",
+      "title": "NU LIGHT DEMO",
+      "subtitle": "The Dead Field Slice",
+      "engine": "Unreal Engine 5.8",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/NU-LIGHT-DEV\\NuLightDemo",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "NU LIGHT",
+        "UE5"
+      ],
+      "desc": "Early UE dead-field slice (Lvl_DeadField) \u2014 the proof of concept the Redux is built from.",
+      "size_bytes": 18510726,
+      "file_count": 133,
+      "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/NU-LIGHT-DEV\\NuLightDemo/verify_shot.png",
+      "assets": {
+        "models3d": 0,
+        "images": 4,
+        "audio": 16
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.88,
+        "high": 2.44,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 30,
+        "systems": 35,
+        "content": 30,
+        "polish": 25,
+        "tooling": 20,
+        "overall": 28
+      }
+    },
+    {
+      "id": "waifu-royale-unreal",
+      "title": "WAIFU ROYALE \u2014 UNREAL",
+      "subtitle": "NuLightBR // Pine Ridge",
+      "engine": "Unreal Engine 5.8",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\WAIFU ROYALE UNREAL",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "Royale",
+        "UE5"
+      ],
+      "desc": "BR in Unreal (NuLightBR.uproject, PineRidge map).",
+      "size_bytes": 965563235,
+      "file_count": 380,
+      "thumb": null,
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 15,
+        "systems": 20,
+        "content": 15,
+        "polish": 12,
+        "tooling": 15,
+        "overall": 15
+      }
+    },
+    {
+      "id": "frontier-survival",
+      "title": "FRONTIER SURVIVAL",
+      "subtitle": "UE 5.8 // Fresh Project",
+      "engine": "Unreal Engine 5.8",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\dev\\frontier-survival",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "Survival",
+        "UE5"
+      ],
+      "desc": "Early survival prototype, no maps yet.",
+      "size_bytes": 132505613,
+      "file_count": 201,
+      "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\dev\\frontier-survival/docs/img/sandbox-window.png",
+      "assets": {
+        "models3d": 0,
+        "images": 1,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.02,
+        "high": 0.13,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 12,
+        "systems": 12,
+        "content": 12,
+        "polish": 10,
+        "tooling": 12,
+        "overall": 12
+      }
+    }
+  ]
+}
