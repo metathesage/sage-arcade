@@ -176,6 +176,12 @@ GAMES = [
          score=(25,45,15,20,35),
          desc="Ground-up Rust rewrite of CS:S (physics, netcode, HUD). Cargo workspace under rea/sage strike/."),
     # ---------- ADDED 2026-11-24 ----------
+    # Frostline: owner approved 2026-11-24 as the one mature (17+) exception to the no-NSFW rule
+    dict(id="frostline", title="FROSTLINE", subtitle="Permafrost // Winter Battle Royale // 17+", engine="Three.js + Vite",
+         path=os.path.join(HOME, r"Documents\Qoder\2026-11-10\5b67797a"), status="playable", kind="web",
+         tags=["Royale","Cel-Shaded","Online","17+"], url="https://frostline.aoxmetatron.workers.dev/",
+         score=(72,75,68,72,70),
+         desc="MATURE 17+. Black, white and hot-pink manga cel battle royale on Sakura Isle: solo vs 32, 12 operators with ability kits, grapple and impulse, storm circle, Duos via 5-letter lobby codes on a Cloudflare Durable Object relay. Live on the web."),
     dict(id="nyx-lush-sector", title="NYX // LUSH SECTOR", subtitle="Jungle Battle Royale", engine="Three.js",
          path=os.path.join(HOME, "NYXJUNGLE3D"), page="br.html", status="playable", kind="web",
          tags=["Royale","Jungle","Cel-Shaded"],

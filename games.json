@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24 19:26",
+  "generated": "2026-11-24 19:32",
   "games": [
     {
       "id": "nulight",
@@ -1187,6 +1187,64 @@
       }
     },
     {
+      "id": "frostline",
+      "title": "FROSTLINE",
+      "subtitle": "Permafrost // Winter Battle Royale // 17+",
+      "engine": "Three.js + Vite",
+      "path": "C:\\Users\\young/Documents\\Qoder\\2026-11-10\\5b67797a",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Royale",
+        "Cel-Shaded",
+        "Online",
+        "17+"
+      ],
+      "url": "https://frostline.aoxmetatron.workers.dev/",
+      "desc": "MATURE 17+. Black, white and hot-pink manga cel battle royale on Sakura Isle: solo vs 32, 12 operators with ability kits, grapple and impulse, storm circle, Duos via 5-letter lobby codes on a Cloudflare Durable Object relay. Live on the web.",
+      "size_bytes": 8032725915,
+      "file_count": 6357,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/frostline.jpg",
+      "assets": {
+        "models3d": 1060,
+        "images": 3979,
+        "audio": 125
+      },
+      "models_detected": [
+        [
+          "Meshy",
+          78
+        ],
+        [
+          "Suno/Udio",
+          13
+        ],
+        [
+          "Hyper3D Rodin",
+          6
+        ],
+        [
+          "TripoSR / Tripo3D",
+          4
+        ]
+      ],
+      "api_cost_est": {
+        "low": 403.83,
+        "high": 2122.27,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 72,
+        "systems": 75,
+        "content": 68,
+        "polish": 72,
+        "tooling": 70,
+        "overall": 71
+      },
+      "port": 8920
+    },
+    {
       "id": "nyx-lush-sector",
       "title": "NYX // LUSH SECTOR",
       "subtitle": "Jungle Battle Royale",
@@ -1233,7 +1291,7 @@
         "tooling": 50,
         "overall": 58
       },
-      "port": 8920
+      "port": 8921
     },
     {
       "id": "aetherbloom",
@@ -1276,7 +1334,7 @@
         "tooling": 50,
         "overall": 66
       },
-      "port": 8921
+      "port": 8922
     },
     {
       "id": "elysium-null-protocol",
@@ -1314,7 +1372,7 @@
         "tooling": 58,
         "overall": 61
       },
-      "port": 8922
+      "port": 8923
     },
     {
       "id": "silent-gardens",
@@ -1353,7 +1411,7 @@
         "tooling": 60,
         "overall": 64
       },
-      "port": 8923
+      "port": 8924
     },
     {
       "id": "astraea",
@@ -1392,7 +1450,7 @@
         "tooling": 58,
         "overall": 64
       },
-      "port": 8924
+      "port": 8925
     },
     {
       "id": "halo-light",
@@ -1431,7 +1489,7 @@
         "tooling": 55,
         "overall": 58
       },
-      "port": 8925
+      "port": 8926
     },
     {
       "id": "daybreak-plaza",
@@ -1470,7 +1528,7 @@
         "tooling": 25,
         "overall": 34
       },
-      "port": 8926
+      "port": 8927
     },
     {
       "id": "waifu-arena-halo",
@@ -1514,7 +1572,7 @@
         "tooling": 45,
         "overall": 52
       },
-      "port": 8927
+      "port": 8928
     },
     {
       "id": "waifu-arena-unity",
@@ -1553,7 +1611,7 @@
         "tooling": 40,
         "overall": 45
       },
-      "port": 8928
+      "port": 8929
     },
     {
       "id": "arrakis",
@@ -1592,7 +1650,7 @@
         "tooling": 45,
         "overall": 52
       },
-      "port": 8929
+      "port": 8930
     },
     {
       "id": "overwatch",
