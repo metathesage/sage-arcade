@@ -193,7 +193,7 @@ class ArcadeHandler(SimpleHTTPRequestHandler):
             if g["kind"] in ("web", "web-single"):
                 try:
                     port = ensure_bay(g)
-                    return self._send_json({"ok": True, "kind": "web", "url": "http://127.1:%d/" % port})
+                    return self._send_json({"ok": True, "kind": "web", "url": "http://127.1:%d/%s" % (port, g.get("page", ""))})
                 except Exception as e:
                     return self._send_json({"ok": False, "error": str(e)}, 500)
             if g["kind"] == "native":

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-21 19:13",
+  "generated": "2026-11-24 19:26",
   "games": [
     {
       "id": "nulight",
@@ -16,12 +16,12 @@
       ],
       "url": "https://nulight-7xg.pages.dev/",
       "desc": "Celestial 4v4 arena shooter: Search & Destroy with a full buy economy, Slayer, Domination and more; 11 cyber-angel operators, bots or online friends. Live on the web.",
-      "size_bytes": 570090178,
-      "file_count": 3673,
+      "size_bytes": 627329236,
+      "file_count": 3807,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nulight.jpg",
       "assets": {
         "models3d": 287,
-        "images": 1440,
+        "images": 1566,
         "audio": 648
       },
       "models_detected": [
@@ -39,8 +39,8 @@
         ]
       ],
       "api_cost_est": {
-        "low": 147.3,
-        "high": 695.46,
+        "low": 149.82,
+        "high": 711.84,
         "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
       },
       "year": "2026",
@@ -116,12 +116,12 @@
         "Roguelite"
       ],
       "desc": "Brutalist-luxury horde survivor: 8 biomes, shop/augment greed phases, rigged GLB roster, LOS, hazards. Strongest test harness on this PC (~2,900 assertions).",
-      "size_bytes": 441399610,
-      "file_count": 1205,
+      "size_bytes": 310948610,
+      "file_count": 1225,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/noir-last-stand.jpg",
       "assets": {
         "models3d": 306,
-        "images": 264,
+        "images": 284,
         "audio": 136
       },
       "models_detected": [
@@ -131,8 +131,8 @@
         ]
       ],
       "api_cost_est": {
-        "low": 103.88,
-        "high": 509.64,
+        "low": 104.28,
+        "high": 512.24,
         "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
       },
       "year": "2026",
@@ -544,18 +544,18 @@
         "Halloween"
       ],
       "desc": "Halloween-branded battle royale, Vite + Three.js, committed dist/.",
-      "size_bytes": 51923257,
-      "file_count": 14,
+      "size_bytes": 5424369,
+      "file_count": 13,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/halloween-battle-royale.jpg",
       "assets": {
-        "models3d": 7,
+        "models3d": 6,
         "images": 0,
         "audio": 4
       },
       "models_detected": [],
       "api_cost_est": {
-        "low": 2.3,
-        "high": 10.98,
+        "low": 2.0,
+        "high": 9.48,
         "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
       },
       "year": "2026",
@@ -707,11 +707,11 @@
         "Fighters"
       ],
       "desc": "25-fighter sandbox combat arena with portrait roster.",
-      "size_bytes": 1341499985,
-      "file_count": 3920,
+      "size_bytes": 1404882064,
+      "file_count": 3925,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/agi-combat-matrix.jpg",
       "assets": {
-        "models3d": 367,
+        "models3d": 370,
         "images": 2385,
         "audio": 274
       },
@@ -722,8 +722,8 @@
         ]
       ],
       "api_cost_est": {
-        "low": 171.5,
-        "high": 893.43,
+        "low": 172.4,
+        "high": 897.93,
         "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
       },
       "year": "2026",
@@ -821,35 +821,26 @@
       "subtitle": "UE 5.8 // TDM Lockout Arena",
       "engine": "Unreal Engine 5.8",
       "path": null,
-      "status": "playable",
-      "kind": "native",
-      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop/PLAY_NULIGHT_TDM.bat",
+      "status": "archived",
+      "kind": "none",
       "tags": [
         "FPS",
         "UE5",
         "TDM"
       ],
-      "desc": "The UE5 Revision: 4v4 team slayer (Lockout). More modes on Desktop: SKYDECK, LUCY combat, STRIKE mission, campaign M01, main menu \u2014 all UE 5.8 bats.",
-      "size_bytes": 3255983991,
-      "file_count": 4894,
+      "desc": "The UE5 Revision: 4v4 team slayer (Lockout), SKYDECK, LUCY combat, STRIKE mission, campaign M01. ARCHIVED 2026-11-23: the UE 5.8 engine and project tree were removed in the disk cleanup; its systems live on in NU LIGHT REDUX (UE 5.9).",
+      "size_bytes": 81657700,
+      "file_count": 235,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nulight-ue5.jpg",
       "assets": {
-        "models3d": 5,
-        "images": 80,
+        "models3d": 3,
+        "images": 56,
         "audio": 0
       },
       "models_detected": [
         [
-          "TripoSR / Tripo3D",
-          32
-        ],
-        [
-          "Meshy",
-          9
-        ],
-        [
           "Suno/Udio",
-          9
+          2
         ],
         [
           "Hunyuan3D",
@@ -857,8 +848,8 @@
         ]
       ],
       "api_cost_est": {
-        "low": 3.1,
-        "high": 17.9,
+        "low": 2.02,
+        "high": 11.78,
         "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
       },
       "year": "2026",
@@ -877,16 +868,15 @@
       "subtitle": "The Dune Tomb // Lost Sector",
       "engine": "Unreal Engine 5.8",
       "path": null,
-      "status": "playable",
-      "kind": "native",
-      "launch": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/LAUNCH_NOVA_DUNGEON.bat",
+      "status": "archived",
+      "kind": "none",
       "tags": [
         "Dungeon",
         "UE5"
       ],
-      "desc": "UE 5.8 dungeon crawler: Lucy & Nova, 1st/3rd-person toggle, Diablo-style inventory.",
-      "size_bytes": 8065894641,
-      "file_count": 4242,
+      "desc": "UE 5.8 dungeon crawler: Lucy & Nova, 1st/3rd-person toggle, Diablo-style inventory. ARCHIVED: project kept, but UE 5.8 was removed 2026-11-23 \u2014 needs a 5.9 port to run again.",
+      "size_bytes": 8062152663,
+      "file_count": 4240,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nova-dungeon.jpg",
       "assets": {
         "models3d": 162,
@@ -975,8 +965,8 @@
         "Unity"
       ],
       "desc": "The big testing-ground BR build (Unity, 111 MB exe, Oct 2026). Source in WAIFU_APEX_ROYALE/.",
-      "size_bytes": 23996674176,
-      "file_count": 20237,
+      "size_bytes": 23992932198,
+      "file_count": 20235,
       "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/apex-waifu-royale.jpg",
       "assets": {
         "models3d": 1818,
@@ -1116,6 +1106,44 @@
       }
     },
     {
+      "id": "taygeta",
+      "title": "TAYGETA",
+      "subtitle": "UE 5.9 // Third-Person Arena",
+      "engine": "Unreal Engine 5.9",
+      "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/GAMES\\TAYGETA",
+      "status": "indev",
+      "kind": "none",
+      "tags": [
+        "Shooter",
+        "Third-Person",
+        "UE5"
+      ],
+      "desc": "UE 5.9 C++ arena project named for the Pleiades sister: over-the-shoulder third-person mode, operator as a live body, bots with hit reactions, headless test tools.",
+      "size_bytes": 179658177,
+      "file_count": 621,
+      "thumb": null,
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 30,
+        "systems": 40,
+        "content": 25,
+        "polish": 25,
+        "tooling": 35,
+        "overall": 31
+      }
+    },
+    {
       "id": "sage-strike",
       "title": "SAGE STRIKE",
       "subtitle": "Counter-Strike: Source \u2014 Rewritten in Rust",
@@ -1159,6 +1187,55 @@
       }
     },
     {
+      "id": "nyx-lush-sector",
+      "title": "NYX // LUSH SECTOR",
+      "subtitle": "Jungle Battle Royale",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/NYXJUNGLE3D",
+      "page": "br.html",
+      "status": "playable",
+      "kind": "web",
+      "tags": [
+        "Royale",
+        "Jungle",
+        "Cel-Shaded"
+      ],
+      "desc": "Lush futuristic jungle mini-BR: lobby, bus, skydive, POI bunkers with beacons, ping system, killcam, cel-shaded CC0 Poly Haven world, 8 bots, controller support.",
+      "size_bytes": 725146479,
+      "file_count": 448,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nyx-lush-sector.jpg",
+      "assets": {
+        "models3d": 54,
+        "images": 4,
+        "audio": 359
+      },
+      "models_detected": [
+        [
+          "Suno/Udio",
+          1
+        ],
+        [
+          "Meshy",
+          1
+        ]
+      ],
+      "api_cost_est": {
+        "low": 34.23,
+        "high": 124.6,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 62,
+        "systems": 60,
+        "content": 58,
+        "polish": 60,
+        "tooling": 50,
+        "overall": 58
+      },
+      "port": 8920
+    },
+    {
       "id": "aetherbloom",
       "title": "AETHERBLOOM",
       "subtitle": "Viceroy of the Verdant Sea",
@@ -1199,7 +1276,7 @@
         "tooling": 50,
         "overall": 66
       },
-      "port": 8920
+      "port": 8921
     },
     {
       "id": "elysium-null-protocol",
@@ -1237,7 +1314,7 @@
         "tooling": 58,
         "overall": 61
       },
-      "port": 8921
+      "port": 8922
     },
     {
       "id": "silent-gardens",
@@ -1276,7 +1353,7 @@
         "tooling": 60,
         "overall": 64
       },
-      "port": 8922
+      "port": 8923
     },
     {
       "id": "astraea",
@@ -1315,7 +1392,7 @@
         "tooling": 58,
         "overall": 64
       },
-      "port": 8923
+      "port": 8924
     },
     {
       "id": "halo-light",
@@ -1354,7 +1431,7 @@
         "tooling": 55,
         "overall": 58
       },
-      "port": 8924
+      "port": 8925
     },
     {
       "id": "daybreak-plaza",
@@ -1393,7 +1470,7 @@
         "tooling": 25,
         "overall": 34
       },
-      "port": 8925
+      "port": 8926
     },
     {
       "id": "waifu-arena-halo",
@@ -1437,7 +1514,7 @@
         "tooling": 45,
         "overall": 52
       },
-      "port": 8926
+      "port": 8927
     },
     {
       "id": "waifu-arena-unity",
@@ -1476,7 +1553,7 @@
         "tooling": 40,
         "overall": 45
       },
-      "port": 8927
+      "port": 8928
     },
     {
       "id": "arrakis",
@@ -1515,7 +1592,7 @@
         "tooling": 45,
         "overall": 52
       },
-      "port": 8928
+      "port": 8929
     },
     {
       "id": "overwatch",
@@ -1565,14 +1642,14 @@
       "subtitle": "UE 5.8 Arena-Shooter Prototype",
       "engine": "Unreal Engine 5.8",
       "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/Unreal Projects\\fpsDEV",
-      "status": "indev",
+      "status": "archived",
       "kind": "none",
       "tags": [
         "FPS",
         "Arena",
         "UE5"
       ],
-      "desc": "UE 5.8 first-person/arena-shooter prototype (Lvl_ArenaShooter).",
+      "desc": "UE 5.8 first-person/arena-shooter prototype (Lvl_ArenaShooter). Dormant: UE 5.8 removed 2026-11-23.",
       "size_bytes": 156887601,
       "file_count": 462,
       "thumb": null,
@@ -1641,13 +1718,13 @@
       "subtitle": "The Dead Field Slice",
       "engine": "Unreal Engine 5.8",
       "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/NU-LIGHT-DEV\\NuLightDemo",
-      "status": "indev",
+      "status": "archived",
       "kind": "none",
       "tags": [
         "NU LIGHT",
         "UE5"
       ],
-      "desc": "Early UE dead-field slice (Lvl_DeadField) \u2014 the proof of concept the Redux is built from.",
+      "desc": "Early UE dead-field slice (Lvl_DeadField) \u2014 the proof of concept the Redux is built from. Dormant: UE 5.8 removed 2026-11-23.",
       "size_bytes": 18510726,
       "file_count": 133,
       "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/NU-LIGHT-DEV\\NuLightDemo/verify_shot.png",
@@ -1678,13 +1755,13 @@
       "subtitle": "NuLightBR // Pine Ridge",
       "engine": "Unreal Engine 5.8",
       "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\WAIFU ROYALE UNREAL",
-      "status": "indev",
+      "status": "archived",
       "kind": "none",
       "tags": [
         "Royale",
         "UE5"
       ],
-      "desc": "BR in Unreal (NuLightBR.uproject, PineRidge map).",
+      "desc": "BR in Unreal (NuLightBR.uproject, PineRidge map). Dormant: UE 5.8 removed 2026-11-23.",
       "size_bytes": 965563235,
       "file_count": 380,
       "thumb": null,
@@ -1715,13 +1792,13 @@
       "subtitle": "UE 5.8 // Fresh Project",
       "engine": "Unreal Engine 5.8",
       "path": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\dev\\frontier-survival",
-      "status": "indev",
+      "status": "archived",
       "kind": "none",
       "tags": [
         "Survival",
         "UE5"
       ],
-      "desc": "Early survival prototype, no maps yet.",
+      "desc": "Early survival prototype, no maps yet. Dormant: UE 5.8 removed 2026-11-23.",
       "size_bytes": 132505613,
       "file_count": 201,
       "thumb": "C:\\Users\\young/OneDrive\\Documents\\Desktop\\GAME D3V/WAIFU_APEX_ROYALE\\dev\\frontier-survival/docs/img/sandbox-window.png",
