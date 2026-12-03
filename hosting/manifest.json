@@ -27,7 +27,10 @@
     "url": "https://sage-dead-girl-walking.aoxmetatron.workers.dev/"
   },
   "yuuka-arena": {
-    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/"
+    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/",
+    "files": 5,
+    "bytes": 1161810,
+    "compressedBytes": 1161810
   },
   "goodneighbor": {
     "url": "https://sage-goodneighbor.aoxmetatron.workers.dev/"
@@ -81,13 +84,13 @@
     "url": "https://sage-daybreak-plaza.aoxmetatron.workers.dev/"
   },
   "waifu-arena-halo": {
-    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/"
+    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/",
+    "files": 419,
+    "bytes": 2014297871,
+    "compressedBytes": 1056648856
   },
   "waifu-arena-unity": {
-    "url": "https://sage-waifu-arena-unity.aoxmetatron.workers.dev/",
-    "files": 20,
-    "bytes": 117584112,
-    "compressedBytes": 10432989
+    "url": "https://sage-waifu-arena-unity.aoxmetatron.workers.dev/"
   },
   "arrakis": {
     "url": "https://sage-arrakis.aoxmetatron.workers.dev/"

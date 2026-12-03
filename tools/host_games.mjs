@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
@@ -33,6 +33,59 @@ function copyFiltered(source, destination) {
     } else {
       cpSync(input, output);
     }
+  }
+}
+
+// Games that import straight from /node_modules (unbundled demos) need those packages staged with them.
+// Only packages actually referenced by the staged html/js/css are copied; three's heavyweight
+// examples trees (nodes, webgpu) are pruned since no staged game imports them.
+function stageNodeModules(source, destination) {
+  const packages = new Set();
+  const scan = (directory) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) { if (!skipDirs.has(entry.name)) scan(file); continue; }
+      if (!/\.(?:html?|js|mjs|css)$/i.test(entry.name) || statSync(file).size > 4 * 1024 * 1024) continue;
+      for (const match of readFileSync(file, 'utf8').matchAll(/node_modules\/((?:@[\w.-]+\/)?[\w.-]+)/g)) packages.add(match[1]);
+    }
+  };
+  scan(destination);
+  const modules = path.join(source, 'node_modules');
+  if (!packages.size || !existsSync(modules)) return;
+  for (const name of packages) {
+    const from = path.join(modules, name), to = path.join(destination, 'node_modules', name);
+    if (!existsSync(from)) { console.log(`  node_modules/${name}: referenced but not installed`); continue; }
+    mkdirSync(to, { recursive: true });
+    copyFiltered(from, to);
+    for (const heavy of ['examples/jsm/nodes', 'examples/jsm/webgpu']) rmSync(path.join(to, heavy), { recursive: true, force: true });
+    console.log(`  staged node_modules/${name}`);
+  }
+}
+
+// Windows dev serves case-insensitively; a Worker does not. Games that ship an
+// "Assets" tree but request "./assets/..." 404 in production, so align the casing.
+function fixAssetCase(destination) {
+  const upper = path.join(destination, 'Assets');
+  if (!existsSync(upper)) return;
+  const requestsLower = (() => {
+    let found = false;
+    const scan = (directory) => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        if (found) return;
+        const file = path.join(directory, entry.name);
+        if (entry.isDirectory()) { if (entry.name !== 'Assets') scan(file); continue; }
+        if (/\.(?:html?|js|mjs)$/i.test(entry.name) && statSync(file).size < 4 * 1024 * 1024 && /["'`]\.?\/?assets\//.test(readFileSync(file, 'utf8'))) found = true;
+      }
+    };
+    scan(destination);
+    return found;
+  })();
+  if (!requestsLower) return;
+  renameSync(upper, path.join(destination, 'assets'));
+  for (const name of readdirSync(path.join(destination, 'assets'), { withFileTypes: true })) {
+    if (!name.isDirectory()) continue;
+    const lower = name.name.toLowerCase();
+    if (lower !== name.name && !existsSync(path.join(destination, 'assets', lower))) renameSync(path.join(destination, 'assets', name.name), path.join(destination, 'assets', lower));
   }
 }
 
@@ -110,7 +163,10 @@ function prepare(game) {
   if (game.single_file) {
     cpSync(game.single_file, path.join(destination, 'index.html'));
   } else {
-    copyFiltered(sourceFor(game), destination);
+    const source = sourceFor(game);
+    copyFiltered(source, destination);
+    fixAssetCase(destination);
+    stageNodeModules(source, destination);
   }
 
   const files = [];

@@ -80,20 +80,6 @@
     "pass": true
   },
   {
-    "id": "yuuka-arena",
-    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/",
-    "title": "Yuuka Arena — Pit FPS",
-    "canvas": 1,
-    "textLength": 122,
-    "errors": [
-      "Cannot read properties of null (reading 'consumeMouse')",
-      "Cannot read properties of null (reading 'consumeMouse')",
-      "Cannot read properties of null (reading 'consumeMouse')"
-    ],
-    "failed": [],
-    "pass": false
-  },
-  {
     "id": "goodneighbor",
     "url": "https://sage-goodneighbor.aoxmetatron.workers.dev/",
     "title": "Goodneighbor - Small Acts. Big Heart.",
@@ -114,41 +100,6 @@
     "pass": true
   },
   {
-    "id": "arena-ixara",
-    "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/",
-    "title": "ARENA // IXARA — Team Deathmatch",
-    "canvas": 1,
-    "textLength": 356,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/examples/jsm/postprocessing/RenderPass.js",
-        "status": 404
-      },
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/build/three.module.js",
-        "status": 404
-      },
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/examples/jsm/loaders/HDRLoader.js",
-        "status": 404
-      },
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/examples/jsm/postprocessing/EffectComposer.js",
-        "status": 404
-      },
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js",
-        "status": 404
-      },
-      {
-        "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/node_modules/three/examples/jsm/postprocessing/OutputPass.js",
-        "status": 404
-      }
-    ],
-    "pass": false
-  },
-  {
     "id": "simple-dungeon",
     "url": "https://sage-simple-dungeon.aoxmetatron.workers.dev/",
     "title": "Simple Dungeon Crawler",
@@ -157,40 +108,6 @@
     "errors": [],
     "failed": [],
     "pass": true
-  },
-  {
-    "id": "agi-combat-matrix",
-    "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev/",
-    "title": "AGI COMBAT MATRIX — 25 Fighters Sandbox Arena",
-    "canvas": 1,
-    "textLength": 1241,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev/characters/thief/thief_anim.png",
-        "status": 404
-      },
-      {
-        "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev/characters/citlali.glb",
-        "status": 404
-      }
-    ],
-    "pass": false
-  },
-  {
-    "id": "waifu-destiny",
-    "url": "https://sage-waifu-destiny.aoxmetatron.workers.dev/",
-    "title": "WAIFU DESTINY: Aurelia Firing Range",
-    "canvas": 1,
-    "textLength": 527,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-waifu-destiny.aoxmetatron.workers.dev/assets/models/lucy_wuthering_waves.glb",
-        "status": 404
-      }
-    ],
-    "pass": false
   },
   {
     "id": "night-plaza",
@@ -233,21 +150,6 @@
     "pass": true
   },
   {
-    "id": "aetherbloom",
-    "url": "https://sage-aetherbloom.aoxmetatron.workers.dev/",
-    "title": "AETHERBLOOM ▚ VICEROY OF THE VERDANT SEA",
-    "canvas": 1,
-    "textLength": 305,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-aetherbloom.aoxmetatron.workers.dev/assets/heroine.png",
-        "status": 404
-      }
-    ],
-    "pass": false
-  },
-  {
     "id": "elysium-null-protocol",
     "url": "https://sage-elysium-null-protocol.aoxmetatron.workers.dev/",
     "title": "ELYSIUM // NULL PROTOCOL",
@@ -268,21 +170,6 @@
     "pass": true
   },
   {
-    "id": "astraea",
-    "url": "https://sage-astraea.aoxmetatron.workers.dev/",
-    "title": "ASTRAEA: Aether Resistance — Neo-Imperial Waifu Platformer",
-    "canvas": 0,
-    "textLength": 1366,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-astraea.aoxmetatron.workers.dev/public/images/elysia_hero.jpg",
-        "status": 404
-      }
-    ],
-    "pass": false
-  },
-  {
     "id": "halo-light",
     "url": "https://sage-halo-light.aoxmetatron.workers.dev/",
     "title": "HALO//LIGHT — Ringfall Dungeons · Top-Down Sci-Fi ARPG",
@@ -301,21 +188,6 @@
     "errors": [],
     "failed": [],
     "pass": true
-  },
-  {
-    "id": "waifu-arena-halo",
-    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/",
-    "title": "WAIFU ARENA // Halo Haven PvP",
-    "canvas": 0,
-    "textLength": 962,
-    "errors": [],
-    "failed": [
-      {
-        "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/vendor/three/build/three.module.js",
-        "status": 404
-      }
-    ],
-    "pass": false
   },
   {
     "id": "arrakis",
@@ -353,6 +225,76 @@
     "title": "NOIR HALO b39",
     "canvas": 1,
     "textLength": 359,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "arena-ixara",
+    "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/",
+    "title": "ARENA // IXARA — Team Deathmatch",
+    "canvas": 1,
+    "textLength": 356,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "agi-combat-matrix",
+    "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev/",
+    "title": "AGI COMBAT MATRIX — 25 Fighters Sandbox Arena",
+    "canvas": 1,
+    "textLength": 1236,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "waifu-destiny",
+    "url": "https://sage-waifu-destiny.aoxmetatron.workers.dev/",
+    "title": "WAIFU DESTINY: Aurelia Firing Range",
+    "canvas": 1,
+    "textLength": 527,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "aetherbloom",
+    "url": "https://sage-aetherbloom.aoxmetatron.workers.dev/",
+    "title": "AETHERBLOOM ▚ VICEROY OF THE VERDANT SEA",
+    "canvas": 1,
+    "textLength": 305,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "astraea",
+    "url": "https://sage-astraea.aoxmetatron.workers.dev/",
+    "title": "ASTRAEA: Aether Resistance — Neo-Imperial Waifu Platformer",
+    "canvas": 0,
+    "textLength": 1366,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "yuuka-arena",
+    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/",
+    "title": "Yuuka Arena — Pit FPS",
+    "canvas": 1,
+    "textLength": 122,
+    "errors": [],
+    "failed": [],
+    "pass": true
+  },
+  {
+    "id": "waifu-arena-halo",
+    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/",
+    "title": "WAIFU ARENA // Halo Haven PvP",
+    "canvas": 1,
+    "textLength": 970,
     "errors": [],
     "failed": [],
     "pass": true
