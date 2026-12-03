@@ -16,12 +16,20 @@ const copy = (src, dst) => {
 copy(path.join(root, 'web'), out);
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'games.json'), 'utf8'));
 const list = Array.isArray(cat) ? cat : cat.games || [];
+const hosted = fs.existsSync(path.join(root, 'hosting', 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'hosting', 'manifest.json'), 'utf8')) : {};
+// headless verification (tools/verify_games.mjs): a deploy that does not actually run is not playable — details only
+const verify = {};
+if (fs.existsSync(path.join(root, 'hosting', 'verification.json'))) {
+  for (const v of JSON.parse(fs.readFileSync(path.join(root, 'hosting', 'verification.json'), 'utf8'))) verify[v.id] = v;
+}
 // thumbs: the local server reads g.thumb (an absolute path); the public build ships only a flag and a /thumb/<id> rewrite
 const rewrites = [];
 const clean = list.map(({ path: _p, port: _q, launch: _l, single_file: _s, thumb, ...g }) => {
   let has = false;
   if (thumb) { const base = String(thumb).split(/[\\/]/).pop(); if (fs.existsSync(path.join(out, 'thumbs', base))) { rewrites.push(`/thumb/${g.id} /thumbs/${base} 200`); has = true; } }
-  return { ...g, thumb: has };
+  let url = hosted[g.id]?.url || g.url;
+  if (url && verify[g.id] && !verify[g.id].pass) url = undefined;   // verified broken: link to project details instead
+  return { ...g, url, thumb: has };
 });
 fs.writeFileSync(path.join(out, '_redirects'), rewrites.join('\n') + '\n');
 const body = Array.isArray(cat) ? { games: clean } : { ...cat, games: clean };

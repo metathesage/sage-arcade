@@ -1,0 +1,15 @@
+node_modules/
+.cloudflare/
+_bak/
+qa/
+*.log
+
+# staged game upload trees (GBs); keep only the state files
+hosting/*
+!hosting/manifest.json
+!hosting/verification.json
+!hosting/results.json
+
+# agent artifact junk
+{
+game.kind.startsWith('web')

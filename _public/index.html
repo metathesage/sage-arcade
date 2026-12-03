@@ -4,60 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>Sage Arcade</title>
-<meta name="description" content="Every game Sage ever made, in one art-deco arcade cabinet: web, Unreal, Unity and Rust. Browse the library on the screen and coin in to play.">
+<meta name="description" content="The best of Sage's games in one arcade cabinet. Step inside, pick a game, press play.">
 <meta property="og:title" content="Sage Arcade">
-<meta property="og:description" content="Every game Sage ever made, in one art-deco arcade cabinet.">
-<meta property="og:image" content="assets/cabinet.jpg">
-<link rel="icon" type="image/jpeg" href="assets/cabinet.jpg">
+<meta property="og:description" content="The best of Sage's games in one arcade cabinet. Step inside, pick a game, press play.">
+<meta property="og:image" content="thumb/nulight">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%235ee7ff'/%3E%3Cstop offset='.5' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%23ff5fd2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Marcellus+SC&display=swap">
-<link rel="stylesheet" href="cabinet/cabinet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="arcade/arcade.css">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
 </head>
 <body>
 <div id="stage" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
 
-<header class="chrome">
-  <a class="mark" href="./" aria-label="Sage Arcade home">Sage <span>Arcade</span></a>
-  <nav>
-    <button id="sound" type="button" aria-pressed="false">Sound off</button>
-    <a href="classic.html">Classic view</a>
-  </nav>
-</header>
-
-<div id="loader" role="status">
-  <div class="ld-mark">Sage Arcade</div>
-  <div class="ld-bar"><i></i></div>
-  <div class="ld-text">Warming the tubes</div>
-</div>
-
-<p id="hint">Drag the joystick, use the arrow keys, or touch the glass. <b>Coin slot</b> plays.</p>
-
-<div id="pad" aria-hidden="true">
-  <div class="dpad">
-    <button data-act="up" class="u" tabindex="-1">▲</button>
-    <button data-act="left" class="l" tabindex="-1">◀</button>
-    <button data-act="right" class="r" tabindex="-1">▶</button>
-    <button data-act="down" class="d" tabindex="-1">▼</button>
-  </div>
-  <button data-act="coin" class="coin" tabindex="-1">Coin</button>
-  <div class="ab">
-    <button data-act="B" class="b" tabindex="-1">B</button>
-    <button data-act="A" class="a" tabindex="-1">A</button>
+<div id="landing">
+  <header class="l-bar">
+    <span class="l-brand"><span class="brand-dot"></span>Sage Arcade</span>
+    <button id="music" type="button" class="tool" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+  </header>
+  <div class="l-fallback" aria-hidden="true"><h1>Sage Arcade</h1></div>
+  <div class="l-cta">
+    <button id="enter" type="button" class="btn primary big"><span>Enter the arcade</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="l-hint">Or press start, hit the coin slot, or touch the screen.</p>
+    <p class="ld-text" role="status"></p>
   </div>
 </div>
 
-<main id="library">
-  <h1>Sage Arcade</h1>
-  <p class="lib-lede">Every game Sage ever made: web, Unreal, Unity and Rust. Games with a public build can be played online.</p>
-  <ol id="lib-list"></ol>
-</main>
-<div id="live" class="sr-only" aria-live="polite"></div>
-<noscript><style>#loader,#hint,#pad{display:none}#library{position:static;clip:auto;width:auto;height:auto;overflow:visible}</style></noscript>
-<script type="module" src="cabinet/main.js"></script>
+<div id="app" hidden></div>
+
+<section id="library" class="sr-only" aria-label="All games"><h2>All games</h2><ul id="lib-list"></ul></section>
+<noscript><style>#landing,#stage{display:none}#library{position:static;width:auto;height:auto;clip:auto;padding:24px}</style></noscript>
+<script type="module" src="arcade/main.js"></script>
 </body>
 </html>

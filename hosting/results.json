@@ -1,0 +1,176 @@
+{
+  "mon-defense": {
+    "worker": "sage-mon-defense",
+    "url": "https://sage-mon-defense.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "zenkai-busters": {
+    "worker": "sage-zenkai-busters",
+    "url": "https://sage-zenkai-busters.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "muse-zen-garden": {
+    "worker": "sage-muse-zen-garden",
+    "url": "https://sage-muse-zen-garden.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "ashfall-county": {
+    "worker": "sage-ashfall-county",
+    "url": "https://sage-ashfall-county.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "ashveil": {
+    "worker": "sage-ashveil",
+    "url": "https://sage-ashveil.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "hexbound": {
+    "worker": "sage-hexbound",
+    "url": "https://sage-hexbound.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "arcana-hollow-vale": {
+    "worker": "sage-arcana-hollow-vale",
+    "url": "https://sage-arcana-hollow-vale.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "dead-girl-walking": {
+    "worker": "sage-dead-girl-walking",
+    "url": "https://sage-dead-girl-walking.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "yuuka-arena": {
+    "worker": "sage-yuuka-arena",
+    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "goodneighbor": {
+    "worker": "sage-goodneighbor",
+    "url": "https://sage-goodneighbor.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "halloween-battle-royale": {
+    "worker": "sage-halloween-battle-royale",
+    "url": "https://sage-halloween-battle-royale.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "sakura-protocol": {
+    "worker": "sage-sakura-protocol",
+    "url": "https://sage-sakura-protocol.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "arena-ixara": {
+    "worker": "sage-arena-ixara",
+    "url": "https://sage-arena-ixara.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "simple-dungeon": {
+    "worker": "sage-simple-dungeon",
+    "url": "https://sage-simple-dungeon.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "agi-combat-matrix": {
+    "worker": "sage-agi-combat-matrix",
+    "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "waifu-destiny": {
+    "worker": "sage-waifu-destiny",
+    "url": "https://sage-waifu-destiny.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "night-plaza": {
+    "worker": "sage-night-plaza",
+    "url": "https://sage-night-plaza.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "aetherveil": {
+    "worker": "sage-aetherveil",
+    "url": "https://sage-aetherveil.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "project-void": {
+    "worker": "sage-project-void",
+    "url": "https://sage-project-void.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "nyx-lush-sector": {
+    "worker": "sage-nyx-lush-sector",
+    "url": "https://sage-nyx-lush-sector.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "aetherbloom": {
+    "worker": "sage-aetherbloom",
+    "url": "https://sage-aetherbloom.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "elysium-null-protocol": {
+    "worker": "sage-elysium-null-protocol",
+    "url": "https://sage-elysium-null-protocol.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "silent-gardens": {
+    "worker": "sage-silent-gardens",
+    "url": "https://sage-silent-gardens.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "astraea": {
+    "worker": "sage-astraea",
+    "url": "https://sage-astraea.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "halo-light": {
+    "worker": "sage-halo-light",
+    "url": "https://sage-halo-light.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "daybreak-plaza": {
+    "worker": "sage-daybreak-plaza",
+    "url": "https://sage-daybreak-plaza.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "waifu-arena-halo": {
+    "worker": "sage-waifu-arena-halo",
+    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "waifu-arena-unity": {
+    "worker": "sage-waifu-arena-unity",
+    "url": "https://sage-waifu-arena-unity.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "arrakis": {
+    "worker": "sage-arrakis",
+    "url": "https://sage-arrakis.aoxmetatron.workers.dev",
+    "status": "deployed",
+    "httpStatus": 200
+  }
+}

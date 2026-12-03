@@ -1,0 +1,15 @@
+{
+  "name": "sage-arcade",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:public": "node tools/build_public.mjs",
+    "prepare:games": "node tools/host_games.mjs",
+    "deploy:games": "node tools/deploy_games.mjs"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.6",
+    "playwright-core": "^1.65.2",
+    "wrangler": "^4.168.0"
+  }
+}
