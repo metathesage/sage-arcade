@@ -3,6 +3,44 @@
  "source": "metathesage/sage-arcade games.json + hosting/results.json",
  "games": [
   {
+   "id": "nu-light-labs",
+   "title": "NU LIGHT LABS",
+   "sub": "Cel-shaded shooter · v45",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "Shooter",
+    "Campaign",
+    "Horde"
+   ],
+   "desc": "Cel-shaded browser shooter from Nu Light Labs: Host Match, Sidearm Rite, Frostbloom, the Fate Deck, a horde mode, and Moonfall, a six-chapter story campaign with voiced cutscenes.",
+   "url": "games/nu-light-labs/",
+   "score": {
+    "playability": 88,
+    "systems": 84,
+    "content": 82,
+    "polish": 86,
+    "tooling": 80,
+    "overall": 85
+   },
+   "thumb": null,
+   "poster": {
+    "a": "#3fe0c5",
+    "b": "#e6be6a",
+    "c": "#ff5a45",
+    "ink": "#0c1020",
+    "font": "Limelight"
+   },
+   "featured": true,
+   "host": "Sage Arcade",
+   "no": "ALC-000",
+   "models": {
+    "code": "Claude (Claude Duet)",
+    "assets": "Meshy, Tripo"
+   }
+  },
+  {
    "id": "noir-last-stand",
    "title": "NOIR: LAST STAND",
    "sub": "Waifu Horde Survivor",
@@ -24,15 +62,19 @@
     "tooling": 92,
     "overall": 85
    },
-   "thumb": "assets/thumbs/noir-last-stand.webp",
+   "thumb": "assets/covers/noir-last-stand.webp",
    "featured": true,
    "host": "Cloudflare Workers",
-   "no": "ALC-001"
+   "no": "ALC-001",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "nulight",
    "title": "NU LIGHT",
-   "sub": "Web Arena Shooter \u00b7 FINAL",
+   "sub": "Web Arena Shooter · FINAL",
    "engine": "Three.js",
    "status": "playable",
    "cat": "shooter",
@@ -51,15 +93,19 @@
     "tooling": 70,
     "overall": 79
    },
-   "thumb": "assets/thumbs/nulight.webp",
+   "thumb": "assets/covers/nulight.webp",
    "featured": true,
    "host": "Cloudflare Pages",
-   "no": "ALC-002"
+   "no": "ALC-002",
+   "models": {
+    "code": "Claude Code + Codebuff",
+    "assets": "Meshy, Suno/Udio, Tripo"
+   }
   },
   {
    "id": "frostline",
    "title": "FROSTLINE",
-   "sub": "Permafrost \u00b7 Winter Battle Royale \u00b7 17+",
+   "sub": "Permafrost · Winter Battle Royale · 17+",
    "engine": "Three.js + Vite",
    "status": "playable",
    "cat": "royale",
@@ -79,36 +125,14 @@
     "tooling": 70,
     "overall": 71
    },
-   "thumb": "assets/thumbs/frostline.webp",
+   "thumb": "assets/covers/frostline.webp",
    "featured": true,
    "host": "Cloudflare Workers",
-   "no": "ALC-003"
-  },
-  {
-   "id": "mon-defense",
-   "title": "MON DEFENSE",
-   "sub": "Cozy Monster Tower Defense",
-   "engine": "Vanilla JS",
-   "status": "playable",
-   "cat": "defense",
-   "tags": [
-    "Tower Defense",
-    "Cozy"
-   ],
-   "desc": "Story-mode monster tower defense with a cozy heart, packed into one self-contained build.",
-   "url": "https://sage-mon-defense.aoxmetatron.workers.dev/",
-   "score": {
-    "playability": 78,
-    "systems": 62,
-    "content": 75,
-    "polish": 80,
-    "tooling": 55,
-    "overall": 70
-   },
-   "thumb": "assets/thumbs/mon-defense.webp",
-   "featured": true,
-   "host": "Cloudflare Workers",
-   "no": "ALC-004"
+   "no": "ALC-003",
+   "models": {
+    "code": "Claude Code (Qoder IDE)",
+    "assets": "Meshy, Suno/Udio, Rodin, Tripo"
+   }
   },
   {
    "id": "zenkai-busters",
@@ -132,10 +156,44 @@
     "tooling": 60,
     "overall": 68
    },
-   "thumb": "assets/thumbs/zenkai-busters.webp",
+   "thumb": "assets/covers/zenkai-busters.webp",
    "featured": true,
    "host": "Cloudflare Workers",
-   "no": "ALC-005"
+   "no": "ALC-005",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
+  },
+  {
+   "id": "mon-defense",
+   "title": "MON DEFENSE",
+   "sub": "Cozy Monster Tower Defense",
+   "engine": "Vanilla JS",
+   "status": "playable",
+   "cat": "defense",
+   "tags": [
+    "Tower Defense",
+    "Cozy"
+   ],
+   "desc": "Story-mode monster tower defense with a cozy heart, packed into one self-contained build.",
+   "url": "https://sage-mon-defense.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 78,
+    "systems": 62,
+    "content": 75,
+    "polish": 80,
+    "tooling": 55,
+    "overall": 70
+   },
+   "thumb": "assets/covers/mon-defense.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-004",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "goodneighbor",
@@ -158,10 +216,14 @@
     "tooling": 60,
     "overall": 67
    },
-   "thumb": "assets/thumbs/goodneighbor.webp",
-   "featured": true,
+   "thumb": "assets/covers/goodneighbor.webp",
+   "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-006"
+   "no": "ALC-006",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "aetherbloom",
@@ -184,10 +246,14 @@
     "tooling": 50,
     "overall": 66
    },
-   "thumb": "assets/thumbs/aetherbloom.webp",
+   "thumb": "assets/covers/aetherbloom.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-007"
+   "no": "ALC-007",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "silent-gardens",
@@ -211,10 +277,14 @@
     "tooling": 60,
     "overall": 64
    },
-   "thumb": "assets/thumbs/silent-gardens.webp",
+   "thumb": "assets/covers/silent-gardens.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-008"
+   "no": "ALC-008",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "astraea",
@@ -238,15 +308,19 @@
     "tooling": 58,
     "overall": 64
    },
-   "thumb": "assets/thumbs/astraea.webp",
+   "thumb": "assets/covers/astraea.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-009"
+   "no": "ALC-009",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "waifu-destiny",
    "title": "WAIFU DESTINY",
-   "sub": "Aurelia Firing Range \u00b7 Alpha",
+   "sub": "Aurelia Firing Range · Alpha",
    "engine": "Three.js",
    "status": "alpha",
    "cat": "shooter",
@@ -265,10 +339,14 @@
     "tooling": 45,
     "overall": 62
    },
-   "thumb": "assets/thumbs/waifu-destiny.webp",
+   "thumb": "assets/covers/waifu-destiny.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-010"
+   "no": "ALC-010",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "elysium-null-protocol",
@@ -291,10 +369,14 @@
     "tooling": 58,
     "overall": 61
    },
-   "thumb": "assets/thumbs/elysium-null-protocol.webp",
+   "thumb": "assets/covers/elysium-null-protocol.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-011"
+   "no": "ALC-011",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "aetherveil",
@@ -318,10 +400,14 @@
     "tooling": 55,
     "overall": 59
    },
-   "thumb": "assets/thumbs/aetherveil.webp",
+   "thumb": "assets/covers/aetherveil.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-012"
+   "no": "ALC-012",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Hyper3D Rodin"
+   }
   },
   {
    "id": "halloween-battle-royale",
@@ -344,10 +430,14 @@
     "tooling": 55,
     "overall": 58
    },
-   "thumb": "assets/thumbs/halloween-battle-royale.webp",
+   "thumb": "assets/covers/halloween-battle-royale.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-013"
+   "no": "ALC-013",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "nyx-lush-sector",
@@ -371,15 +461,19 @@
     "tooling": 50,
     "overall": 58
    },
-   "thumb": "assets/thumbs/nyx-lush-sector.webp",
+   "thumb": "assets/covers/nyx-lush-sector.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-014"
+   "no": "ALC-014",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio, Meshy"
+   }
   },
   {
    "id": "halo-light",
    "title": "HALO//LIGHT",
-   "sub": "Ringfall Dungeons \u2014 Top-Down Sci-Fi ARPG",
+   "sub": "Ringfall Dungeons — Top-Down Sci-Fi ARPG",
    "engine": "Three.js + Vite",
    "status": "playable",
    "cat": "roguelite",
@@ -398,10 +492,14 @@
     "tooling": 55,
     "overall": 58
    },
-   "thumb": "assets/thumbs/halo-light.webp",
+   "thumb": "assets/covers/halo-light.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-015"
+   "no": "ALC-015",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "dead-girl-walking",
@@ -424,10 +522,14 @@
     "tooling": 55,
     "overall": 57
    },
-   "thumb": "assets/thumbs/dead-girl-walking.webp",
+   "thumb": "assets/covers/dead-girl-walking.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-016"
+   "no": "ALC-016",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "sakura-protocol",
@@ -450,10 +552,14 @@
     "tooling": 50,
     "overall": 57
    },
-   "thumb": "assets/thumbs/sakura-protocol.webp",
+   "thumb": null,
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-017"
+   "no": "ALC-017",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "waifu-arena-halo",
@@ -477,10 +583,14 @@
     "tooling": 45,
     "overall": 52
    },
-   "thumb": "assets/thumbs/waifu-arena-halo.webp",
+   "thumb": "assets/covers/waifu-arena-halo.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-018"
+   "no": "ALC-018",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "project-void",
@@ -504,10 +614,14 @@
     "tooling": 60,
     "overall": 52
    },
-   "thumb": "assets/thumbs/project-void.webp",
+   "thumb": "assets/covers/project-void.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-019"
+   "no": "ALC-019",
+   "models": {
+    "code": "Qoder IDE",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "arrakis",
@@ -531,10 +645,14 @@
     "tooling": 45,
     "overall": 52
    },
-   "thumb": "assets/thumbs/arrakis.webp",
+   "thumb": "assets/covers/arrakis.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-020"
+   "no": "ALC-020",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "arena-ixara",
@@ -557,10 +675,14 @@
     "tooling": 45,
     "overall": 50
    },
-   "thumb": "assets/thumbs/arena-ixara.webp",
+   "thumb": "assets/covers/arena-ixara.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-021"
+   "no": "ALC-021",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "agi-combat-matrix",
@@ -584,14 +706,18 @@
     "tooling": 40,
     "overall": 50
    },
-   "thumb": "assets/thumbs/agi-combat-matrix.webp",
+   "thumb": "assets/covers/agi-combat-matrix.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-022"
+   "no": "ALC-022",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "waifu-arena-unity",
-   "title": "WAIFU ARENA \u2014 UNITY",
+   "title": "WAIFU ARENA — UNITY",
    "sub": "Unity WebGL Build",
    "engine": "Unity 6000 WebGL",
    "status": "alpha",
@@ -611,10 +737,14 @@
     "tooling": 40,
     "overall": 45
    },
-   "thumb": "assets/thumbs/waifu-arena-unity.webp",
+   "thumb": "assets/covers/waifu-arena-unity.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-023"
+   "no": "ALC-023",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "muse-zen-garden",
@@ -637,10 +767,14 @@
     "tooling": 40,
     "overall": 44
    },
-   "thumb": "assets/thumbs/muse-zen-garden.webp",
+   "thumb": "assets/covers/muse-zen-garden.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-024"
+   "no": "ALC-024",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "hexbound",
@@ -663,10 +797,14 @@
     "tooling": 40,
     "overall": 43
    },
-   "thumb": "assets/thumbs/hexbound.webp",
+   "thumb": "assets/covers/hexbound.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-025"
+   "no": "ALC-025",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "simple-dungeon",
@@ -689,10 +827,14 @@
     "tooling": 60,
     "overall": 43
    },
-   "thumb": "assets/thumbs/simple-dungeon.webp",
+   "thumb": "assets/covers/simple-dungeon.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-026"
+   "no": "ALC-026",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "ashveil",
@@ -719,7 +861,11 @@
    "thumb": null,
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-027"
+   "no": "ALC-027",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "arcana-hollow-vale",
@@ -742,15 +888,19 @@
     "tooling": 35,
     "overall": 38
    },
-   "thumb": "assets/thumbs/arcana-hollow-vale.webp",
+   "thumb": "assets/covers/arcana-hollow-vale.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-028"
+   "no": "ALC-028",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "night-plaza",
    "title": "NU LIGHT: NIGHT PLAZA",
-   "sub": "Demo \u00b7 Archive",
+   "sub": "Demo · Archive",
    "engine": "Web",
    "status": "alpha",
    "cat": "archive",
@@ -768,10 +918,14 @@
     "tooling": 30,
     "overall": 38
    },
-   "thumb": "assets/thumbs/night-plaza.webp",
+   "thumb": "assets/covers/night-plaza.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-029"
+   "no": "ALC-029",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "yuuka-arena",
@@ -794,10 +948,14 @@
     "tooling": 45,
     "overall": 37
    },
-   "thumb": "assets/thumbs/yuuka-arena.webp",
+   "thumb": "assets/covers/yuuka-arena.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-030"
+   "no": "ALC-030",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "daybreak-plaza",
@@ -821,10 +979,14 @@
     "tooling": 25,
     "overall": 34
    },
-   "thumb": "assets/thumbs/daybreak-plaza.webp",
+   "thumb": "assets/covers/daybreak-plaza.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-031"
+   "no": "ALC-031",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   },
   {
    "id": "ashfall-county",
@@ -847,10 +1009,14 @@
     "tooling": 25,
     "overall": 30
    },
-   "thumb": "assets/thumbs/ashfall-county.webp",
+   "thumb": "assets/covers/ashfall-county.webp",
    "featured": false,
    "host": "Cloudflare Workers",
-   "no": "ALC-032"
+   "no": "ALC-032",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "None detected"
+   }
   }
  ],
  "workshop": [
@@ -859,28 +1025,33 @@
    "title": "NYX: CONTINGENCY",
    "engine": "Unreal Engine 5",
    "note": "Desktop build. Not on Cloudflare yet.",
-   "thumb": "assets/thumbs/nyx.webp"
-  },
-  {
-   "id": "tl9",
-   "title": "TL-9: TILLY RANGE",
-   "engine": "Three.js",
-   "note": "Jam build for OpenGame. Link goes here once it is live.",
-   "thumb": null
+   "thumb": "assets/covers/nyx.webp",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio, Tripo"
+   }
   },
   {
    "id": "duskmourne",
    "title": "DUSKMOURNE",
    "engine": "Unity 6",
    "note": "Desktop build. Not on Cloudflare yet.",
-   "thumb": "assets/thumbs/duskmourne.webp"
+   "thumb": "assets/covers/duskmourne.webp",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio"
+   }
   },
   {
    "id": "apex-waifu-royale",
    "title": "WAIFU APEX ROYALE",
    "engine": "Unity",
    "note": "Desktop build. Not on Cloudflare yet.",
-   "thumb": "assets/thumbs/apex-waifu-royale.webp"
+   "thumb": "assets/covers/apex-waifu-royale.webp",
+   "models": {
+    "code": "Coding model not logged",
+    "assets": "Suno/Udio, Meshy, Tripo, GPT-Image, FLUX, Hunyuan3D"
+   }
   }
  ]
 }

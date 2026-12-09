@@ -20,6 +20,6 @@ out = (tpl.replace("__DATA__", safe(d)).replace("__JSONLD__", safe(ld)).replace(
 assert "__" not in out.replace("__proto__", ""), [l for l in out.splitlines() if "__" in l][:3]
 (root / "index.html").write_text(out)
 used = {pathlib.Path(x["thumb"]).name for x in G + d["workshop"] if x.get("thumb")}
-for f in (root / "assets/thumbs").iterdir():
+for f in (root / "assets/covers").iterdir():
     if f.name not in used: print("unused thumb:", f.name)
 print("index.html", len(out) // 1024, "KB,", len(G), "games")

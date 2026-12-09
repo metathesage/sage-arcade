@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Crect x='-12' y='-12' width='24' height='24' fill='%2307060d'/%3E%3Cpath d='M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z' fill='%23d9d3ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Lexend+Exa:wght@200;300;400&family=Lexend:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Lexend+Exa:wght@200;300;400&family=Lexend:wght@300;400;500&family=Limelight&display=swap">
 <link rel="preload" as="image" href="assets/alcyone-nebula.webp">
 <script type="application/ld+json">__JSONLD__</script>
 <style>
@@ -258,6 +258,23 @@ footer .ind{justify-content:center}
 .barrow i{height:2px;background:var(--line);position:relative}
 .barrow i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,var(--violet),var(--star));transition:width 1.2s var(--ease)}
 .barrow span{text-align:right;color:var(--star);font-variant-numeric:tabular-nums}
+.poster{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--pa) 38%,transparent),transparent 60%),radial-gradient(60% 50% at 80% 10%,color-mix(in srgb,var(--pc) 26%,transparent),transparent 70%),var(--pi)}
+.poster::before{content:"";position:absolute;left:50%;top:58%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f6f3ea,#bdb7a6 46%,#5b5a66 78%,transparent 80%);box-shadow:0 0 90px -10px var(--pa);opacity:.9;animation:pmoon 18s ease-in-out infinite alternate}
+.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--pb) 14%,transparent) 0 1px,transparent 1px 42px),linear-gradient(180deg,transparent 40%,var(--pi) 92%)}
+.poster b{position:relative;z-index:1;align-self:end;margin-bottom:9%;font:400 clamp(20px,4.2vw,54px)/1 var(--pf,var(--display));letter-spacing:.08em;color:var(--pb);text-shadow:0 0 28px color-mix(in srgb,var(--pb) 60%,transparent),0 2px 0 var(--pi)}
+.poster i{position:absolute;z-index:1;top:8%;left:0;right:0;text-align:center;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.4em;color:var(--pa)}
+.card .poster b{font-size:clamp(16px,1.9vw,26px)}
+@keyframes pmoon{to{translate:-46% -54%;scale:1.06}}
+.by{display:block;margin-top:6px;font:400 10.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--lav)}
+.by em{font-style:normal;color:var(--ink3)}
+.built{margin-top:16px;border:1px solid var(--line);background:var(--glass)}
+.built div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 14px;font:400 11.5px/1.45 var(--mono);color:var(--star)}
+.built div+div{border-top:1px solid var(--line)}
+.built span{color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+@media (hover:hover){.card:hover .shot img.ok{animation:kb 6s var(--ease) forwards}}
+@keyframes kb{0%{transform:scale(1.05)}100%{transform:scale(1.16) translate(-2%,-1.5%)}}
+.slide.on .arch img{animation:kb2 14s ease-in-out 1.4s infinite alternate}
+@keyframes kb2{to{transform:scale(1.09) translate(1.5%,-1%)}}
 .note{margin-top:14px;font:400 11px/1.5 var(--mono);color:var(--ink3)}
 #player .frame{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#000}
 .pbar{display:flex;align-items:center;gap:12px;padding:calc(10px + var(--safe-t)) 14px 10px;background:rgba(9,7,18,.9);border-bottom:1px solid var(--line)}
@@ -456,10 +473,14 @@ addEventListener("scroll", () => $("#bar").classList.toggle("solid", scrollY > 4
 $("#mq").innerHTML = Array(2).fill(G.map(g => `<span>${esc(g.title)}${STAR}</span>`).join("")).join("");
 
 /* ---------- shared bits ---------- */
-const shotHTML = (g, eager) => g.thumb ? `<img src="${esc(g.thumb)}" alt="${esc(g.title)} screenshot" ${eager ? "" : 'loading="lazy"'} decoding="async" width="800" height="450">` : `<div class="tile"><svg viewBox="0 0 100 100"><use href="#cr"/></svg></div>`;
+const POSTER0 = { a: "#7467c4", b: "#f1efff", c: "#bdb5f2", ink: "#0d0a18" };
+const posterHTML = g => { const p = Object.assign({}, POSTER0, g.poster || {}); return `<div class="poster" role="img" aria-label="${esc(g.title)} poster" style="--pa:${p.a};--pb:${p.b};--pc:${p.c};--pi:${p.ink}${p.font ? `;--pf:'${p.font}',serif` : ""}"><i>${esc(g.no)}</i><b>${esc(g.title)}</b></div>` };
+const shotHTML = (g, eager) => g.thumb ? `<img src="${esc(g.thumb)}" alt="${esc(g.title)} screenshot" ${eager ? "" : 'loading="lazy"'} decoding="async" width="1040" height="650">` : posterHTML(g);
+const LOCAL = g => !/^https?:/i.test(g.url);
+const byLine = g => g.models ? `<span class="by">${esc(g.models.code)}${g.models.assets && g.models.assets !== "None detected" ? ` <em>+ ${esc(g.models.assets)}</em>` : ""}</span>` : "";
 const ring = (v, r = 26) => { const c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="${r}"/><circle class="fg" cx="32" cy="32" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c * (1 - v / 100)}"/><text x="32" y="33">${v}</text></svg>` };
 const orbit = `<svg class="orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g><ellipse cx="50" cy="50" rx="49" ry="47"/><circle class="dot" cx="99" cy="50" r=".7"/></g></svg>`;
-function playBtn(g, pri = true) { return HOSTED ? `<button class="btn ${pri ? "pri" : ""}" type="button" data-play="${esc(g.id)}" data-nav>${STAR}Play</button>` : `<a class="btn ${pri ? "pri" : ""}" href="${esc(g.url)}" target="_blank" rel="noopener" data-nav data-out="${esc(g.id)}">${STAR}Play</a>` }
+function playBtn(g, pri = true) { return HOSTED || LOCAL(g) ? `<button class="btn ${pri ? "pri" : ""}" type="button" data-play="${esc(g.id)}" data-nav>${STAR}Play</button>` : `<a class="btn ${pri ? "pri" : ""}" href="${esc(g.url)}" target="_blank" rel="noopener" data-nav data-out="${esc(g.id)}">${STAR}Play</a>` }
 function fillRings(root) { requestAnimationFrame(() => root.querySelectorAll(".ring .fg").forEach(c => c.style.strokeDashoffset = c.dataset.off)) }
 
 /* ---------- pinned cabinet ---------- */
@@ -467,7 +488,7 @@ const FEAT = G.filter(g => g.featured).slice(0, 6), track = $("#track");
 track.innerHTML = FEAT.map((g, i) => `<article class="slide" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${FEAT.length}">
   <div class="window"><div class="arch">${shotHTML(g, i < 2)}</div>${orbit}<svg class="flare" style="width:22px;height:22px;left:50%;top:-14px;margin-left:-11px" aria-hidden="true"><use href="#st"/></svg></div>
   <div class="info"><span class="no">${esc(g.no)} · ${esc(CATNAME[g.cat])}</span><h3>${esc(g.title)}</h3><p class="sub">${esc(g.sub)}</p><p class="d">${esc(g.desc)}</p>
-  <ul class="meta"><li>${esc(g.engine)}</li>${g.tags.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  <ul class="meta"><li>${esc(g.engine)}</li>${g.tags.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join("")}</ul>${byLine(g)}
   <div class="scorebig">${ring(g.score.overall)}<small>Build score<br>studio estimate</small></div>
   <div class="cta">${playBtn(g)}<button class="btn" type="button" data-dossier="${esc(g.id)}" data-nav>Dossier</button></div></div></article>`).join("");
 const slides = $$(".slide"), pinSec = $("#cabinet"), mqFlat = matchMedia("(max-width:860px)");
@@ -499,7 +520,7 @@ function render() {
   $("#grid").innerHTML = list.map(g => `<button class="card reveal" type="button" data-dossier="${esc(g.id)}" data-nav>
     <div class="shot">${shotHTML(g)}<span class="gloss"></span></div>${g.status === "alpha" ? '<span class="badge">ALPHA</span>' : g.tags.includes("17+") ? '<span class="badge">17+</span>' : ""}
     <span class="row"><span>${esc(g.no)}</span><span class="mini" title="Build score, studio estimate">${g.score.overall}<i style="--w:${g.score.overall}%"></i></span></span>
-    <h3>${esc(g.title)}</h3><span class="s">${esc(g.sub)}</span><span class="eng">${esc(g.engine)} · ${esc(CATNAME[g.cat])}</span></button>`).join("");
+    <h3>${esc(g.title)}</h3><span class="s">${esc(g.sub)}</span><span class="eng">${esc(g.engine)} · ${esc(CATNAME[g.cat])}${byLine(g)}</span></button>`).join("");
   $("#empty").style.display = list.length ? "none" : "block";
   $$("#grid .shot").forEach(s => { const im = s.querySelector("img"); if (!im) { s.classList.add("done"); return } const ok = () => { im.classList.add("ok"); s.classList.add("done") }; im.complete && im.naturalWidth ? ok() : (im.onload = ok, im.onerror = () => s.classList.add("done")) });
   $$("#grid .reveal").forEach((el, i) => { el.style.transitionDelay = Math.min(i, 12) * 40 + "ms"; io.observe(el) });
@@ -512,7 +533,7 @@ $("#grid").addEventListener("pointermove", e => { const c = e.target.closest(".c
 $("#grid").addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) { const s = c.querySelector(".shot"); s.style.setProperty("--rx", "0deg"); s.style.setProperty("--ry", "0deg") } });
 $("#grid").addEventListener("pointerenter", e => { if (e.target.closest?.(".card")) sfx.move() }, true);
 
-$("#ws").innerHTML = W.map(w => `<div class="wcard"><div class="th">${w.thumb ? `<img src="${esc(w.thumb)}" alt="" loading="lazy">` : `<div class="tile"><svg viewBox="0 0 100 100"><use href="#cr"/></svg></div>`}</div><div><b>${esc(w.title)}</b><small>${esc(w.engine)}</small><p>${esc(w.note)}</p></div></div>`).join("");
+$("#ws").innerHTML = W.map(w => `<div class="wcard"><div class="th">${w.thumb ? `<img src="${esc(w.thumb)}" alt="" loading="lazy">` : `<div class="tile"><svg viewBox="0 0 100 100"><use href="#cr"/></svg></div>`}</div><div><b>${esc(w.title)}</b><small>${esc(w.engine)}</small><p>${esc(w.note)}</p>${byLine(w)}</div></div>`).join("");
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" });
 $$(".reveal").forEach(el => io.observe(el));
@@ -534,8 +555,9 @@ function openDossier(id) {
    <ul class="meta"><li>${esc(g.engine)}</li>${g.tags.map(t => `<li>${esc(t)}</li>`).join("")}<li>${esc(g.status)}</li></ul>
    <div class="cta">${playBtn(g)}<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener" data-nav>New tab</a></div>
    <div class="scorebig">${ring(sc.overall)}<small>Build score<br>studio estimate</small></div>
+   ${g.models ? `<div class="built"><div><span>Code</span>${esc(g.models.code)}</div><div><span>Assets</span>${esc(g.models.assets)}</div></div>` : ""}
    <div class="bars">${rows.map(([n, v]) => `<div class="barrow">${n}<i style="--w:0%" data-w="${v}%"></i><span>${v}</span></div>`).join("")}</div>
-   <p class="note">Scores are rough studio estimates from the Sage Arcade audit, not reviews.</p></div>`;
+   <p class="note">Scores are rough studio estimates from the Sage Arcade audit, not reviews. Model credits come from commit trailers and asset scans; where a build left no trailer, the coding model reads as not logged.</p></div>`;
   $("#dossier").classList.add("open"); document.body.classList.add("locked");
   requestAnimationFrame(() => { $$("#sheet .barrow i").forEach(i => i.style.setProperty("--w", i.dataset.w)); fillRings($("#sheet")) });
   $("#crumb3").innerHTML = `<a href="#catalogue">${esc(g.title)}</a>`;
