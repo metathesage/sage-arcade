@@ -25,3 +25,8 @@ Categories: shooter, royale, roguelite, survival, defense, story, archive. The f
 - If a game sends `X-Frame-Options: DENY` or a strict `frame-ancestors` CSP, it will show blank in the frame. Use New tab for that one, or allow your arcade domain in that game's headers.
 - Once you pick a custom domain, add `<link rel="canonical" href="https://your-domain/">` and absolute `og:image` / `twitter:image` URLs in `src/template.html`, then rebuild. Social previews need absolute image URLs.
 - Fonts load from Google Fonts. Everything else is local in `assets/`.
+
+## v2 notes
+- Covers live in `assets/covers/` (1040x650 webp). A game with `"thumb": null` gets a poster tile; set `"poster": {"a","b","c","ink","font"}` to color it.
+- `"models": {"code","assets"}` drives the "built with" line. Edit it in games.json.
+- Nu Light Labs is self-hosted at `games/nu-light-labs/index.html` (16 MB, under the Pages 25 MB per-file limit). A relative `url` always plays in the in-page player.
