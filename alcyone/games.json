@@ -1,0 +1,886 @@
+{
+ "generated": "2026-12-09",
+ "source": "metathesage/sage-arcade games.json + hosting/results.json",
+ "games": [
+  {
+   "id": "noir-last-stand",
+   "title": "NOIR: LAST STAND",
+   "sub": "Waifu Horde Survivor",
+   "engine": "Three.js + esbuild",
+   "status": "playable",
+   "cat": "roguelite",
+   "tags": [
+    "Horde Survivor",
+    "Waves",
+    "Roguelite"
+   ],
+   "desc": "Brutalist-luxury horde survivor across eight biomes, with shop and augment phases between waves and a fully rigged roster.",
+   "url": "https://spooky-waifu-last-stand.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 88,
+    "systems": 85,
+    "content": 80,
+    "polish": 78,
+    "tooling": 92,
+    "overall": 85
+   },
+   "thumb": "assets/thumbs/noir-last-stand.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-001"
+  },
+  {
+   "id": "nulight",
+   "title": "NU LIGHT",
+   "sub": "Web Arena Shooter \u00b7 FINAL",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Arena",
+    "4v4"
+   ],
+   "desc": "Celestial 4v4 arena shooter: Search and Destroy with a full buy economy, Slayer, Domination and eleven cyber-angel operators, against bots or friends online.",
+   "url": "https://nulight-7xg.pages.dev/",
+   "score": {
+    "playability": 85,
+    "systems": 80,
+    "content": 85,
+    "polish": 75,
+    "tooling": 70,
+    "overall": 79
+   },
+   "thumb": "assets/thumbs/nulight.webp",
+   "featured": true,
+   "host": "Cloudflare Pages",
+   "no": "ALC-002"
+  },
+  {
+   "id": "frostline",
+   "title": "FROSTLINE",
+   "sub": "Permafrost \u00b7 Winter Battle Royale \u00b7 17+",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "royale",
+   "tags": [
+    "Royale",
+    "Cel-Shaded",
+    "Online",
+    "17+"
+   ],
+   "desc": "Manga cel-shaded winter battle royale on Sakura Isle. Solo against 32, with twelve operators and their abilities. Rated 17+.",
+   "url": "https://frostline.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 72,
+    "systems": 75,
+    "content": 68,
+    "polish": 72,
+    "tooling": 70,
+    "overall": 71
+   },
+   "thumb": "assets/thumbs/frostline.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-003"
+  },
+  {
+   "id": "mon-defense",
+   "title": "MON DEFENSE",
+   "sub": "Cozy Monster Tower Defense",
+   "engine": "Vanilla JS",
+   "status": "playable",
+   "cat": "defense",
+   "tags": [
+    "Tower Defense",
+    "Cozy"
+   ],
+   "desc": "Story-mode monster tower defense with a cozy heart, packed into one self-contained build.",
+   "url": "https://sage-mon-defense.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 78,
+    "systems": 62,
+    "content": 75,
+    "polish": 80,
+    "tooling": 55,
+    "overall": 70
+   },
+   "thumb": "assets/thumbs/mon-defense.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-004"
+  },
+  {
+   "id": "zenkai-busters",
+   "title": "ZENKAI BUSTERS",
+   "sub": "Isometric Horde Defense",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "defense",
+   "tags": [
+    "Tower Defense",
+    "Isometric",
+    "Horde"
+   ],
+   "desc": "Isometric horde defense. Build the line, then hold it as the waves thicken.",
+   "url": "https://sage-zenkai-busters.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 72,
+    "systems": 65,
+    "content": 70,
+    "polish": 72,
+    "tooling": 60,
+    "overall": 68
+   },
+   "thumb": "assets/thumbs/zenkai-busters.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-005"
+  },
+  {
+   "id": "goodneighbor",
+   "title": "GOODNEIGHBOR",
+   "sub": "Small Acts. Big Heart.",
+   "engine": "Three.js + TS",
+   "status": "playable",
+   "cat": "story",
+   "tags": [
+    "Cozy",
+    "3D"
+   ],
+   "desc": "Cozy 3D cleanup sim in Sunnyvale. Small acts, big heart: a quieter kind of hero.",
+   "url": "https://sage-goodneighbor.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 70,
+    "systems": 60,
+    "content": 70,
+    "polish": 75,
+    "tooling": 60,
+    "overall": 67
+   },
+   "thumb": "assets/thumbs/goodneighbor.webp",
+   "featured": true,
+   "host": "Cloudflare Workers",
+   "no": "ALC-006"
+  },
+  {
+   "id": "aetherbloom",
+   "title": "AETHERBLOOM",
+   "sub": "Viceroy of the Verdant Sea",
+   "engine": "Vanilla JS",
+   "status": "playable",
+   "cat": "story",
+   "tags": [
+    "Pixel",
+    "Fantasy"
+   ],
+   "desc": "Viceroy of the Verdant Sea: pixel-art fantasy on open water, no build step.",
+   "url": "https://sage-aetherbloom.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 75,
+    "systems": 55,
+    "content": 70,
+    "polish": 78,
+    "tooling": 50,
+    "overall": 66
+   },
+   "thumb": "assets/thumbs/aetherbloom.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-007"
+  },
+  {
+   "id": "silent-gardens",
+   "title": "ECHOES OF ELYSIUM",
+   "sub": "The Silent Gardens",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "story",
+   "tags": [
+    "Story",
+    "Garden",
+    "3D"
+   ],
+   "desc": "Echoes of Elysium: a quiet story walk through the Silent Gardens.",
+   "url": "https://sage-silent-gardens.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 66,
+    "systems": 58,
+    "content": 68,
+    "polish": 70,
+    "tooling": 60,
+    "overall": 64
+   },
+   "thumb": "assets/thumbs/silent-gardens.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-008"
+  },
+  {
+   "id": "astraea",
+   "title": "ASTRAEA: AETHER RESISTANCE",
+   "sub": "Neo-Imperial Waifu Platformer",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "story",
+   "tags": [
+    "Platformer",
+    "SNES",
+    "Waifu"
+   ],
+   "desc": "Aether Resistance: a neo-imperial, SNES-style platformer rebuilt in Three.js.",
+   "url": "https://sage-astraea.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 64,
+    "systems": 62,
+    "content": 66,
+    "polish": 68,
+    "tooling": 58,
+    "overall": 64
+   },
+   "thumb": "assets/thumbs/astraea.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-009"
+  },
+  {
+   "id": "waifu-destiny",
+   "title": "WAIFU DESTINY",
+   "sub": "Aurelia Firing Range \u00b7 Alpha",
+   "engine": "Three.js",
+   "status": "alpha",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Gacha",
+    "Firing Range"
+   ],
+   "desc": "Aurelia Firing Range: the alpha shell of a looter shooter, guns first.",
+   "url": "https://sage-waifu-destiny.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 68,
+    "systems": 55,
+    "content": 75,
+    "polish": 65,
+    "tooling": 45,
+    "overall": 62
+   },
+   "thumb": "assets/thumbs/waifu-destiny.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-010"
+  },
+  {
+   "id": "elysium-null-protocol",
+   "title": "ELYSIUM // NULL PROTOCOL",
+   "sub": "Waifu Platformer",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "story",
+   "tags": [
+    "Platformer",
+    "Waifu"
+   ],
+   "desc": "Null Protocol: an anime platformer from the Elysium line.",
+   "url": "https://sage-elysium-null-protocol.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 62,
+    "systems": 60,
+    "content": 60,
+    "polish": 65,
+    "tooling": 58,
+    "overall": 61
+   },
+   "thumb": "assets/thumbs/elysium-null-protocol.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-011"
+  },
+  {
+   "id": "aetherveil",
+   "title": "PROJECT VOID: AETHERVEIL",
+   "sub": "Open-World Survival",
+   "engine": "Three.js",
+   "status": "alpha",
+   "cat": "survival",
+   "tags": [
+    "Open World",
+    "Survival",
+    "Extraction"
+   ],
+   "desc": "Open-world extraction survival on Aetherveil. Scavenge, survive, extract if you dare.",
+   "url": "https://sage-aetherveil.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 58,
+    "systems": 66,
+    "content": 60,
+    "polish": 58,
+    "tooling": 55,
+    "overall": 59
+   },
+   "thumb": "assets/thumbs/aetherveil.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-012"
+  },
+  {
+   "id": "halloween-battle-royale",
+   "title": "HALLOWEEN PROTOCOL",
+   "sub": "Battle Royale",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "royale",
+   "tags": [
+    "Battle Royale",
+    "Halloween"
+   ],
+   "desc": "Halloween Protocol: a holiday battle royale built on Vite and Three.js.",
+   "url": "https://sage-halloween-battle-royale.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 60,
+    "systems": 55,
+    "content": 60,
+    "polish": 60,
+    "tooling": 55,
+    "overall": 58
+   },
+   "thumb": "assets/thumbs/halloween-battle-royale.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-013"
+  },
+  {
+   "id": "nyx-lush-sector",
+   "title": "NYX // LUSH SECTOR",
+   "sub": "Jungle Battle Royale",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "royale",
+   "tags": [
+    "Royale",
+    "Jungle",
+    "Cel-Shaded"
+   ],
+   "desc": "Futuristic jungle battle royale: lobby, bus, skydive, bunker beacons, pings and a killcam.",
+   "url": "https://sage-nyx-lush-sector.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 62,
+    "systems": 60,
+    "content": 58,
+    "polish": 60,
+    "tooling": 50,
+    "overall": 58
+   },
+   "thumb": "assets/thumbs/nyx-lush-sector.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-014"
+  },
+  {
+   "id": "halo-light",
+   "title": "HALO//LIGHT",
+   "sub": "Ringfall Dungeons \u2014 Top-Down Sci-Fi ARPG",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "roguelite",
+   "tags": [
+    "ARPG",
+    "Top-Down",
+    "Sci-Fi"
+   ],
+   "desc": "Ringfall Dungeons: a top-down sci-fi action RPG.",
+   "url": "https://sage-halo-light.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 58,
+    "systems": 55,
+    "content": 62,
+    "polish": 60,
+    "tooling": 55,
+    "overall": 58
+   },
+   "thumb": "assets/thumbs/halo-light.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-015"
+  },
+  {
+   "id": "dead-girl-walking",
+   "title": "DEAD GIRL WALKING",
+   "sub": "Outpost 7",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "Survival FPS",
+    "Undead"
+   ],
+   "desc": "Outpost 7: round-based survival FPS against the undead.",
+   "url": "https://sage-dead-girl-walking.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 62,
+    "systems": 55,
+    "content": 55,
+    "polish": 60,
+    "tooling": 55,
+    "overall": 57
+   },
+   "thumb": "assets/thumbs/dead-girl-walking.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-016"
+  },
+  {
+   "id": "sakura-protocol",
+   "title": "SAKURA PROTOCOL",
+   "sub": "Anime Zombie Operations",
+   "engine": "Phaser 3",
+   "status": "playable",
+   "cat": "survival",
+   "tags": [
+    "Zombies",
+    "Ops"
+   ],
+   "desc": "Anime zombie operations, built in Phaser 3.",
+   "url": "https://sage-sakura-protocol.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 58,
+    "systems": 55,
+    "content": 60,
+    "polish": 60,
+    "tooling": 50,
+    "overall": 57
+   },
+   "thumb": "assets/thumbs/sakura-protocol.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-017"
+  },
+  {
+   "id": "waifu-arena-halo",
+   "title": "WAIFU ARENA // HALO HAVEN",
+   "sub": "Tactical PvP",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "PvP",
+    "Halo"
+   ],
+   "desc": "Halo Haven: tactical PvP arena shooter.",
+   "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 55,
+    "systems": 50,
+    "content": 55,
+    "polish": 55,
+    "tooling": 45,
+    "overall": 52
+   },
+   "thumb": "assets/thumbs/waifu-arena-halo.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-018"
+  },
+  {
+   "id": "project-void",
+   "title": "PROJECT VOID",
+   "sub": "Open-World Survival",
+   "engine": "Three.js",
+   "status": "alpha",
+   "cat": "survival",
+   "tags": [
+    "Open World",
+    "Survival",
+    "Procedural"
+   ],
+   "desc": "Procedural open-world survival: vitality, blood and stamina, crafting from scrap, campfires.",
+   "url": "https://sage-project-void.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 50,
+    "systems": 62,
+    "content": 48,
+    "polish": 40,
+    "tooling": 60,
+    "overall": 52
+   },
+   "thumb": "assets/thumbs/project-void.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-019"
+  },
+  {
+   "id": "arrakis",
+   "title": "ARRRAKIS: THE SPICE TRIALS",
+   "sub": "Arrakis Roguelite FPS",
+   "engine": "Three.js + Vite",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Roguelite",
+    "Spice"
+   ],
+   "desc": "The Spice Trials: a desert roguelite FPS.",
+   "url": "https://sage-arrakis.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 55,
+    "systems": 50,
+    "content": 55,
+    "polish": 55,
+    "tooling": 45,
+    "overall": 52
+   },
+   "thumb": "assets/thumbs/arrakis.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-020"
+  },
+  {
+   "id": "arena-ixara",
+   "title": "ARENA // IXARA",
+   "sub": "Team Deathmatch",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "TDM",
+    "Arena"
+   ],
+   "desc": "Team deathmatch arena.",
+   "url": "https://sage-arena-ixara.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 52,
+    "systems": 55,
+    "content": 45,
+    "polish": 55,
+    "tooling": 45,
+    "overall": 50
+   },
+   "thumb": "assets/thumbs/arena-ixara.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-021"
+  },
+  {
+   "id": "agi-combat-matrix",
+   "title": "AGI COMBAT MATRIX",
+   "sub": "25 Fighters Sandbox Arena",
+   "engine": "Web",
+   "status": "playable",
+   "cat": "roguelite",
+   "tags": [
+    "Arena",
+    "Sandbox",
+    "Fighters"
+   ],
+   "desc": "Sandbox combat arena with a 25-fighter portrait roster.",
+   "url": "https://sage-agi-combat-matrix.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 50,
+    "systems": 45,
+    "content": 60,
+    "polish": 55,
+    "tooling": 40,
+    "overall": 50
+   },
+   "thumb": "assets/thumbs/agi-combat-matrix.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-022"
+  },
+  {
+   "id": "waifu-arena-unity",
+   "title": "WAIFU ARENA \u2014 UNITY",
+   "sub": "Unity WebGL Build",
+   "engine": "Unity 6000 WebGL",
+   "status": "alpha",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Unity",
+    "WebGL"
+   ],
+   "desc": "The Unity WebGL build of Waifu Arena.",
+   "url": "https://sage-waifu-arena-unity.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 45,
+    "systems": 55,
+    "content": 40,
+    "polish": 45,
+    "tooling": 40,
+    "overall": 45
+   },
+   "thumb": "assets/thumbs/waifu-arena-unity.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-023"
+  },
+  {
+   "id": "muse-zen-garden",
+   "title": "MUSE ZEN GARDEN",
+   "sub": "FPS Match (Lucy)",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Match"
+   ],
+   "desc": "Graybox FPS match starring Lucy.",
+   "url": "https://sage-muse-zen-garden.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 55,
+    "systems": 40,
+    "content": 35,
+    "polish": 50,
+    "tooling": 40,
+    "overall": 44
+   },
+   "thumb": "assets/thumbs/muse-zen-garden.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-024"
+  },
+  {
+   "id": "hexbound",
+   "title": "HEXBOUND // THE LAST COVEN",
+   "sub": "Pixel Roguelite",
+   "engine": "Three.js",
+   "status": "playable",
+   "cat": "roguelite",
+   "tags": [
+    "Roguelite",
+    "Pixel"
+   ],
+   "desc": "The Last Coven: a pixel-art roguelite.",
+   "url": "https://sage-hexbound.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 45,
+    "systems": 40,
+    "content": 45,
+    "polish": 45,
+    "tooling": 40,
+    "overall": 43
+   },
+   "thumb": "assets/thumbs/hexbound.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-025"
+  },
+  {
+   "id": "simple-dungeon",
+   "title": "SIMPLE DUNGEON CRAWLER",
+   "sub": "Reach the Gold",
+   "engine": "Vanilla Canvas",
+   "status": "playable",
+   "cat": "archive",
+   "tags": [
+    "Dungeon",
+    "Toy"
+   ],
+   "desc": "The first toy: a WASD dungeon. Reach the gold.",
+   "url": "https://sage-simple-dungeon.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 55,
+    "systems": 20,
+    "content": 25,
+    "polish": 55,
+    "tooling": 60,
+    "overall": 43
+   },
+   "thumb": "assets/thumbs/simple-dungeon.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-026"
+  },
+  {
+   "id": "ashveil",
+   "title": "ASHVEIL: THE DROWNED REACH",
+   "sub": "Mission 01",
+   "engine": "WebGPU",
+   "status": "playable",
+   "cat": "survival",
+   "tags": [
+    "Sci-Fi",
+    "WebGPU",
+    "Mission"
+   ],
+   "desc": "Mission 01 of a WebGPU sci-fi campaign in the Drowned Reach. Needs a WebGPU browser.",
+   "url": "https://sage-ashveil.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 40,
+    "systems": 35,
+    "content": 40,
+    "polish": 45,
+    "tooling": 40,
+    "overall": 40
+   },
+   "thumb": null,
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-027"
+  },
+  {
+   "id": "arcana-hollow-vale",
+   "title": "ARCANA: HOLLOW VALE",
+   "sub": "Tarot Roguelite",
+   "engine": "Web",
+   "status": "playable",
+   "cat": "roguelite",
+   "tags": [
+    "Roguelite",
+    "Tarot"
+   ],
+   "desc": "Hollow Vale: a tarot-driven wizard roguelite where every draw changes the run.",
+   "url": "https://sage-arcana-hollow-vale.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 40,
+    "systems": 35,
+    "content": 40,
+    "polish": 40,
+    "tooling": 35,
+    "overall": 38
+   },
+   "thumb": "assets/thumbs/arcana-hollow-vale.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-028"
+  },
+  {
+   "id": "night-plaza",
+   "title": "NU LIGHT: NIGHT PLAZA",
+   "sub": "Demo \u00b7 Archive",
+   "engine": "Web",
+   "status": "alpha",
+   "cat": "archive",
+   "tags": [
+    "Demo",
+    "Archive"
+   ],
+   "desc": "Early Night Plaza demo from the NU LIGHT archive.",
+   "url": "https://sage-night-plaza.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 48,
+    "systems": 30,
+    "content": 35,
+    "polish": 45,
+    "tooling": 30,
+    "overall": 38
+   },
+   "thumb": "assets/thumbs/night-plaza.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-029"
+  },
+  {
+   "id": "yuuka-arena",
+   "title": "YUUKA ARENA",
+   "sub": "Pit FPS",
+   "engine": "React + Three Fiber + TS",
+   "status": "alpha",
+   "cat": "shooter",
+   "tags": [
+    "FPS",
+    "Arena"
+   ],
+   "desc": "Pit FPS: an early arena build, playable and still growing.",
+   "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 44,
+    "systems": 25,
+    "content": 30,
+    "polish": 40,
+    "tooling": 45,
+    "overall": 37
+   },
+   "thumb": "assets/thumbs/yuuka-arena.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-030"
+  },
+  {
+   "id": "daybreak-plaza",
+   "title": "NU LIGHT: DAYBREAK PLAZA",
+   "sub": "Early Hub Build",
+   "engine": "Three.js",
+   "status": "alpha",
+   "cat": "archive",
+   "tags": [
+    "Hub",
+    "Archive",
+    "NU LIGHT"
+   ],
+   "desc": "Early Daybreak Plaza hub, an ancestor of Night Plaza.",
+   "url": "https://sage-daybreak-plaza.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 40,
+    "systems": 30,
+    "content": 35,
+    "polish": 40,
+    "tooling": 25,
+    "overall": 34
+   },
+   "thumb": "assets/thumbs/daybreak-plaza.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-031"
+  },
+  {
+   "id": "ashfall-county",
+   "title": "ASHFALL COUNTY",
+   "sub": "YEAR 3000",
+   "engine": "Web",
+   "status": "playable",
+   "cat": "survival",
+   "tags": [
+    "Open World",
+    "Wasteland"
+   ],
+   "desc": "Year 3000: a wasteland outside the dead cities, open to roam.",
+   "url": "https://sage-ashfall-county.aoxmetatron.workers.dev/",
+   "score": {
+    "playability": 35,
+    "systems": 28,
+    "content": 30,
+    "polish": 30,
+    "tooling": 25,
+    "overall": 30
+   },
+   "thumb": "assets/thumbs/ashfall-county.webp",
+   "featured": false,
+   "host": "Cloudflare Workers",
+   "no": "ALC-032"
+  }
+ ],
+ "workshop": [
+  {
+   "id": "nyx",
+   "title": "NYX: CONTINGENCY",
+   "engine": "Unreal Engine 5",
+   "note": "Desktop build. Not on Cloudflare yet.",
+   "thumb": "assets/thumbs/nyx.webp"
+  },
+  {
+   "id": "tl9",
+   "title": "TL-9: TILLY RANGE",
+   "engine": "Three.js",
+   "note": "Jam build for OpenGame. Link goes here once it is live.",
+   "thumb": null
+  },
+  {
+   "id": "duskmourne",
+   "title": "DUSKMOURNE",
+   "engine": "Unity 6",
+   "note": "Desktop build. Not on Cloudflare yet.",
+   "thumb": "assets/thumbs/duskmourne.webp"
+  },
+  {
+   "id": "apex-waifu-royale",
+   "title": "WAIFU APEX ROYALE",
+   "engine": "Unity",
+   "note": "Desktop build. Not on Cloudflare yet.",
+   "thumb": "assets/thumbs/apex-waifu-royale.webp"
+  }
+ ]
+}
