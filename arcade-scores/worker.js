@@ -56,17 +56,33 @@ export class ScoreBoard extends DurableObject {
   }
 }
 
+// Catalog ids from the public build's games.json, so only real games can get a board.
+let catalogIds = null;
+async function knownGame(env, id, origin) {
+  if (!catalogIds) {
+    const res = await env.ASSETS.fetch(new Request(origin + '/games.json'));
+    if (!res.ok) return false;
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : data.games || [];
+    catalogIds = new Set(list.map((g) => g.id));
+  }
+  return catalogIds.has(id);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const m = url.pathname.match(GAME_RE);
     if (m) {
       if (!['GET', 'POST'].includes(req.method)) return json({ error: 'method not allowed' }, 405);
+      if (!(await knownGame(env, m[1], url.origin))) return json({ error: 'unknown game' }, 404);
       const stub = env.SCOREBOARD.getByName(m[1]);
-      const res = await stub.fetch(new Request(url.origin + '/', { method: req.method, body: req.method === 'POST' ? await req.text() : undefined }));
-      return res;
+      return stub.fetch(new Request(url.origin + '/', { method: req.method, body: req.method === 'POST' ? await req.text() : undefined }));
     }
     if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
+    // the public build's _redirects maps /thumb/<id> to /thumbs/<id>.jpg; a Worker has no _redirects, so map it here
+    const t = url.pathname.match(/^\/thumb\/([a-z0-9-]{1,64})$/);
+    if (t) return env.ASSETS.fetch(new Request(url.origin + '/thumbs/' + t[1] + '.jpg', req));
     return env.ASSETS.fetch(req);
   },
 };
