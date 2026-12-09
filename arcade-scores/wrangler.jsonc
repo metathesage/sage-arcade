@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sage-arcade-scores",
+  "compatibility_date": "2026-11-01",
+  "main": "worker.js",
+  "assets": {
+    "directory": "../_public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "SCOREBOARD", "class_name": "ScoreBoard" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ScoreBoard"] }]
+}

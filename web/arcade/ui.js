@@ -64,8 +64,10 @@ export class ArcadeUI {
             <h1 class="title"></h1>
             <div class="actions">
               <button type="button" class="btn primary" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
+              <button type="button" class="btn ghost" data-scores><span>Scores</span></button>
               <span class="note"></span>
             </div>
+            <p class="hero-top" aria-live="polite"></p>
           </div>
         </main>
         <div class="rail" role="listbox" aria-orientation="horizontal" aria-label="Featured games">
@@ -92,16 +94,18 @@ export class ArcadeUI {
       <aside class="detail" hidden aria-label="Project details"></aside>
       <div class="island" role="status" aria-live="polite"></div>`;
     const $ = (s) => this.root.querySelector(s);
-    this.el = { rail: $(".rail"), title: $(".title"), badges: $(".badges"), play: $("[data-play]"), note: $(".note"), heroText: $(".hero-text"),
+    this.el = { rail: $(".rail"), title: $(".title"), badges: $(".badges"), play: $("[data-play]"), note: $(".note"), top: $(".hero-top"), heroText: $(".hero-text"),
       seg: $(".seg"), pill: $(".seg-pill"), island: $(".island"), ambA: $(".amb-img.a"), ambB: $(".amb-img.b"), music: $("[data-music]"),
       vf: $(".v-featured"), va: $(".v-archive"), detail: $(".detail") };
     this.ambFlip = false;
+    this.scoreCache = new Map();
     this.root.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.view) this.setView(t.dataset.view);
       else if (t.dataset.arch !== undefined) this.openDetail(this.archive[+t.dataset.arch]);
       else if (t.hasAttribute("data-dplay")) this.onPlay?.(this.detailGame);
       else if (t.hasAttribute("data-dclose")) this.closeDetail();
+      else if (t.hasAttribute("data-scores")) this.openScores(this.current);
       else if (t.hasAttribute("data-play")) this.play();
       else if (t.hasAttribute("data-exit")) this.onExit?.();
       else if (t.hasAttribute("data-music")) { this.music?.toggle(); this.paintTools(); }
@@ -157,6 +161,7 @@ export class ArcadeUI {
     next.style.backgroundImage = t ? `url("${t}")` : "none";
     next.classList.add("on"); prev.classList.remove("on"); this.ambFlip = !this.ambFlip;
     if (!instant && !REDUCED) e.heroText.animate([{ opacity: 0, transform: "translateY(18px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 560, easing: "cubic-bezier(.2,1.25,.3,1)" });
+    this.paintTop(g);
     this.onFocus(g);
   }
   play() { const g = this.current; if (g && this.view === "featured") this.onPlay(g); }
@@ -200,6 +205,83 @@ export class ArcadeUI {
     d.classList.remove("open");
     setTimeout(() => { d.hidden = true; d.innerHTML = ""; }, REDUCED ? 0 : 220);
     this.onCue("blip");
+  }
+
+  // ---- live score boards (arcade-scores Worker). Absent on the local arcade.py server: the boards then say so. ----
+  fetchTop(g) {
+    if (!this.scoreCache.has(g.id)) {
+      this.scoreCache.set(g.id, fetch("/api/scores/" + encodeURIComponent(g.id), { cache: "no-store" })
+        .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.json(); })
+        .then((data) => data.top || [])
+        .catch(() => null));
+    }
+    return this.scoreCache.get(g.id);
+  }
+  paintTop(g) {
+    this.el.top.textContent = "";
+    this.fetchTop(g).then((top) => {
+      if (this.current !== g || !top || !top.length) return;
+      this.el.top.textContent = "Top score " + Number(top[0].score).toLocaleString() + " · " + top[0].name;
+    });
+  }
+  async openScores(g) {
+    if (!g) return;
+    this.detailGame = g;
+    const rows = (top) => top.length
+      ? `<ol class="s-list">${top.map((r, i) => `<li><span class="s-rank">${i + 1}</span><span class="s-name">${esc(r.name)}</span><span class="s-score">${Number(r.score).toLocaleString()}</span></li>`).join("")}</ol>`
+      : '<p class="d-note">No scores yet. Be the first on the board.</p>';
+    const remembered = esc(localStorage.getItem("sage-arcade-name") || "");
+    this.el.detail.innerHTML = `
+      <div class="d-sheet" role="dialog" aria-modal="true" aria-label="${esc(displayTitle(g))} high scores">
+        <button type="button" class="d-close" data-dclose aria-label="Close high scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="d-badges"><span class="badge live">High scores</span></div>
+        <h2 class="d-title">${esc(displayTitle(g))}</h2>
+        <div class="s-body"><p class="d-note">Loading the board…</p></div>
+        <form class="s-form" autocomplete="off">
+          <input name="name" maxlength="12" placeholder="Your name" value="${remembered}" aria-label="Your name" required>
+          <input name="score" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="Score" aria-label="Score" required>
+          <button type="submit" class="btn primary"><span>Submit score</span></button>
+        </form>
+        <p class="s-status" role="status" aria-live="polite"></p>
+        <div class="d-actions">${g.url || !this.isStatic ? '<button type="button" class="btn" data-dplay><span>Play</span></button>' : ""}</div>
+      </div>`;
+    this.el.detail.onkeydown = (e) => { if (e.key === "Escape") this.closeDetail(); };
+    this.el.detail.hidden = false;
+    requestAnimationFrame(() => this.el.detail.classList.add("open"));
+    this.onCue("blip");
+    this.el.detail.querySelector(".d-close")?.focus();
+
+    const body = this.el.detail.querySelector(".s-body"), form = this.el.detail.querySelector(".s-form");
+    const status = this.el.detail.querySelector(".s-status");
+    const top = await this.fetchTop(g);
+    if (!this.el.detail.querySelector(".s-form") || this.detailGame !== g) return;
+    if (top === null) {
+      body.innerHTML = '<p class="d-note">Score boards are online only. This copy of the arcade is not connected to them.</p>';
+      form.querySelectorAll("input, button").forEach((el) => { el.disabled = true; });
+      return;
+    }
+    body.innerHTML = rows(top);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.dataset.busy) return;
+      const fd = new FormData(form), nm = String(fd.get("name") || "").trim(), score = Number(fd.get("score"));
+      if (!Number.isSafeInteger(score) || score < 0 || score > 1000000000) { status.textContent = "Enter a whole number from 0 to 1,000,000,000."; return; }
+      // busy flag, not a disabled button: disabling drops focus, and the Escape key then stops reaching the sheet
+      form.dataset.busy = "1"; status.textContent = "Saving…";
+      try {
+        const res = await fetch("/api/scores/" + encodeURIComponent(g.id), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: nm, score }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Submit failed");
+        localStorage.setItem("sage-arcade-name", nm);
+        this.scoreCache.set(g.id, Promise.resolve(data.top));
+        body.innerHTML = rows(data.top);
+        form.querySelector('input[name="score"]').value = "";
+        status.textContent = data.rank ? `Ranked #${data.rank}!` : "Not on the top 10 this time.";
+        this.onCue("coin");
+        this.paintTop(g);
+      } catch (err) { status.textContent = String(err.message || "Submit failed"); }
+      finally { delete form.dataset.busy; }
+    });
   }
 
   toast(msg) {

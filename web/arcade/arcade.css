@@ -198,3 +198,23 @@ body.no-3d .l-fallback h1 { font-size: clamp(48px, 10vw, 128px); font-weight: 80
 .d-actions { display: flex; align-items: center; gap: 14px; }
 .d-note { font-size: 14px; color: var(--label-2); }
 @media (max-width: 760px) { .d-sheet { padding: 22px 20px 20px; border-radius: 20px; } .d-art { margin: -22px -20px 14px; } .arch-list { columns: 1; } }
+
+/* live score boards */
+.btn.ghost { background: var(--fill-2); color: var(--label); box-shadow: none; }
+.hero-top { margin: 10px 0 0; min-height: 1.2em; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--label-2); }
+.s-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 6px; }
+.s-list li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--fill-2); font-size: 15px; }
+.s-list li:first-child { background: var(--grad); color: #07070c; }
+.s-rank { font-weight: 800; color: var(--label-3); font-variant-numeric: tabular-nums; }
+.s-list li:first-child .s-rank { color: #07070c; }
+.s-name { font-weight: 600; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-list li:first-child .s-name { color: #07070c; }
+.s-score { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--label); }
+.s-list li:first-child .s-score { color: #07070c; }
+.s-form { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.s-form input { flex: 1 1 180px; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--stroke); background: var(--fill-2); color: var(--label); font: inherit; font-size: 15px; }
+.s-form input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.s-status { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: var(--label-2); }
+
+/* the details/scores sheet is display:flex in its base rule, so the hidden attribute alone did not hide it and it blocked clicks */
+.detail[hidden] { display: none; }
