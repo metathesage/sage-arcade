@@ -46,35 +46,10 @@
   <main id="top" class="p-main">
     <section class="p-bento" aria-label="Featured">
       <article class="b-tile b-hero">
-        <svg class="b-core" viewBox="0 0 420 420" aria-hidden="true">
-          <defs>
-            <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9ba0a8"/><stop offset=".75" stop-color="#dfe1e6"/><stop offset="1" stop-color="#767b84"/></linearGradient>
-            <radialGradient id="hub" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9ccd2"/><stop offset="1" stop-color="#5c6067"/></radialGradient>
-          </defs>
-          <g class="core-spin-a">
-            <circle cx="210" cy="210" r="196" fill="none" stroke="url(#steel)" stroke-width="1.5" stroke-dasharray="3 9" opacity=".55"/>
-            <circle cx="210" cy="210" r="172" fill="none" stroke="url(#steel)" stroke-width="10" opacity=".16"/>
-          </g>
-          <g class="core-spin-b">
-            <circle cx="210" cy="210" r="150" fill="none" stroke="url(#steel)" stroke-width="2" stroke-dasharray="64 14 10 14" opacity=".8"/>
-            <rect x="196" y="34" width="28" height="12" rx="6" fill="url(#steel)"/>
-            <rect x="196" y="374" width="28" height="12" rx="6" fill="url(#steel)" opacity=".7"/>
-          </g>
-          <g class="core-spin-a">
-            <circle cx="210" cy="210" r="116" fill="none" stroke="url(#steel)" stroke-width="14" opacity=".22"/>
-            <circle cx="210" cy="210" r="116" fill="none" stroke="url(#steel)" stroke-width="1.6" stroke-dasharray="2 6" opacity=".9"/>
-            <rect x="58" y="203" width="26" height="13" rx="6.5" fill="url(#steel)" transform="rotate(90 71 210)" opacity=".8"/>
-            <rect x="336" y="203" width="26" height="13" rx="6.5" fill="url(#steel)" transform="rotate(90 349 210)" opacity=".8"/>
-          </g>
-          <circle cx="210" cy="210" r="84" fill="none" stroke="url(#steel)" stroke-width="1.4" opacity=".6"/>
-          <circle cx="210" cy="210" r="58" fill="url(#hub)" opacity=".95"/>
-          <circle cx="210" cy="210" r="58" fill="none" stroke="#0a0a0b" stroke-width="1" opacity=".35"/>
-          <circle cx="196" cy="194" r="17" fill="#ffffff" opacity=".85"/>
-        </svg>
+        <canvas id="hero-3d" aria-hidden="true"></canvas>
         <div class="b-hero-copy">
-          <p class="b-kicker">AI-built games · tested live · zero installs</p>
           <h1>AI games,<br><span class="metal-text">machined</span><br>to be played.</h1>
-          <p class="b-sub">Sage Arcade is a precision launchpad for browser games built with AI. Ship a preview, pass the QA gate, earn your boom — then watch real players prove it.</p>
+          <p class="b-sub">A precision launchpad for AI-built browser games. Ship a preview, pass the gate, earn your boom.</p></p>
           <div class="b-actions">
             <button id="enter" type="button" class="btn-metal btn-metal-lg"><span>ENTER THE CABINET</span></button>
             <a class="btn-dark btn-metal-lg" href="#cabinet">BROWSE GAMES</a>
@@ -164,7 +139,10 @@
 <div id="app" hidden></div>
 <section id="library" class="sr-only" aria-label="All games"><h2>All games</h2><ul id="lib-list"></ul></section>
 <noscript><style>#landing,#stage{display:none}#library{position:static;width:auto;height:auto;clip:auto;padding:24px}</style></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script type="module" src="arcade/main.js"></script>
+<script type="module" src="arcade/hero3d.js"></script>
 <script type="module" src="arcade/portal.js"></script>
 </body>
 </html>

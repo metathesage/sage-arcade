@@ -21,7 +21,7 @@ function badgeOf(g) {
   if (g.url) return { text: "PLAYABLE", cls: "bd-live", key: "live" };
   return { text: "CABINET", cls: "bd-cabinet", key: "cabinet" };
 }
-const metaOf = (g) => [g.engine || g.kind, g.year, g.status].filter(Boolean).join(" · ") || "web build";
+const metaOf = (g) => [g.engine || g.kind, g.year].filter(Boolean).join(" · ") || "web build";
 const thumbSrc = (g) => (g.thumb ? "thumbs/" + encodeURIComponent(g.id) + ".jpg" : null);
 
 function artInto(host, g, coverClass) {
@@ -130,6 +130,7 @@ async function boot() {
   featuredIds = new Set(featured(games).map((g) => g.id));
   renderBento();
   renderFeed();
+  initGsap();
 }
 
 $("#launch-btn")?.addEventListener("click", enterArcade);
@@ -185,5 +186,31 @@ addEventListener("keydown", (e) => {
     if (e.key === " ") window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" });
   }
 }, true);
+
+// GSAP choreography — guarded: without the CDN or with reduced motion the
+// page simply renders statically (hero3d.js makes the same fallback).
+function initGsap() {
+  const g = window.gsap;
+  if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.ScrollTrigger) g.registerPlugin(window.ScrollTrigger);
+  g.from(".b-hero-copy > *", { y: 26, opacity: 0, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.1, clearProps: "opacity" });
+  if (window.ScrollTrigger) {
+    g.set(".p-tile", { opacity: 0, y: 24 });
+    ScrollTrigger.batch(".p-tile", {
+      start: "top 94%",
+      onEnter: (els) => g.to(els, { opacity: 1, y: 0, duration: 0.65, stagger: 0.045, ease: "power3.out", overwrite: true }),
+    });
+  }
+  if (matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".b-actions .btn-metal, .b-actions .btn-dark").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        g.to(btn, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.28, duration: 0.4, ease: "power2.out" });
+      });
+      btn.addEventListener("pointerleave", () =>
+        g.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }));
+    });
+  }
+}
 
 boot();
