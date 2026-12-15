@@ -1,7 +1,7 @@
-// SAGE ARCADE portal landing logic — renders the featured shelf + boom-test
-// feed from the same catalog the 3D cabinet uses (games.json / /api/games).
-// Playing a hosted game opens it directly (same as the cabinet in STATIC
-// mode); cabinet-only titles fly you into the arcade via #enter (main.js).
+// SAGE ARCADE portal — renders the bento hero + cabinet feed from the real
+// catalog (games.json / /api/games). No placeholder data: every number and
+// image on the page comes from the catalog or the visitor's own submission.
+// Hosted games open directly; cabinet-only titles enter the 3D arcade (#enter).
 import { featured, displayTitle } from "./ui.js";
 
 const STATIC = /[?&]static\b/.test(location.search) || !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
@@ -16,52 +16,60 @@ let filter = "all";
 let query = "";
 
 function badgeOf(g) {
-  if (g.local) return { text: "IN QA", cls: "b-cabinet", key: "cabinet" };
-  if (featuredIds.has(g.id)) return { text: "BOOM", cls: "b-boom", key: "boom" };
-  if (g.url) return { text: "LIVE", cls: "b-live", key: "live" };
-  return { text: "CABINET", cls: "b-cabinet", key: "cabinet" };
+  if (g.local) return { text: "IN QA", cls: "bd-cabinet", key: "cabinet" };
+  if (featuredIds.has(g.id)) return { text: "FEATURED", cls: "bd-boom", key: "boom" };
+  if (g.url) return { text: "PLAYABLE", cls: "bd-live", key: "live" };
+  return { text: "CABINET", cls: "bd-cabinet", key: "cabinet" };
 }
+const metaOf = (g) => [g.engine || g.kind, g.year, g.status].filter(Boolean).join(" · ") || "web build";
 const thumbSrc = (g) => (g.thumb ? "thumbs/" + encodeURIComponent(g.id) + ".jpg" : null);
-const initial = (g) => esc((displayTitle(g.title ? g : { title: g.title }) || "?").trim().charAt(0) || "?");
 
-function artHtml(g) {
+function artInto(host, g, coverClass) {
   const src = thumbSrc(g);
-  return src
-    ? `<img src="${src}" alt="" loading="lazy" onerror="window.__pFail&&window.__pFail(this)">`
-    : `<div class="p-fallback">${initial(g)}</div>`;
+  if (!src) { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; return; }
+  const img = document.createElement("img");
+  img.src = src; img.alt = ""; img.loading = "lazy";
+  img.addEventListener("error", () => { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; }, { once: true });
+  host.innerHTML = "";
+  host.appendChild(img);
 }
-window.__pFail = (img) => { const d = document.createElement("div"); d.className = "p-fallback"; d.textContent = "?"; img.replaceWith(d); };
 
 function enterArcade() {
   const landing = $("#landing");
   if (!landing || landing.classList.contains("gone")) return;
   $("#enter")?.click();
 }
-
 function openGame(g) {
-  if (g.url) window.open(g.url, "_blank", "noopener");
+  if (g && g.url) window.open(g.url, "_blank", "noopener");
   else enterArcade();
 }
 
-function featCard(g) {
-  const b = badgeOf(g);
-  const tag = esc(String(g.engine || g.kind || "WEB").trim().toUpperCase().slice(0, 18)) + " // " + b.text;
-  const el = document.createElement("button");
-  el.type = "button"; el.className = "p-card";
-  el.setAttribute("aria-label", "Play " + displayTitle(g.title ? g : g));
-  el.innerHTML = `<span class="p-badge ${b.cls}">${b.text}</span><div class="p-art">${artHtml(g)}</div><span class="p-card-title"><span>${esc(displayTitle(g))}</span><span class="p-tag">${tag}</span></span>`;
+function fillBentoTile(el, g) {
+  if (!el || !g) return;
+  el.setAttribute("aria-label", "Play " + displayTitle(g));
+  el.innerHTML = "";
+  artInto(el, g, "b-cover");
+  const shade = document.createElement("span");
+  shade.className = "b-shade";
+  const meta = document.createElement("div");
+  meta.className = "b-game-meta";
+  meta.innerHTML = `<div><h2>${esc(displayTitle(g))}</h2><p>${esc(metaOf(g))}</p></div><span class="b-play">\u25B6 PLAY</span>`;
+  el.append(shade, meta);
   el.addEventListener("click", () => openGame(g));
-  return el;
 }
 
 function tile(g) {
   const b = badgeOf(g);
-  const meta = [g.engine || g.kind, g.year, g.status].filter(Boolean).join(" · ") || "web build";
   const el = document.createElement("button");
-  el.type = "button"; el.className = "p-card p-tile";
-  el.dataset.key = b.key;
+  el.type = "button"; el.className = "b-tile p-tile";
+  el.innerHTML = `<div class="p-art"><span class="p-badge p-badge-ph"></span><span class="p-playchip">▶ PLAY</span></div><div class="p-meta"><strong>${esc(displayTitle(g))}</strong><span>${esc(metaOf(g))}</span></div>`;
+  const badge = el.querySelector(".p-badge");
+  const playchip = el.querySelector(".p-playchip");
+  badge.className = "p-badge " + b.cls;
+  badge.textContent = b.text;
+  artInto(el.querySelector(".p-art"), g, "p-cover");
+  el.querySelector(".p-art").prepend(badge, playchip);
   el.setAttribute("aria-label", "Play " + displayTitle(g));
-  el.innerHTML = `<span class="p-badge ${b.cls}">${b.text}</span><div class="p-art">${artHtml(g)}</div><div class="p-meta"><strong>${esc(displayTitle(g))}</strong><span>${esc(meta)}</span></div>`;
   el.addEventListener("click", () => openGame(g));
   return el;
 }
@@ -70,37 +78,39 @@ function matches(g) {
   const b = badgeOf(g);
   if (filter !== "all" && b.key !== filter) return false;
   if (!query) return true;
-  const hay = [g.title, g.id, g.engine, g.kind, g.status, ...(g.tags || [])].join(" ").toLowerCase();
-  return hay.includes(query);
+  return [g.title, g.id, g.engine, g.kind, g.status, ...(g.tags || [])].join(" ").toLowerCase().includes(query);
 }
 
 function renderFeed() {
-  const grid = $("#feed-grid");
-  const ordered = [...games].sort((a, b) => (featuredIds.has(b.id) ? 1 : 0) - (featuredIds.has(a.id) ? 1 : 0));
+  const ordered = [...games].sort((a, b2) => (featuredIds.has(b2.id) ? 1 : 0) - (featuredIds.has(a.id) ? 1 : 0));
   const shown = ordered.filter(matches);
-  grid.replaceChildren(...shown.map(tile));
+  $("#feed-grid").replaceChildren(...shown.map(tile));
   $("#feed-empty").hidden = shown.length > 0;
+  const real = games.filter((g) => !g.local).length;
+  $("#feed-note").textContent = shown.length === real ? `${real} games` : `${shown.length} of ${real} games`;
 }
 
-function renderFeatured() {
-  const row = $("#feat-row");
-  let picks = featured(games).filter((g) => g.url);
-  if (picks.length < 4) picks = [...picks, ...featured(games).filter((g) => !picks.includes(g))];
-  picks = picks.slice(0, 4);
-  row.replaceChildren(...picks.map(featCard));
-  $("#feat-counter").textContent = "01 / " + String(picks.length).padStart(2, "0");
-}
-
-function renderBoard() {
-  const top = featured(games).slice(0, 6);
-  $("#board-list").innerHTML = top.map((g) =>
+function renderBento() {
+  const feat = featured(games);
+  const playable = feat.filter((g) => g.url);
+  const picks = [...playable, ...feat.filter((g) => !playable.includes(g))];
+  fillBentoTile($("#bento-lead"), picks[0]);
+  fillBentoTile($("#bento-second"), picks[1]);
+  $("#board-list").innerHTML = feat.slice(0, 4).map((g) =>
     `<li><b>${esc(displayTitle(g))}</b><span>${esc([g.engine || g.kind, g.year].filter(Boolean).join(" · "))}</span></li>`).join("");
+  const real = games.filter((g) => !g.local);
+  const playableNow = games.filter((g) => g.url).length;
+  const engines = new Set(games.map((g) => g.engine || g.kind).filter(Boolean)).size;
+  $("#stat-total").textContent = real.length;
+  $("#stat-playable").textContent = playableNow;
+  $("#stat-engines").textContent = engines;
+  $("#catalog-pill").textContent = `${real.length} games · ${playableNow} playable`;
 }
 
 function loadLocal() {
   try {
-    const saved = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
-    return saved.map((s, i) => ({ id: "local-" + i, title: s.title, engine: s.genre, url: s.url || null, thumb: false, local: true }));
+    return (JSON.parse(localStorage.getItem(LS_KEY) || "[]")).map((s, i) =>
+      ({ id: "local-" + i, title: s.title, engine: s.genre, url: s.url || null, thumb: false, local: true }));
   } catch { return []; }
 }
 
@@ -118,30 +128,24 @@ async function boot() {
   }
   games = [...loadLocal(), ...catalog];
   featuredIds = new Set(featured(games).map((g) => g.id));
-  const n = $("#stat-count"); if (n) n.textContent = String(catalog.length);
-  renderFeatured(); renderBoard(); renderFeed();
+  renderBento();
+  renderFeed();
 }
 
-// ---- chrome wiring ----
 $("#launch-btn")?.addEventListener("click", enterArcade);
 $("#portal-search")?.addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderFeed(); });
 $("#feed-chips")?.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-filter]"); if (!btn) return;
-  filter = btn.dataset.filter;
-  document.querySelectorAll(".p-chip").forEach((c) => c.classList.toggle("on", c === btn));
-  renderFeed();
+  setFilter(btn.dataset.filter);
 });
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll(".p-chip").forEach((c) => c.classList.toggle("on", c.dataset.filter === f));
+  renderFeed();
+}
+document.querySelectorAll("[data-goto-filter]").forEach((a) =>
+  a.addEventListener("click", () => setTimeout(() => setFilter(a.dataset.gotoFilter), 50)));
 
-// fake-online ticker (atmosphere, matches the reference pill)
-let online = 54210;
-setInterval(() => {
-  online = Math.max(12000, online + Math.round((Math.random() - 0.42) * 900));
-  const t = online.toLocaleString("en-US");
-  const a = $("#online-count"), b = $("#foot-online");
-  if (a) a.textContent = t; if (b) b.textContent = t;
-}, 5000);
-
-// ---- submit: QA gate (draft: local only) ----
 $("#submit-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
@@ -151,29 +155,27 @@ $("#submit-form")?.addEventListener("submit", async (e) => {
   const qa = $("#qa-list"), status = $("#submit-status");
   qa.hidden = false;
   const items = [...qa.children];
-  items.forEach((li) => li.className = "");
-  status.textContent = "Running checks…";
-  let ok = true;
-  for (const li of items) {
-    await wait(380);
-    li.classList.add("ok");
+  items.forEach((li) => (li.className = ""));
+  status.textContent = "Running the gate…";
+  for (const li of items) { await wait(380); li.classList.add("ok"); }
+  if (url && !/^https?:\/\//i.test(url)) {
+    items[0].className = "bad";
+    status.textContent = "Gate result: the play URL needs to start with http:// or https://.";
+    return;
   }
-  if (url && !/^https?:\/\//i.test(url)) { ok = false; items[0].className = "bad"; }
-  if (!ok) { status.textContent = "QA found a problem: the play URL needs to start with http:// or https://."; return; }
-  const g = { id: "local-" + Date.now(), title, engine: genre, url: url || null, thumb: false, local: true };
-  games.unshift(g);
+  games.unshift({ id: "local-" + Date.now(), title, engine: genre, url: url || null, thumb: false, local: true });
   try {
     const saved = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
     saved.unshift({ title, genre, url });
     localStorage.setItem(LS_KEY, JSON.stringify(saved.slice(0, 12)));
   } catch {}
   renderFeed();
-  status.textContent = `Passed QA — “${title}” is now in the feed as IN QA. Draft build: saved in this browser only until creator accounts launch.`;
+  status.textContent = `Passed the gate — “${title}” is in the cabinet as IN QA. Draft build: stored in this browser until creator accounts launch.`;
   e.target.reset();
-  document.querySelector("#feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#cabinet")?.scrollIntoView({ behavior: "smooth" });
 });
 
-// ---- keyboard: keep page scroll on the portal; Enter still enters ----
+// Page scroll owns Space/arrows on the portal; Enter/native buttons still work.
 addEventListener("keydown", (e) => {
   const landing = $("#landing");
   if (!landing || landing.classList.contains("gone")) return;
