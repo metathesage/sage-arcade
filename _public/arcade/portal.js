@@ -73,11 +73,20 @@ function openPlayer(g) {
 function closePlayer() {
   const player = $("#player"), frame = $("#pl-frame");
   if (!player || player.hidden) return;
-  const done = () => { player.hidden = true; document.body.classList.remove("player-open"); if (frame) frame.removeAttribute("src"); playerUrl = null; };
+  let finished = false;
+  const doneOnce = () => {
+    if (finished || player.hidden) return;
+    finished = true;
+    player.hidden = true;
+    document.body.classList.remove("player-open");
+    if (frame) frame.removeAttribute("src");
+    playerUrl = null;
+  };
   const gs = window.gsap;
-  if (gs && !REDUCED)
-    gs.to(player, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: () => { gs.set(player, { clearProps: "opacity" }); done(); } });
-  else done();
+  if (gs && !REDUCED) {
+    gs.to(player, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: () => { gs.set(player, { clearProps: "opacity" }); doneOnce(); } });
+    setTimeout(() => { gs.set(player, { clearProps: "opacity" }); doneOnce(); }, 450); // rAF-throttled contexts
+  } else doneOnce();
   playerReturnFocus?.focus?.();
 }
 $("#pl-close")?.addEventListener("click", closePlayer);
