@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
-<title>Sage Arcade</title>
-<meta name="description" content="The best of Sage's games in one arcade cabinet. Step inside, pick a game, press play.">
+<meta name="theme-color" content="#050505">
+<title>Sage Arcade — AI-built browser games, engineered to be played</title>
+<meta name="description" content="Sage Arcade is the fast, beautiful launchpad for AI-assisted browser games. Ship a small preview, earn your boom, play instantly in your browser.">
 <meta property="og:title" content="Sage Arcade">
-<meta property="og:description" content="The best of Sage's games in one arcade cabinet. Step inside, pick a game, press play.">
-<meta property="og:image" content="thumb/nulight">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%235ee7ff'/%3E%3Cstop offset='.5' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%23ff5fd2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta property="og:description" content="AI-built browser games, engineered to be played. Submit a preview, earn your boom.">
+<meta property="og:image" content="assets/hero-device.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23999'/%3E%3Cstop offset='1' stop-color='%23e8e8ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='7' fill='none' stroke='url(%23g)' stroke-width='3' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="arcade/arcade.css">
+<link rel="stylesheet" href="arcade/portal.css">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
@@ -24,22 +25,112 @@
 <div id="flash" aria-hidden="true"></div>
 
 <div id="landing">
-  <header class="l-bar">
-    <span class="l-brand"><span class="brand-dot"></span>Sage Arcade</span>
-    <button id="music" type="button" class="tool" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+  <header class="p-top">
+    <a class="p-brand" href="#top" aria-label="Sage Arcade home">
+      <svg class="p-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="none" stroke="url(#mg)" stroke-width="3"/><ellipse cx="24" cy="24" rx="20" ry="6" fill="none" stroke="url(#mg)" stroke-width="2.4" transform="rotate(-18 24 24)"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8f939c"/><stop offset="1" stop-color="#e6e7ea"/></linearGradient></defs></svg>
+      <span class="p-brand-word"><strong>SAGE</strong><small>ARCADE</small></span>
+    </a>
+    <nav class="p-nav" aria-label="Primary">
+      <a href="#feed">Explore</a>
+      <a href="#pass">Arcade Pass</a>
+      <a href="#featured">Arenas</a>
+      <a href="#boom">Tournaments</a>
+      <a href="#board">Leaderboard</a>
+      <a href="#submit">Creators</a>
+    </nav>
+    <div class="p-top-right">
+      <label class="p-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="portal-search" type="search" placeholder="Search games" aria-label="Search games"></label>
+      <span class="p-online"><span class="p-dot"></span><span id="online-count">54,210</span>&nbsp;ONLINE</span>
+      <button id="music" type="button" class="tool" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+      <button id="launch-btn" type="button" class="btn-metal btn-metal-sm">LAUNCH ARCADE</button>
+    </div>
   </header>
-  <div class="l-fallback" aria-hidden="true"><h1>Sage Arcade</h1></div>
-  <div class="l-cta">
-    <button id="enter" type="button" class="btn primary big"><span>Enter the arcade</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <p class="l-hint">Or press start, hit the coin slot, or touch the screen.</p>
+
+  <main id="top">
+    <section class="p-hero">
+      <div class="p-hero-copy">
+        <h1>The new<br>architecture<br>of play.</h1>
+        <p class="p-hero-sub">Sage Arcade is the zero-latency launchpad for AI-built browser games. Ship a small preview, earn your boom, and play in under two seconds — no downloads, no installs.</p>
+        <div class="p-hero-actions">
+          <button id="enter" type="button" class="btn-metal btn-metal-lg"><span>PLAY NOW</span></button>
+          <a class="btn-dark btn-metal-lg" href="#featured">EXPLORE ARENAS</a>
+        </div>
+        <p class="p-season"><span class="p-dot"></span>SEASON 01&nbsp;&nbsp;//&nbsp;&nbsp;BOOM TEST LIVE&nbsp;&nbsp;·&nbsp;&nbsp;<span id="stat-count">47</span> games in the cabinet</p>
+      </div>
+      <div class="p-hero-art" aria-hidden="true">
+        <img src="assets/hero-device.png" alt="" width="1333" height="872">
+      </div>
+    </section>
+
+    <section class="p-section" id="featured">
+      <div class="p-sec-head"><h2>Featured experience</h2><span class="p-counter" id="feat-counter">01 / 04</span></div>
+      <div class="p-feat-row" id="feat-row" aria-live="polite"></div>
+      <p class="p-hint">Tap a title to play now. Everything runs in your browser.</p>
+    </section>
+
+    <section class="p-section" id="feed">
+      <div class="p-sec-head"><h2>Boom test feed</h2><span class="p-counter">every title gets its shot</span></div>
+      <div class="p-chips" id="feed-chips" role="group" aria-label="Filter games">
+        <button type="button" class="p-chip on" data-filter="all">All games</button>
+        <button type="button" class="p-chip" data-filter="boom">Boom</button>
+        <button type="button" class="p-chip" data-filter="live">Playable now</button>
+        <button type="button" class="p-chip" data-filter="cabinet">Cabinet only</button>
+      </div>
+      <div class="p-feed-grid" id="feed-grid"></div>
+      <p class="p-empty" id="feed-empty" hidden>No games match that search yet. Try another title — or submit yours below.</p>
+    </section>
+
+    <section class="p-section" id="boom">
+      <div class="p-sec-head"><h2>Ship. Test. Boom.</h2><span class="p-counter">how a preview becomes a feature</span></div>
+      <div class="p-steps">
+        <article class="p-panel"><h3>01&nbsp;&nbsp;Ship a preview</h3><p>Upload a web build. An automatic gate checks load size, errors, and input — then your game enters the feed with a six-second preview.</p></article>
+        <article class="p-panel"><h3>02&nbsp;&nbsp;Earn your boom</h3><p>Every title is tested live against real players. Hold attention and you boom — homepage feature, tournament slot, the works.</p></article>
+        <article class="p-panel" id="pass"><h3>03&nbsp;&nbsp;Keep 70%</h3><p>Free to submit, forever. When ads and sales switch on, creators keep 70% of net revenue, paid out monthly from $25.</p></article>
+      </div>
+    </section>
+
+    <section class="p-section p-split" id="board">
+      <div>
+        <div class="p-sec-head"><h2>Leaderboard</h2><span class="p-counter">featured this season</span></div>
+        <ol class="p-board" id="board-list"></ol>
+      </div>
+      <div id="submit">
+        <div class="p-sec-head"><h2>Submit a game</h2><span class="p-counter">creators welcome</span></div>
+        <p class="p-small">Built something with AI? Human-edited and playtested counts. Raw slop gets bounced by the gate — polished builds boom.</p>
+        <form id="submit-form" class="p-form">
+          <label>Game title<input name="title" required maxlength="60" placeholder="e.g. Neon Driftline" autocomplete="off"></label>
+          <label>Genre<select name="genre"><option>Arcade</option><option>Action</option><option>Racing</option><option>Puzzle</option><option>RPG</option><option>Horror</option><option>Other</option></select></label>
+          <label>Play URL (optional)<input name="url" type="url" placeholder="https://your-game.example" autocomplete="off"></label>
+          <label class="p-check"><input type="checkbox" name="ai" required> AI-assisted, and I tested this build end to end</label>
+          <button type="submit" class="btn-metal">RUN QA CHECK</button>
+          <ul class="p-qa" id="qa-list" hidden>
+            <li>Build loads with no errors</li>
+            <li>Initial download under 20 MB</li>
+            <li>Keyboard + touch input present</li>
+            <li>No external requests at boot</li>
+          </ul>
+          <p class="p-small" id="submit-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-foot">
+    <div class="p-foot-panels">
+      <span>Boom test — <strong>live</strong></span>
+      <span>Weekly jam — <strong>Fridays</strong></span>
+      <span>Featured — <strong>this week</strong></span>
+      <span>Players online — <strong id="foot-online">54,210</strong></span>
+    </div>
     <p class="ld-text" role="status"></p>
-  </div>
+    <p class="p-fine">Sage Arcade · an Alcyone cabinet · draft build — submissions stay in your browser until creator accounts launch.</p>
+  </footer>
 </div>
 
 <div id="app" hidden></div>
-
 <section id="library" class="sr-only" aria-label="All games"><h2>All games</h2><ul id="lib-list"></ul></section>
 <noscript><style>#landing,#stage{display:none}#library{position:static;width:auto;height:auto;clip:auto;padding:24px}</style></noscript>
 <script type="module" src="arcade/main.js"></script>
+<script type="module" src="arcade/portal.js"></script>
 </body>
 </html>
