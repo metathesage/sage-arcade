@@ -46,55 +46,116 @@ function enterArcade() {
   $("#enter")?.click();
 }
 // nulight sends X-Frame-Options: SAMEORIGIN — it refuses cross-origin framing,
-// so its tile opens the original tab instead of the in-page player.
+// so its game page launches the original site instead of the inline player.
 const FRAME_BLOCKED = new Set(["nulight"]);
 function openGame(g) {
-  if (g && g.url && !FRAME_BLOCKED.has(g.id)) openPlayer(g);
-  else if (g && g.url) window.open(g.url, "_blank", "noopener");
+  // itch-style: every tile routes to its own game page (shareable, stays on NU Launch)
+  if (g && g.id) location.hash = "#/game/" + encodeURIComponent(g.id);
   else enterArcade();
 }
 
-let playerUrl = null, playerReturnFocus = null;
-function openPlayer(g) {
-  const player = $("#player"), frame = $("#pl-frame");
-  if (!player || !frame) { window.open(g.url, "_blank", "noopener"); return; }
-  playerReturnFocus = document.activeElement;
-  playerUrl = g.url;
-  $("#pl-title").textContent = displayTitle(g);
+// ---- game page (itch-style): poster -> inline play, stays on-platform ----
+let currentGame = null, savedScroll = 0;
+function stopStage() {
+  const stage = $("#gv-stage"), frame = $("#gv-frame");
+  if (!stage || !frame) return;
+  frame.removeAttribute("src");
+  frame.hidden = true;
+  stage.classList.remove("is-playing");
+  const acts = $("#gv-stage-actions"); if (acts) acts.hidden = true;
+  const play = $("#gv-play"); if (play) play.hidden = false;
+}
+function showHome() {
+  stopStage();
+  currentGame = null;
+  document.body.classList.remove("game-view");
+  const gv = $("#game-view"); if (gv) gv.hidden = true;
+  if (savedScroll) { window.scrollTo(0, savedScroll); savedScroll = 0; }
+}
+function showGame(g) {
+  if (!document.body.classList.contains("game-view")) savedScroll = window.scrollY;
+  currentGame = g;
+  stopStage();
+  const gv = $("#game-view");
+  gv.hidden = false;
+  document.body.classList.add("game-view");
+  $("#gv-title").textContent = displayTitle(g);
+  $("#gv-subtitle").textContent = g.subtitle || "";
+  $("#gv-meta").textContent = metaOf(g) + (g.status ? " · " + g.status : "");
+  $("#gv-tags").innerHTML = (g.tags || []).map((t) => `<span class="p-tag gv-tag">${esc(t)}</span>`).join("");
+  const blocked = FRAME_BLOCKED.has(g.id);
+  $("#gv-play").textContent = blocked ? "PLAY ON ORIGINAL SITE ↗" : "▶ PLAY";
+  $("#gv-note").textContent = blocked
+    ? "This game blocks embedding — it launches full-screen on its own site."
+    : "Plays instantly right here, click the game to take control. ESC or STOP returns to the poster.";
+  const ext = $("#gv-external");
+  ext.href = g.url || "#";
+  $("#gv-external-stage").href = g.url || "#";
+  $("#gv-desc").textContent = g.desc || "No description yet.";
+  const bits = [];
+  if (g.assets) bits.push(`${g.assets.models3d || 0} 3D models · ${g.assets.images || 0} images · ${g.assets.audio || 0} audio on board`);
+  if (Array.isArray(g.models_detected) && g.models_detected.length)
+    bits.push("Built with " + g.models_detected.map((m) => `${m[0]} ×${m[1]}`).join(" · "));
+  const prov = $("#gv-provenance");
+  prov.innerHTML = bits.map((x) => `<span>${esc(x)}</span>`).join("");
+  prov.hidden = !bits.length;
+  const sc = g.scorecard || {};
+  const rows = [["Playability", sc.playability], ["Systems", sc.systems], ["Content", sc.content], ["Polish", sc.polish], ["Tooling", sc.tooling]]
+    .filter(([, v]) => typeof v === "number");
+  $("#gv-score").innerHTML = `<h3>Scorecard</h3>` +
+    rows.map(([k, v]) => `<div class="gv-sc-row"><span>${k}</span><span class="gv-sc-bar"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("") +
+    (typeof sc.overall === "number" ? `<div class="gv-sc-overall"><span>Overall</span><strong class="metal-text">${sc.overall}</strong></div>` : "");
+  const rel = games.filter((x) => x.id !== g.id)
+    .sort((x, y) => ((y.engine === g.engine) - (x.engine === g.engine)) || ((featuredIds.has(y.id) ? 1 : 0) - (featuredIds.has(x.id) ? 1 : 0)))
+    .slice(0, 6);
+  const relHost = $("#gv-related");
+  relHost.innerHTML = "";
+  for (const r of rel) {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "b-tile gv-rel";
+    btn.innerHTML = `<span class="gv-rel-art"></span><span class="gv-rel-title">${esc(displayTitle(r))}</span>`;
+    artInto(btn.querySelector(".gv-rel-art"), r, "p-cover");
+    tintFromImage(btn.querySelector("img"), r);
+    btn.addEventListener("click", () => { location.hash = "#/game/" + encodeURIComponent(r.id); });
+    relHost.appendChild(btn);
+  }
+  artInto($("#gv-poster"), g, "gv-cover");
+  window.scrollTo(0, 0);
+  const gs = window.gsap;
+  if (gs && !REDUCED) gs.fromTo("#game-view > *", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: "power3.out", clearProps: "opacity" });
+}
+function playStage() {
+  const g = currentGame; if (!g) return;
+  if (FRAME_BLOCKED.has(g.id)) { if (g.url) window.open(g.url, "_blank", "noopener"); return; }
+  const stage = $("#gv-stage"), frame = $("#gv-frame");
   if (frame.getAttribute("src") !== g.url) frame.src = g.url;
-  player.hidden = false;
-  document.body.classList.add("player-open");
+  frame.hidden = false;
+  stage.classList.add("is-playing");
+  $("#gv-stage-actions").hidden = false;
+  $("#gv-play").hidden = true;
   try { frame.focus(); frame.contentWindow?.focus(); } catch {}
-  $("#pl-close")?.focus();
-  const gs = window.gsap;
-  if (gs && !REDUCED)
-    gs.fromTo(player, { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", clearProps: "opacity,scale" });
 }
-function closePlayer() {
-  const player = $("#player"), frame = $("#pl-frame");
-  if (!player || player.hidden) return;
-  let finished = false;
-  const doneOnce = () => {
-    if (finished || player.hidden) return;
-    finished = true;
-    player.hidden = true;
-    document.body.classList.remove("player-open");
-    if (frame) frame.removeAttribute("src");
-    playerUrl = null;
-  };
-  const gs = window.gsap;
-  if (gs && !REDUCED) {
-    gs.to(player, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: () => { gs.set(player, { clearProps: "opacity" }); doneOnce(); } });
-    setTimeout(() => { gs.set(player, { clearProps: "opacity" }); doneOnce(); }, 450); // rAF-throttled contexts
-  } else doneOnce();
-  playerReturnFocus?.focus?.();
+function route() {
+  const m = location.hash.match(/^#\/game\/(.+)$/);
+  const g = m ? games.find((x) => x.id === decodeURIComponent(m[1])) : null;
+  if (g) showGame(g); else showHome();
 }
-$("#pl-close")?.addEventListener("click", closePlayer);
-$("#pl-external")?.addEventListener("click", () => { if (playerUrl) window.open(playerUrl, "_blank", "noopener"); });
-$("#pl-full")?.addEventListener("click", () => {
+$("#gv-play")?.addEventListener("click", playStage);
+$("#gv-stop")?.addEventListener("click", () => stopStage());
+$("#gv-full")?.addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  else $("#player")?.requestFullscreen?.().catch(() => {});
+  else $("#gv-stage")?.requestFullscreen?.().catch(() => {});
 });
+$("#gv-external")?.addEventListener("click", (e) => { if (!currentGame?.url) e.preventDefault(); });
+$("#gv-arcade")?.addEventListener("click", enterArcade);
+$("#gv-back")?.addEventListener("click", () => { location.hash = ""; });
+$("#gv-share")?.addEventListener("click", async (e) => {
+  const btn = e.currentTarget, old = btn.textContent;
+  try { await navigator.clipboard.writeText(location.href); btn.textContent = "LINK COPIED ✓"; }
+  catch { btn.textContent = "COPY THIS PAGE URL"; }
+  setTimeout(() => { btn.textContent = old; }, 1600);
+});
+addEventListener("hashchange", route);
 
 function fillBentoTile(el, g) {
   if (!el || !g) return;
@@ -245,6 +306,7 @@ async function boot() {
   renderBento();
   renderFeed();
   renderDashboard();
+  route();
   initGsap();
 }
 
@@ -302,7 +364,7 @@ $("#submit-form")?.addEventListener("submit", async (e) => {
 
 // Page scroll owns Space/arrows on the portal; Enter/native buttons still work.
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !$("#player")?.hidden) { e.stopPropagation(); e.preventDefault(); closePlayer(); return; }
+  if (e.key === "Escape" && document.body.classList.contains("game-view") && !$("#gv-frame")?.hidden) { e.stopPropagation(); e.preventDefault(); stopStage(); return; }
   const landing = $("#landing");
   if (!landing || landing.classList.contains("gone")) return;
   if (e.target.closest?.("input, textarea, select, button, a")) return;

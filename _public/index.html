@@ -140,24 +140,47 @@
         <p class="p-small" id="submit-status" role="status"></p>
       </form>
     </section>
+<section id="game-view" class="gv-section" hidden aria-label="Game page">
+      <button id="gv-back" type="button" class="pl-btn gv-back">← ALL GAMES</button>
+      <div class="gv-head">
+        <h2 id="gv-title"></h2>
+        <p id="gv-subtitle" class="gv-sub"></p>
+        <p id="gv-meta" class="gv-meta"></p>
+        <div id="gv-tags" class="gv-tags"></div>
+      </div>
+      <div class="gv-stage b-tile" id="gv-stage">
+        <div class="gv-poster" id="gv-poster"></div>
+        <button id="gv-play" type="button" class="btn-metal gv-playbig">▶ PLAY</button>
+        <iframe id="gv-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-modals allow-top-navigation-by-user-activation" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+        <div class="gv-stage-actions" id="gv-stage-actions" hidden>
+          <button id="gv-stop" type="button" class="pl-btn">STOP</button>
+          <button id="gv-full" type="button" class="pl-btn">FULLSCREEN</button>
+          <a id="gv-external-stage" class="pl-btn" target="_blank" rel="noopener">OPEN ORIGINAL ↗</a>
+        </div>
+      </div>
+      <p id="gv-note" class="gv-note"></p>
+      <div class="gv-actions">
+        <a id="gv-external" class="btn-metal" target="_blank" rel="noopener">OPEN ORIGINAL SITE ↗</a>
+        <button id="gv-share" type="button" class="btn-dark">COPY LINK</button>
+        <button id="gv-arcade" type="button" class="btn-dark">OPEN IN CABINET</button>
+      </div>
+      <div class="gv-cols">
+        <div class="gv-desc-wrap">
+          <h3>About</h3>
+          <p id="gv-desc"></p>
+          <div id="gv-provenance" class="gv-prov"></div>
+        </div>
+        <aside class="b-tile gv-score" id="gv-score"></aside>
+      </div>
+      <h3 class="gv-rel-head">Keep playing</h3>
+      <div class="gv-related" id="gv-related"></div>
+    </section>
   </main>
 
   <footer class="p-foot">
     <p class="ld-text" role="status"></p>
     <p class="p-fine">NU Launch — a machined cabinet for AI-built browser games. Draft build: submissions are stored locally until creator accounts launch.</p>
   </footer>
-</div>
-
-<div id="player" hidden role="dialog" aria-modal="true" aria-label="Game player">
-  <div class="pl-bar">
-    <strong id="pl-title"></strong><span class="pl-hint">Click the game to take control</span>
-    <span class="pl-actions">
-      <button id="pl-external" type="button" class="pl-btn">OPEN ORIGINAL ↗</button>
-      <button id="pl-full" type="button" class="pl-btn">FULLSCREEN</button>
-      <button id="pl-close" type="button" class="pl-btn pl-close-btn">CLOSE ✕</button>
-    </span>
-  </div>
-  <iframe id="pl-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-modals allow-top-navigation-by-user-activation" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
 </div>
 
 <div id="app" hidden></div>
