@@ -148,6 +148,18 @@
   </footer>
 </div>
 
+<div id="player" hidden role="dialog" aria-modal="true" aria-label="Game player">
+  <div class="pl-bar">
+    <strong id="pl-title"></strong>
+    <span class="pl-actions">
+      <button id="pl-external" type="button" class="pl-btn">OPEN ORIGINAL ↗</button>
+      <button id="pl-full" type="button" class="pl-btn">FULLSCREEN</button>
+      <button id="pl-close" type="button" class="pl-btn pl-close-btn">CLOSE ✕</button>
+    </span>
+  </div>
+  <iframe id="pl-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+</div>
+
 <div id="app" hidden></div>
 <section id="library" class="sr-only" aria-label="All games"><h2>All games</h2><ul id="lib-list"></ul></section>
 <noscript><style>#landing,#stage{display:none}#library{position:static;width:auto;height:auto;clip:auto;padding:24px}</style></noscript>

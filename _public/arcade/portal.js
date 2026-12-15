@@ -33,7 +33,7 @@ function artInto(host, g, coverClass) {
   const img = document.createElement("img");
   img.src = src; img.alt = ""; img.loading = "lazy";
   img.addEventListener("error", () => { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; }, { once: true });
-  img.addEventListener("load", () => tintFromImage(img), { once: true });
+  img.addEventListener("load", () => tintFromImage(img, g), { once: true });
   host.innerHTML = "";
   host.appendChild(img);
 }
@@ -43,10 +43,46 @@ function enterArcade() {
   if (!landing || landing.classList.contains("gone")) return;
   $("#enter")?.click();
 }
+// nulight sends X-Frame-Options: SAMEORIGIN — it refuses cross-origin framing,
+// so its tile opens the original tab instead of the in-page player.
+const FRAME_BLOCKED = new Set(["nulight"]);
 function openGame(g) {
-  if (g && g.url) window.open(g.url, "_blank", "noopener");
+  if (g && g.url && !FRAME_BLOCKED.has(g.id)) openPlayer(g);
+  else if (g && g.url) window.open(g.url, "_blank", "noopener");
   else enterArcade();
 }
+
+let playerUrl = null, playerReturnFocus = null;
+function openPlayer(g) {
+  const player = $("#player"), frame = $("#pl-frame");
+  if (!player || !frame) { window.open(g.url, "_blank", "noopener"); return; }
+  playerReturnFocus = document.activeElement;
+  playerUrl = g.url;
+  $("#pl-title").textContent = displayTitle(g);
+  if (frame.getAttribute("src") !== g.url) frame.src = g.url;
+  player.hidden = false;
+  document.body.classList.add("player-open");
+  $("#pl-close")?.focus();
+  const gs = window.gsap;
+  if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gs.fromTo(player, { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", clearProps: "opacity,scale" });
+}
+function closePlayer() {
+  const player = $("#player"), frame = $("#pl-frame");
+  if (!player || player.hidden) return;
+  const done = () => { player.hidden = true; document.body.classList.remove("player-open"); if (frame) frame.removeAttribute("src"); playerUrl = null; };
+  const gs = window.gsap;
+  if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gs.to(player, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: () => { gs.set(player, { clearProps: "opacity" }); done(); } });
+  else done();
+  playerReturnFocus?.focus?.();
+}
+$("#pl-close")?.addEventListener("click", closePlayer);
+$("#pl-external")?.addEventListener("click", () => { if (playerUrl) window.open(playerUrl, "_blank", "noopener"); });
+$("#pl-full")?.addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else $("#player")?.requestFullscreen?.().catch(() => {});
+});
 
 function fillBentoTile(el, g) {
   if (!el || !g) return;
@@ -96,6 +132,9 @@ function renderFeed() {
   $("#feed-empty").hidden = shown.length > 0;
   const real = games.filter((g) => !g.local).length;
   $("#feed-note").textContent = shown.length === real ? `${real} games` : `${shown.length} of ${real} games`;
+  const gs = window.gsap;
+  if (gs && shown.length && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gs.fromTo("#feed-grid .p-tile", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.028, ease: "power3.out", overwrite: true, clearProps: "opacity" });
 }
 
 function renderBento() {
@@ -122,7 +161,14 @@ function loadLocal() {
 function renderDashboard() {
   const counts = { all: games.length, boom: 0, live: 0, cabinet: 0 };
   for (const g of games) counts[badgeOf(g).key]++;
-  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = counts[el.dataset.count] ?? ""; });
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const end = counts[el.dataset.count] ?? 0;
+    const gs = window.gsap;
+    if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const obj = { v: 0 };
+      gs.to(obj, { v: end, duration: 0.8, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(obj.v); } });
+    } else el.textContent = end;
+  });
   const byEngine = new Map();
   for (const g of games) { const e = g.engine || g.kind; if (e) byEngine.set(e, (byEngine.get(e) || 0) + 1); }
   const rows = [...byEngine.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -130,9 +176,12 @@ function renderDashboard() {
   const list = $("#engine-list");
   if (list) list.innerHTML = rows.map(([name, n]) =>
     `<li><button type="button" class="p-engine-row" data-engine="${esc(name)}"><span>${esc(name)}</span><span class="p-ebar"><i style="width:${Math.round((n / max) * 100)}%"></i></span><b>${n}</b></button></li>`).join("");
+  const gs2 = window.gsap;
+  if (gs2 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gs2.from("#engine-list .p-ebar i", { scaleX: 0, transformOrigin: "left center", duration: 0.8, stagger: 0.035, ease: "power3.out", clearProps: "scaleX" });
 }
 
-function tintFromImage(img) {
+function tintFromImage(img, game) {
   try {
     const tile = img.closest(".b-tile"); if (!tile) return;
     const cv = document.createElement("canvas"); cv.width = cv.height = 16;
@@ -154,7 +203,14 @@ function tintFromImage(img) {
       if (hslOf(pr, pg, pb)[1] > 0.28) { sr += pr; sg += pg; sb += pb; sn++; }
     }
     let [h, s, l] = sn >= 3 ? hslOf(sr / sn, sg / sn, sb / sn) : hslOf(r / n, g / n, b / n);
-    if (sn < 3) s = Math.max(s, 0.45); // monochrome art: lend it a vivid steel-blue identity
+    if (sn < 3) {
+      // monochrome art: deterministic spectral identity from the game id
+      const seed = String(game?.id || game?.title || "nu-launch");
+      let hash = 0; for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+      const hues = [190, 205, 225, 258, 285, 318, 340, 16, 36, 158, 174];
+      h = hues[hash % hues.length]; s = 0.62;
+      l = Math.min(0.62, Math.max(0.5, l));
+    }
     l = Math.min(0.68, Math.max(0.42, l));
     tile.style.setProperty("--glow", `hsla(${Math.round(h)} ${Math.round(Math.min(88, s * 100 + 14))} ${Math.round(l * 100)}% / 0.55)`);
   } catch {}
@@ -234,6 +290,7 @@ $("#submit-form")?.addEventListener("submit", async (e) => {
 
 // Page scroll owns Space/arrows on the portal; Enter/native buttons still work.
 addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#player")?.hidden) { e.stopPropagation(); e.preventDefault(); closePlayer(); return; }
   const landing = $("#landing");
   if (!landing || landing.classList.contains("gone")) return;
   if (e.target.closest?.("input, textarea, select, button, a")) return;
@@ -268,5 +325,26 @@ function initGsap() {
     });
   }
 }
+
+function initTilt(scope) {
+  if (!scope || !matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let current = null;
+  const reset = (el) => { if (el && window.gsap) window.gsap.to(el, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }); };
+  scope.addEventListener("pointermove", (e) => {
+    const t = e.target.closest(".p-tile, .b-game"); if (!t) return;
+    if (current && current !== t) reset(current);
+    current = t;
+    const r = t.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    t.style.setProperty("--mx", (px * 100) + "%");
+    t.style.setProperty("--my", (py * 100) + "%");
+    if (window.gsap) window.gsap.to(t, { rotationY: (px - 0.5) * 10, rotationX: (0.5 - py) * 8, transformPerspective: 900, duration: 0.5, ease: "power2.out", overwrite: "auto" });
+  });
+  scope.addEventListener("pointerout", (e) => {
+    if (current && !current.contains(e.relatedTarget)) { reset(current); current = null; }
+  });
+}
+initTilt(document.querySelector(".p-bento"));
+initTilt(document.querySelector("#feed-grid"));
 
 boot();
