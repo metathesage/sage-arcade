@@ -14,6 +14,8 @@ let games = [];
 let featuredIds = new Set();
 let filter = "all";
 let query = "";
+let sortMode = "curated";
+let engineFilter = null;
 
 function badgeOf(g) {
   if (g.local) return { text: "IN QA", cls: "bd-cabinet", key: "cabinet" };
@@ -30,6 +32,7 @@ function artInto(host, g, coverClass) {
   const img = document.createElement("img");
   img.src = src; img.alt = ""; img.loading = "lazy";
   img.addEventListener("error", () => { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; }, { once: true });
+  img.addEventListener("load", () => tintFromImage(img), { once: true });
   host.innerHTML = "";
   host.appendChild(img);
 }
@@ -76,14 +79,18 @@ function tile(g) {
 
 function matches(g) {
   const b = badgeOf(g);
+  if (engineFilter && (g.engine || g.kind) !== engineFilter) return false;
   if (filter !== "all" && b.key !== filter) return false;
   if (!query) return true;
   return [g.title, g.id, g.engine, g.kind, g.status, ...(g.tags || [])].join(" ").toLowerCase().includes(query);
 }
 
 function renderFeed() {
-  const ordered = [...games].sort((a, b2) => (featuredIds.has(b2.id) ? 1 : 0) - (featuredIds.has(a.id) ? 1 : 0));
-  const shown = ordered.filter(matches);
+  const shown = games.filter(matches);
+  if (sortMode === "az") shown.sort((a, b) => displayTitle(a).localeCompare(displayTitle(b)));
+  else if (sortMode === "newest") shown.sort((a, b) => (b.year || 0) - (a.year || 0) || displayTitle(a).localeCompare(displayTitle(b)));
+  else if (sortMode === "engine") shown.sort((a, b) => String(a.engine || a.kind || "").localeCompare(String(b.engine || b.kind || "")) || displayTitle(a).localeCompare(displayTitle(b)));
+  else shown.sort((a, b) => (featuredIds.has(b.id) ? 1 : 0) - (featuredIds.has(a.id) ? 1 : 0));
   $("#feed-grid").replaceChildren(...shown.map(tile));
   $("#feed-empty").hidden = shown.length > 0;
   const real = games.filter((g) => !g.local).length;
@@ -96,14 +103,11 @@ function renderBento() {
   const picks = [...playable, ...feat.filter((g) => !playable.includes(g))];
   fillBentoTile($("#bento-lead"), picks[0]);
   fillBentoTile($("#bento-second"), picks[1]);
+  fillBentoTile($("#bento-third"), picks[2]);
   $("#board-list").innerHTML = feat.slice(0, 4).map((g) =>
     `<li><b>${esc(displayTitle(g))}</b><span>${esc([g.engine || g.kind, g.year].filter(Boolean).join(" · "))}</span></li>`).join("");
   const real = games.filter((g) => !g.local);
   const playableNow = games.filter((g) => g.url).length;
-  const engines = new Set(games.map((g) => g.engine || g.kind).filter(Boolean)).size;
-  $("#stat-total").textContent = real.length;
-  $("#stat-playable").textContent = playableNow;
-  $("#stat-engines").textContent = engines;
   $("#catalog-pill").textContent = `${real.length} games · ${playableNow} playable`;
 }
 
@@ -112,6 +116,47 @@ function loadLocal() {
     return (JSON.parse(localStorage.getItem(LS_KEY) || "[]")).map((s, i) =>
       ({ id: "local-" + i, title: s.title, engine: s.genre, url: s.url || null, thumb: false, local: true }));
   } catch { return []; }
+}
+
+function renderDashboard() {
+  const counts = { all: games.length, boom: 0, live: 0, cabinet: 0 };
+  for (const g of games) counts[badgeOf(g).key]++;
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = counts[el.dataset.count] ?? ""; });
+  const byEngine = new Map();
+  for (const g of games) { const e = g.engine || g.kind; if (e) byEngine.set(e, (byEngine.get(e) || 0) + 1); }
+  const rows = [...byEngine.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const max = rows[0]?.[1] || 1;
+  const list = $("#engine-list");
+  if (list) list.innerHTML = rows.map(([name, n]) =>
+    `<li><button type="button" class="p-engine-row" data-engine="${esc(name)}"><span>${esc(name)}</span><span class="p-ebar"><i style="width:${Math.round((n / max) * 100)}%"></i></span><b>${n}</b></button></li>`).join("");
+}
+
+function tintFromImage(img) {
+  try {
+    const tile = img.closest(".b-tile"); if (!tile) return;
+    const cv = document.createElement("canvas"); cv.width = cv.height = 16;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 16, 16);
+    const d = ctx.getImageData(0, 0, 16, 16).data;
+    const hslOf = (r, g, b) => {
+      const mx = Math.max(r, g, b) / 255, mn = Math.min(r, g, b) / 255, l = (mx + mn) / 2;
+      if (mx === mn) return [220, 0.08, l];
+      const dlt = mx - mn;
+      const s = l > 0.5 ? dlt / (2 - mx - mn) : dlt / (mx + mn);
+      let h = mx === (r / 255) ? ((g - b) / 255 / dlt + (g < b ? 6 : 0)) : mx === (g / 255) ? (b - r) / 255 / dlt + 2 : (r - g) / 255 / dlt + 4;
+      return [h * 60, s, l];
+    };
+    let r = 0, g = 0, b = 0, n = 0, sr = 0, sg = 0, sb = 0, sn = 0;
+    for (let i = 0; i < d.length; i += 16) {
+      const pr = d[i], pg = d[i + 1], pb = d[i + 2];
+      r += pr; g += pg; b += pb; n++;
+      if (hslOf(pr, pg, pb)[1] > 0.28) { sr += pr; sg += pg; sb += pb; sn++; }
+    }
+    let [h, s, l] = sn >= 3 ? hslOf(sr / sn, sg / sn, sb / sn) : hslOf(r / n, g / n, b / n);
+    if (sn < 3) s = Math.max(s, 0.45); // monochrome art: lend it a vivid steel-blue identity
+    l = Math.min(0.68, Math.max(0.42, l));
+    tile.style.setProperty("--glow", `hsla(${Math.round(h)} ${Math.round(Math.min(88, s * 100 + 14))} ${Math.round(l * 100)}% / 0.55)`);
+  } catch {}
 }
 
 async function boot() {
@@ -130,18 +175,27 @@ async function boot() {
   featuredIds = new Set(featured(games).map((g) => g.id));
   renderBento();
   renderFeed();
+  renderDashboard();
   initGsap();
 }
 
 $("#launch-btn")?.addEventListener("click", enterArcade);
-$("#portal-search")?.addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderFeed(); });
-$("#feed-chips")?.addEventListener("click", (e) => {
+$("#portal-search")?.addEventListener("input", (e) => { engineFilter = null; query = e.target.value.trim().toLowerCase(); renderFeed(); });
+$("#engine-list")?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".p-engine-row"); if (!btn) return;
+  engineFilter = engineFilter === btn.dataset.engine ? null : btn.dataset.engine;
+  query = "";
+  const s = $("#portal-search"); if (s) s.value = engineFilter || "";
+  renderFeed();
+});
+$("#sort-select")?.addEventListener("change", (e) => { sortMode = e.target.value; renderFeed(); });
+document.querySelector(".p-rail")?.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-filter]"); if (!btn) return;
   setFilter(btn.dataset.filter);
 });
 function setFilter(f) {
   filter = f;
-  document.querySelectorAll(".p-chip").forEach((c) => c.classList.toggle("on", c.dataset.filter === f));
+  document.querySelectorAll("[data-filter]").forEach((c) => c.classList.toggle("on", c.dataset.filter === f));
   renderFeed();
 }
 document.querySelectorAll("[data-goto-filter]").forEach((a) =>
@@ -171,6 +225,7 @@ $("#submit-form")?.addEventListener("submit", async (e) => {
     localStorage.setItem(LS_KEY, JSON.stringify(saved.slice(0, 12)));
   } catch {}
   renderFeed();
+  renderDashboard();
   status.textContent = `Passed the gate — “${title}” is in the cabinet as IN QA. Draft build: stored in this browser until creator accounts launch.`;
   e.target.reset();
   document.querySelector("#cabinet")?.scrollIntoView({ behavior: "smooth" });

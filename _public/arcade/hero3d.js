@@ -32,9 +32,12 @@ function initHero3d(canvas) {
   const key = new THREE.DirectionalLight(0xffffff, 2.0);
   key.position.set(3.5, 4.0, 5.5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbfd4ff, 0.9);
+  const rim = new THREE.DirectionalLight(0x8f7bff, 1.0);
   rim.position.set(-4.5, 1.5, 2.5);
   scene.add(rim);
+  const fill = new THREE.DirectionalLight(0x36e2ff, 0.45);
+  fill.position.set(-3, -4, 4);
+  scene.add(fill);
 
   const steel = (rough, color) => new THREE.MeshStandardMaterial({
     color, metalness: 1.0, roughness: rough, envMapIntensity: 1.25,
