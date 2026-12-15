@@ -6,6 +6,7 @@ import { featured, displayTitle } from "./ui.js";
 
 const STATIC = /[?&]static\b/.test(location.search) || !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
 const LS_KEY = "sage-portal-submits-v1";
+const isThree = (g) => /three\.js/i.test(g.engine || g.kind || "");
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -108,7 +109,7 @@ function renderBento() {
     `<li><b>${esc(displayTitle(g))}</b><span>${esc([g.engine || g.kind, g.year].filter(Boolean).join(" · "))}</span></li>`).join("");
   const real = games.filter((g) => !g.local);
   const playableNow = games.filter((g) => g.url).length;
-  $("#catalog-pill").textContent = `${real.length} games · ${playableNow} playable`;
+  $("#catalog-pill").textContent = `${real.length} Three.js games · instantly playable`;
 }
 
 function loadLocal() {
@@ -171,7 +172,7 @@ async function boot() {
       if (res2.ok) catalog = (await res2.json()).games || [];
     } catch {}
   }
-  games = [...loadLocal(), ...catalog];
+  games = [...loadLocal(), ...catalog].filter((g) => (g.local ? !!g.url : isThree(g) && !!g.url));
   featuredIds = new Set(featured(games).map((g) => g.id));
   renderBento();
   renderFeed();
