@@ -11,7 +11,7 @@ if (canvas) initHero3d(canvas);
 
 function initHero3d(canvas) {
   const host = canvas.parentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]motion=force/.test(location.search);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });

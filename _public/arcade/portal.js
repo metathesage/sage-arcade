@@ -6,6 +6,8 @@ import { featured, displayTitle } from "./ui.js";
 
 const STATIC = /[?&]static\b/.test(location.search) || !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
 const LS_KEY = "sage-portal-submits-v1";
+// ?motion=force overrides reduced-motion (diagnostics / QA in reduced-motion environments)
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]motion=force/.test(location.search);
 const isThree = (g) => /three\.js/i.test(g.engine || g.kind || "");
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -62,9 +64,10 @@ function openPlayer(g) {
   if (frame.getAttribute("src") !== g.url) frame.src = g.url;
   player.hidden = false;
   document.body.classList.add("player-open");
+  try { frame.focus(); frame.contentWindow?.focus(); } catch {}
   $("#pl-close")?.focus();
   const gs = window.gsap;
-  if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (gs && !REDUCED)
     gs.fromTo(player, { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", clearProps: "opacity,scale" });
 }
 function closePlayer() {
@@ -72,7 +75,7 @@ function closePlayer() {
   if (!player || player.hidden) return;
   const done = () => { player.hidden = true; document.body.classList.remove("player-open"); if (frame) frame.removeAttribute("src"); playerUrl = null; };
   const gs = window.gsap;
-  if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (gs && !REDUCED)
     gs.to(player, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: () => { gs.set(player, { clearProps: "opacity" }); done(); } });
   else done();
   playerReturnFocus?.focus?.();
@@ -133,7 +136,7 @@ function renderFeed() {
   const real = games.filter((g) => !g.local).length;
   $("#feed-note").textContent = shown.length === real ? `${real} games` : `${shown.length} of ${real} games`;
   const gs = window.gsap;
-  if (gs && shown.length && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (gs && shown.length && !REDUCED)
     gs.fromTo("#feed-grid .p-tile", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.028, ease: "power3.out", overwrite: true, clearProps: "opacity" });
 }
 
@@ -164,7 +167,7 @@ function renderDashboard() {
   document.querySelectorAll("[data-count]").forEach((el) => {
     const end = counts[el.dataset.count] ?? 0;
     const gs = window.gsap;
-    if (gs && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (gs && !REDUCED) {
       const obj = { v: 0 };
       gs.to(obj, { v: end, duration: 0.8, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(obj.v); } });
     } else el.textContent = end;
@@ -177,7 +180,7 @@ function renderDashboard() {
   if (list) list.innerHTML = rows.map(([name, n]) =>
     `<li><button type="button" class="p-engine-row" data-engine="${esc(name)}"><span>${esc(name)}</span><span class="p-ebar"><i style="width:${Math.round((n / max) * 100)}%"></i></span><b>${n}</b></button></li>`).join("");
   const gs2 = window.gsap;
-  if (gs2 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (gs2 && !REDUCED)
     gs2.from("#engine-list .p-ebar i", { scaleX: 0, transformOrigin: "left center", duration: 0.8, stagger: 0.035, ease: "power3.out", clearProps: "scaleX" });
 }
 
@@ -304,7 +307,7 @@ addEventListener("keydown", (e) => {
 // page simply renders statically (hero3d.js makes the same fallback).
 function initGsap() {
   const g = window.gsap;
-  if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!g || REDUCED) return;
   if (window.ScrollTrigger) g.registerPlugin(window.ScrollTrigger);
   g.from(".b-hero-copy > *", { y: 26, opacity: 0, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.1, clearProps: "opacity" });
   if (window.ScrollTrigger) {
@@ -327,7 +330,7 @@ function initGsap() {
 }
 
 function initTilt(scope) {
-  if (!scope || !matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!scope || !matchMedia("(pointer: fine)").matches || REDUCED) return;
   let current = null;
   const reset = (el) => { if (el && window.gsap) window.gsap.to(el, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }); };
   scope.addEventListener("pointermove", (e) => {

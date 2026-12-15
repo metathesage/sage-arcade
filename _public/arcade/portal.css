@@ -379,3 +379,6 @@ body.player-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #landing::before { animation: none; }
 }
+
+.pl-hint { color: var(--faint); font-size: 12px; margin-left: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { .pl-hint { display: none; } }
