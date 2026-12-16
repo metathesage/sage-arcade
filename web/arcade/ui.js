@@ -44,7 +44,7 @@ export class ArcadeUI {
     this.root.innerHTML = `
       <div class="amb" aria-hidden="true"><div class="amb-img a"></div><div class="amb-img b"></div><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
       <header class="bar">
-        <button class="brand" data-exit type="button" aria-label="Back to the cabinet"><span class="brand-dot"></span>Sage Arcade</button>
+        <button class="brand" data-exit type="button" aria-label="Back to the cabinet"><span class="brand-dot"></span>NU Launch</button>
         <nav class="seg" role="tablist" aria-label="Sections">
           <span class="seg-pill" aria-hidden="true"></span>
           <button role="tab" type="button" data-view="featured" aria-selected="true">Featured</button>

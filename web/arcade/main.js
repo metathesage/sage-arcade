@@ -1,4 +1,4 @@
-// SAGE ARCADE — landing: a futuristic cabinet in a dark studio. Enter flies the camera into the screen,
+// NU LAUNCH — landing: a futuristic cabinet in a dark studio. Enter flies the camera into the screen,
 // and the arcade opens full screen (ui.js). Three.js loads after the UI is ready, so the page is usable fast.
 import { ArcadeUI, featured, thumbUrl, displayTitle } from "./ui.js";
 import { Music } from "./music.js";
@@ -12,7 +12,10 @@ const $ = (s) => document.querySelector(s);
 async function loadCatalog() {
   const res = await fetch(STATIC ? "games.json" : "/api/games");
   if (!res.ok) throw new Error("catalog " + res.status);
-  return (await res.json()).games || [];
+  const all = (await res.json()).games || [];
+  // NU Launch showcase rule (deployed): Three.js + in-browser only.
+  // Local dev via arcade.py keeps the full library for testing.
+  return STATIC ? all.filter((g) => /three\.js/i.test(g.engine || g.kind || "") && g.url) : all;
 }
 function markPlayed(id) { try { const p = JSON.parse(localStorage.getItem(PLAYED_KEY) || "{}"); p[id] = new Date().toISOString(); localStorage.setItem(PLAYED_KEY, JSON.stringify(p)); } catch {} }
 
