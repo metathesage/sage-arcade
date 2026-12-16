@@ -1,340 +1,726 @@
-// SAGE ARCADE portal — renders the bento hero + cabinet feed from the real
-// catalog (games.json / /api/games). No placeholder data: every number and
-// image on the page comes from the catalog or the visitor's own submission.
-// Hosted games open directly; cabinet-only titles enter the 3D arcade (#enter).
+// NU LAUNCH storefront — spotlight, shelves, faceted library, game pages, ⌘K palette.
+// Every title, image and number comes from the real catalog (games.json / /api/games)
+// or from the visitor's own device (their list, what they played, their submissions).
+// The 3D cabinet (main.js) owns #enter, #music, #app and #stage; this file never touches its internals.
 import { featured, displayTitle } from "./ui.js";
 
 const STATIC = /[?&]static\b/.test(location.search) || !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
-const LS_KEY = "sage-portal-submits-v1";
-// ?motion=force overrides reduced-motion (diagnostics / QA in reduced-motion environments)
+const SUBMIT_KEY = "sage-portal-submits-v1";
+const LIST_KEY = "nu-launch-list-v1";
+const VIEW_KEY = "nu-launch-view-v1";
+const PLAYED_KEY = "sage-arcade-played-v1"; // shared with the 3D cabinet
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]motion=force/.test(location.search);
-const isThree = (g) => /three\.js/i.test(g.engine || g.kind || "");
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-let games = [];
-let featuredIds = new Set();
-let filter = "all";
-let query = "";
-let sortMode = "curated";
-let engineFilter = null;
-
-function badgeOf(g) {
-  if (g.local) return { text: "IN QA", cls: "bd-cabinet", key: "cabinet" };
-  if (featuredIds.has(g.id)) return { text: "FEATURED", cls: "bd-boom", key: "boom" };
-  if (g.url) return { text: "PLAYABLE", cls: "bd-live", key: "live" };
-  return { text: "CABINET", cls: "bd-cabinet", key: "cabinet" };
-}
-const metaOf = (g) => [g.engine || g.kind, g.year].filter(Boolean).join(" · ") || "web build";
-const thumbSrc = (g) => (g.thumb ? "thumbs/" + encodeURIComponent(g.id) + ".jpg" : null);
-
-function artInto(host, g, coverClass) {
-  const src = thumbSrc(g);
-  if (!src) { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; return; }
-  const img = document.createElement("img");
-  img.src = src; img.alt = ""; img.loading = "lazy";
-  img.addEventListener("error", () => { host.innerHTML = `<div class="${coverClass}">${esc(displayTitle(g))}</div>`; }, { once: true });
-  img.addEventListener("load", () => tintFromImage(img, g), { once: true });
-  host.innerHTML = "";
-  host.appendChild(img);
-}
-
-function enterArcade() {
-  const landing = $("#landing");
-  if (!landing || landing.classList.contains("gone")) return;
-  $("#enter")?.click();
-}
+const FINE = matchMedia("(pointer: fine)").matches;
+const SPOT_MS = 8000;
 // nulight sends X-Frame-Options: SAMEORIGIN — it refuses cross-origin framing,
 // so its game page launches the original site instead of the inline player.
 const FRAME_BLOCKED = new Set(["nulight"]);
-function openGame(g) {
-  // itch-style: every tile routes to its own game page (shareable, stays on NU Launch)
-  if (g && g.id) location.hash = "#/game/" + encodeURIComponent(g.id);
-  else enterArcade();
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? d; } catch { return d; } };
+const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// ------------------------------------------------------------------ genres (derived from catalog tags)
+const GENRES = [
+  { id: "shooter", name: "Shooters", tags: ["FPS", "Arena", "TDM", "PvP", "Firing Range", "Survival FPS", "Match"], g1: "#ef4444", g2: "#6d28d9" },
+  { id: "royale", name: "Battle royale", tags: ["Royale", "Battle Royale"], g1: "#06b6d4", g2: "#1e3a8a" },
+  { id: "roguelite", name: "Roguelite & horde", tags: ["Roguelite", "Horde", "Horde Survivor", "Waves", "Tower Defense"], g1: "#f97316", g2: "#9f1239" },
+  { id: "explore", name: "Open worlds", tags: ["Open World", "Survival", "Extraction", "Procedural", "Hub"], g1: "#10b981", g2: "#155e75" },
+  { id: "action", name: "Platform & action", tags: ["Platformer", "ARPG", "Top-Down", "Pixel"], g1: "#a855f7", g2: "#be185d" },
+  { id: "chill", name: "Story & cozy", tags: ["Cozy", "Story", "Garden"], g1: "#f472b6", g2: "#4338ca" },
+];
+const genresOf = (g) => GENRES.filter((G) => (g.tags || []).some((t) => G.tags.includes(t)));
+const primaryGenre = (g) => genresOf(g)[0] || null;
+
+// ------------------------------------------------------------------ state
+let games = [];
+let picks = new Set();
+const ui = {
+  genre: "all", status: "all", query: "", sort: "curated",
+  view: localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid",
+};
+let myList = new Set(readJSON(LIST_KEY, []));
+const played = () => readJSON(PLAYED_KEY, {});
+const score = (g) => g.scorecard?.overall ?? 0;
+const isEarly = (g) => /alpha|beta|indev/i.test(g.status || "");
+const isMature = (g) => (g.tags || []).includes("17+");
+const thumbSrc = (g) => (g.thumb ? "thumbs/" + encodeURIComponent(g.id) + ".jpg" : null);
+const titleOf = (g) => displayTitle(g);
+const subOf = (g) => String(g.subtitle || "").replace(/\s*\/\/\s*/g, " · ");
+const engineOf = (g) => g.engine || g.kind || "Web";
+const byId = (id) => games.find((g) => g.id === id);
+const fmtBytes = (n) => !n ? "—" : n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : n >= 1e6 ? Math.round(n / 1e6) + " MB" : Math.round(n / 1e3) + " KB";
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+// ------------------------------------------------------------------ colour from art
+const tintCache = new Map();
+function hueFromId(id) {
+  let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return [190, 205, 225, 258, 285, 318, 340, 16, 36, 158, 174][h % 11];
+}
+function sampleTint(img, g) {
+  if (tintCache.has(g.id)) return tintCache.get(g.id);
+  let out = null;
+  try {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 18;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 18, 18);
+    const d = ctx.getImageData(0, 0, 18, 18).data;
+    let best = null, bw = 0;
+    const buckets = new Map();
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255;
+      const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, dl = mx - mn;
+      if (dl < 0.12 || l < 0.12 || l > 0.92) continue;
+      const s = l > 0.5 ? dl / (2 - mx - mn) : dl / (mx + mn);
+      let h = mx === r ? ((gg - b) / dl + (gg < b ? 6 : 0)) : mx === gg ? (b - r) / dl + 2 : (r - gg) / dl + 4;
+      h = Math.round(h * 60) % 360;
+      const k = Math.round(h / 20) % 18, w = s * (1 - Math.abs(l - 0.5));
+      const e = buckets.get(k) || { w: 0, h: 0, s: 0 };
+      e.w += w; e.h += h * w; e.s += s * w; buckets.set(k, e);
+      if (e.w > bw) { bw = e.w; best = e; }
+    }
+    if (best && bw > 0.6) out = { h: Math.round(best.h / best.w), s: Math.min(85, Math.round((best.s / best.w) * 100) + 12) };
+  } catch {}
+  if (!out) out = { h: hueFromId(g.id), s: 66 };
+  tintCache.set(g.id, out);
+  return out;
+}
+const accentOf = (t) => `hsl(${t.h} ${t.s}% 64%)`;
+const glowOf = (t) => `hsl(${t.h} ${t.s}% 58% / .55)`;
+function applyTint(el, g, img) {
+  const t = img ? sampleTint(img, g) : (tintCache.get(g.id) || { h: hueFromId(g.id), s: 66 });
+  el.style.setProperty("--glow", glowOf(t));
+  el.style.setProperty("--accent", accentOf(t));
+  return t;
 }
 
-// ---- game page (itch-style): poster -> inline play, stays on-platform ----
-let currentGame = null, savedScroll = 0;
+function artEl(g, { cover = "nl-cover", eager = false } = {}) {
+  const src = thumbSrc(g);
+  const fallback = () => { const d = document.createElement("div"); d.className = cover; d.textContent = titleOf(g); return d; };
+  if (!src) return fallback();
+  const img = new Image();
+  img.src = src; img.alt = ""; img.decoding = "async";
+  if (!eager) img.loading = "lazy";
+  img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });
+  return img;
+}
+
+// ------------------------------------------------------------------ my list
+function isListed(id) { return myList.has(id); }
+function toggleList(id, btn) {
+  const g = byId(id); if (!g) return;
+  if (myList.has(id)) { myList.delete(id); toast(`Removed ${titleOf(g)} from your list`); }
+  else { myList.add(id); toast(`Saved ${titleOf(g)} to your list`); }
+  writeJSON(LIST_KEY, [...myList]);
+  if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+  syncListUI();
+}
+function syncFavs() {
+  $$("[data-fav]").forEach((b) => {
+    const on = myList.has(b.dataset.fav);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", (on ? "Remove from" : "Add to") + " my list");
+    const label = b.querySelector("span"); if (label) label.textContent = on ? "In your list" : "Add to list";
+  });
+}
+function syncListUI() {
+  syncFavs();
+  const n = myList.size, badge = $("#nav-list-count");
+  badge.textContent = n; badge.hidden = !n;
+  renderRow($("#mylist-row"), games.filter((g) => myList.has(g.id)));
+  $("#mylist-empty").hidden = n > 0;
+  $("#mylist-row").hidden = !n;
+  $("#mylist-note").textContent = n ? `${plural(n, "game")} · saved on this device` : "saved on this device";
+  $$('[data-scroll="mylist-row"]').forEach((b) => (b.hidden = !n));
+  if (ui.sort === "mylist") renderLibrary(false);
+}
+function favButton(g, cls = "nl-fav") {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = cls; b.dataset.fav = g.id;
+  b.setAttribute("aria-pressed", String(isListed(g.id)));
+  b.setAttribute("aria-label", (isListed(g.id) ? "Remove from" : "Add to") + " my list");
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>`;
+  b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toggleList(g.id, b); });
+  return b;
+}
+
+// ------------------------------------------------------------------ cards
+function badgesFor(g) {
+  const out = [];
+  if (g.local) out.push(`<span class="nl-badge nl-badge-qa">In QA</span>`);
+  else if (picks.has(g.id)) out.push(`<span class="nl-badge nl-badge-pick">Staff pick</span>`);
+  if (isEarly(g)) out.push(`<span class="nl-badge nl-badge-ea">Early access</span>`);
+  if (isMature(g)) out.push(`<span class="nl-badge">17+</span>`);
+  return out.join("");
+}
+const href = (g) => "#/game/" + encodeURIComponent(g.id);
+function card(g, { rank = 0, eager = false } = {}) {
+  const el = document.createElement("article");
+  el.className = "nl-card";
+  const tags = (g.tags || []).filter((t) => t !== "17+").slice(0, 3);
+  const a = g.assets || {};
+  el.innerHTML = `
+    <a class="nl-card-hit" href="${href(g)}" aria-label="${esc(titleOf(g) + (g.subtitle ? " — " + subOf(g) : ""))}"></a>
+    <div class="nl-art">
+      ${rank ? `<span class="nl-rank" aria-hidden="true">${rank}</span>` : ""}
+      <div class="nl-badges">${badgesFor(g)}</div>
+      <span class="nl-hoverplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Play</span>
+    </div>
+    <div class="nl-body">
+      <h3 class="nl-title">${esc(titleOf(g))}</h3>
+      <p class="nl-sub">${esc(subOf(g) || engineOf(g))}</p>
+      <p class="nl-card-desc">${esc(g.desc || "")}</p>
+      <div class="nl-card-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="nl-stats">${a.models3d ? `<span><b>${a.models3d}</b> 3D models</span>` : ""}${a.audio ? `<span><b>${a.audio}</b> audio</span>` : ""}<span>${esc(engineOf(g))}</span></div>
+    </div>`;
+  const art = el.querySelector(".nl-art");
+  const img = artEl(g, { eager });
+  art.prepend(img);
+  applyTint(el, g);
+  if (img.tagName === "IMG") {
+    const done = () => applyTint(el, g, img);
+    img.complete && img.naturalWidth ? done() : img.addEventListener("load", done, { once: true });
+  }
+  if (!g.local) el.appendChild(favButton(g));
+  return el;
+}
+function renderRow(host, list, opts = {}) {
+  if (!host) return;
+  host.replaceChildren(...list.map((g, i) => card(g, { rank: opts.ranked ? i + 1 : 0 })));
+  updateArrows(host);
+}
+
+// glare follows the pointer on any card (cheap: two custom properties)
+if (FINE && !REDUCED) {
+  document.addEventListener("pointermove", (e) => {
+    const c = e.target.closest?.(".nl-card"); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+    c.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+  }, { passive: true });
+}
+
+// row arrows
+function updateArrows(row) {
+  if (!row?.id) return;
+  const max = row.scrollWidth - row.clientWidth - 2;
+  $$(`[data-scroll="${row.id}"]`).forEach((b) => {
+    b.disabled = +b.dataset.dir < 0 ? row.scrollLeft <= 2 : row.scrollLeft >= max;
+  });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-scroll]"); if (!b) return;
+  const row = document.getElementById(b.dataset.scroll); if (!row) return;
+  row.scrollBy({ left: row.clientWidth * 0.86 * +b.dataset.dir, behavior: REDUCED ? "auto" : "smooth" });
+});
+$$(".nl-row").forEach((row) => row.addEventListener("scroll", () => updateArrows(row), { passive: true }));
+addEventListener("resize", () => $$(".nl-row").forEach(updateArrows), { passive: true });
+
+// ------------------------------------------------------------------ spotlight carousel
+const spot = { list: [], i: 0, timer: 0, hover: false };
+function renderSpotlight() {
+  spot.list = games.filter((g) => !g.local && picks.has(g.id) && g.thumb)
+    .sort((a, b) => score(b) - score(a)).slice(0, 6);
+  if (spot.list.length < 3) spot.list = games.filter((g) => !g.local && g.thumb).slice(0, 6);
+  const media = $("#spot-media"), rail = $("#spot-rail");
+  media.replaceChildren(...spot.list.map((g, i) => {
+    const f = document.createElement("figure");
+    const img = artEl(g, { eager: i < 2 });
+    if (img.tagName === "IMG") img.addEventListener("load", () => { sampleTint(img, g); if (spot.list[spot.i] === g) paintSpotAccent(); }, { once: true });
+    f.appendChild(img);
+    return f;
+  }));
+  rail.replaceChildren(...spot.list.map((g, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "nl-thumb"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", titleOf(g));
+    b.style.setProperty("--dur", SPOT_MS + "ms");
+    b.innerHTML = `<span class="nl-thumb-label">${esc(titleOf(g))}</span><span class="nl-prog"></span>`;
+    b.prepend(artEl(g));
+    b.addEventListener("click", () => showSpot(i, true));
+    return b;
+  }));
+  showSpot(0, false, true);
+  const s = $("#spotlight");
+  s.addEventListener("pointerenter", () => { spot.hover = true; s.classList.add("paused"); });
+  s.addEventListener("pointerleave", () => { spot.hover = false; s.classList.remove("paused"); });
+  s.addEventListener("focusin", () => { spot.hover = true; s.classList.add("paused"); });
+  s.addEventListener("focusout", (e) => { if (!s.contains(e.relatedTarget)) { spot.hover = false; s.classList.remove("paused"); } });
+  // swipe on touch
+  let x0 = null;
+  s.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  s.addEventListener("touchend", (e) => {
+    if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showSpot(spot.i + (dx < 0 ? 1 : -1), true);
+  });
+  tickSpot();
+}
+function paintSpotAccent() {
+  const g = spot.list[spot.i]; if (!g) return;
+  const t = tintCache.get(g.id) || { h: hueFromId(g.id), s: 66 };
+  $("#spotlight").style.setProperty("--accent", accentOf(t));
+}
+function showSpot(i, user = false, first = false) {
+  const n = spot.list.length; if (!n) return;
+  spot.i = ((i % n) + n) % n;
+  const g = spot.list[spot.i];
+  $$("#spot-media figure").forEach((f, k) => f.classList.toggle("on", k === spot.i));
+  $$("#spot-rail .nl-thumb").forEach((b, k) => {
+    b.setAttribute("aria-selected", String(k === spot.i));
+    // restart the progress bar
+    const p = b.querySelector(".nl-prog"); if (p) { p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
+  });
+  paintSpotAccent();
+  const copy = $("#spot-copy");
+  const fill = () => {
+    const genre = primaryGenre(g);
+    $("#spot-kicker").textContent = ["Staff pick", genre?.name].filter(Boolean).join("  ·  ");
+    $("#spot-title").textContent = titleOf(g);
+    $("#spot-sub").textContent = subOf(g);
+    $("#spot-desc").textContent = g.desc || "";
+    $("#spot-tags").innerHTML =
+      (isEarly(g) ? `<span class="nl-tag nl-tag-hot">Early access</span>` : `<span class="nl-tag nl-tag-hot">Free · plays instantly</span>`) +
+      (g.tags || []).map((t) => `<span class="nl-tag${t === "17+" ? " nl-tag-m" : ""}">${esc(t)}</span>`).join("");
+    const fav = $("#spot-fav"); fav.dataset.fav = g.id; syncFavs();
+    copy.classList.remove("swap");
+  };
+  if (first || REDUCED) fill(); else { copy.classList.add("swap"); setTimeout(fill, 260); }
+  if (user) tickSpot();
+}
+function tickSpot() {
+  clearTimeout(spot.timer);
+  if (REDUCED) return;
+  spot.timer = setTimeout(function step() {
+    const busy = spot.hover || document.hidden || document.body.classList.contains("game-view") ||
+      document.body.classList.contains("in-arcade") || $("#spotlight").getBoundingClientRect().bottom < 80;
+    if (!busy) showSpot(spot.i + 1);
+    spot.timer = setTimeout(step, SPOT_MS);
+  }, SPOT_MS);
+}
+$("#spot-play").addEventListener("click", () => openGame(spot.list[spot.i], { autoplay: true }));
+$("#spot-details").addEventListener("click", () => openGame(spot.list[spot.i]));
+$("#spot-fav").addEventListener("click", (e) => toggleList(e.currentTarget.dataset.fav, e.currentTarget));
+
+// ------------------------------------------------------------------ discover shelves
+function renderShelves() {
+  const ranked = games.filter((g) => !g.local && picks.has(g.id)).sort((a, b) => score(b) - score(a)).slice(0, 10);
+  renderRow($("#picks-row"), ranked, { ranked: true });
+
+  const p = played();
+  const recent = Object.entries(p).sort((a, b) => String(b[1]).localeCompare(String(a[1])))
+    .map(([id]) => byId(id)).filter(Boolean).slice(0, 12);
+  $("#continue-band").hidden = !recent.length;
+  renderRow($("#continue-row"), recent);
+
+  const tiles = $("#genre-tiles");
+  tiles.replaceChildren(...GENRES.map((G) => {
+    const list = games.filter((g) => !g.local && genresOf(g).includes(G));
+    if (!list.length) return null;
+    const lead = [...list].sort((a, b) => score(b) - score(a))[0];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "nl-genre";
+    b.style.setProperty("--g1", G.g1); b.style.setProperty("--g2", G.g2);
+    b.innerHTML = `<span class="nl-genre-art" aria-hidden="true"></span><strong>${esc(G.name)}</strong><span>${plural(list.length, "game")}</span>`;
+    if (lead?.thumb) b.querySelector(".nl-genre-art").appendChild(artEl(lead));
+    b.addEventListener("click", () => { setGenre(G.id); scrollToLibrary(); });
+    return b;
+  }).filter(Boolean));
+}
+
+// ------------------------------------------------------------------ library browser
+function matches(g) {
+  if (ui.genre !== "all" && !genresOf(g).some((G) => G.id === ui.genre)) return false;
+  if (ui.status === "playable" && isEarly(g)) return false;
+  if (ui.status === "alpha" && !isEarly(g)) return false;
+  if (!ui.query) return true;
+  const hay = [g.title, titleOf(g), g.subtitle, g.id, g.engine, g.status, g.desc, ...(g.tags || []), ...genresOf(g).map((G) => G.name)].join(" ").toLowerCase();
+  return ui.query.split(/\s+/).every((w) => hay.includes(w));
+}
+function sorted(list) {
+  const t = (a, b) => titleOf(a).localeCompare(titleOf(b));
+  const size = (g) => (g.assets ? (g.assets.models3d || 0) * 40 + (g.assets.audio || 0) + (g.assets.images || 0) * 0.2 : 0) + (g.size_bytes || 0) / 2e7;
+  if (ui.sort === "az") return list.sort(t);
+  if (ui.sort === "content") return list.sort((a, b) => size(b) - size(a) || t(a, b));
+  if (ui.sort === "mylist") return list.sort((a, b) => (myList.has(b.id) - myList.has(a.id)) || (picks.has(b.id) - picks.has(a.id)) || score(b) - score(a));
+  return list.sort((a, b) => (!!b.local - !!a.local) || (picks.has(b.id) - picks.has(a.id)) || score(b) - score(a) || t(a, b));
+}
+function renderChips() {
+  const host = $("#genre-chips");
+  const all = games.length;
+  const chips = [{ id: "all", name: "All games", n: all }, ...GENRES.map((G) => ({ id: G.id, name: G.name, n: games.filter((g) => genresOf(g).includes(G)).length })).filter((c) => c.n)];
+  host.innerHTML = chips.map((c) => `<button type="button" class="nl-chip${ui.genre === c.id ? " on" : ""}" data-genre="${c.id}" aria-pressed="${ui.genre === c.id}">${esc(c.name)} <b>${c.n}</b></button>`).join("");
+}
+function renderActive() {
+  const pills = [];
+  if (ui.genre !== "all") pills.push(["genre", GENRES.find((G) => G.id === ui.genre)?.name]);
+  if (ui.status !== "all") pills.push(["status", ui.status === "alpha" ? "Early access" : "Released"]);
+  if (ui.query) pills.push(["query", `“${ui.query}”`]);
+  const host = $("#active-filters");
+  host.hidden = !pills.length;
+  host.innerHTML = pills.map(([k, v]) => `<button type="button" class="nl-pill" data-clear="${k}">${esc(v)}<i aria-hidden="true">×</i><span class="sr-only">Remove filter</span></button>`).join("") +
+    (pills.length > 1 ? `<button type="button" class="nl-linkbtn" data-clear="all">Clear all</button>` : "");
+}
+function renderLibrary(animate = true) {
+  const shown = sorted(games.filter(matches));
+  const grid = $("#feed-grid");
+  grid.classList.toggle("list", ui.view === "list");
+  grid.replaceChildren(...shown.map((g, i) => {
+    const c = card(g, { eager: i < 8 });
+    if (animate) c.style.setProperty("--i", Math.min(i, 16)); else c.style.animation = "none";
+    return c;
+  }));
+  $("#feed-empty").hidden = shown.length > 0;
+  const total = games.filter((g) => !g.local).length;
+  $("#feed-note").textContent = shown.length === games.length
+    ? `${plural(total, "game")} · every one plays in your browser`
+    : `Showing ${shown.length} of ${plural(total, "game")}`;
+  renderChips();
+  renderActive();
+  $$("[data-status]").forEach((b) => { b.classList.toggle("on", b.dataset.status === ui.status); b.setAttribute("aria-pressed", String(b.dataset.status === ui.status)); });
+  $$("[data-view]").forEach((b) => { b.classList.toggle("on", b.dataset.view === ui.view); b.setAttribute("aria-pressed", String(b.dataset.view === ui.view)); });
+  $("#sort-select").value = ui.sort;
+}
+function setGenre(id) { ui.genre = id; renderLibrary(); }
+function scrollToLibrary() {
+  const el = $("#library-browser");
+  if (document.body.classList.contains("game-view")) { location.hash = "#library-browser"; return; }
+  el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+}
+function clearFilters() {
+  ui.genre = "all"; ui.status = "all"; ui.query = ""; $("#portal-search").value = "";
+  renderLibrary();
+}
+$("#genre-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-genre]"); if (b) setGenre(b.dataset.genre); });
+$$("[data-status]").forEach((b) => b.addEventListener("click", () => { ui.status = b.dataset.status; renderLibrary(); }));
+$$("[data-view]").forEach((b) => b.addEventListener("click", () => { ui.view = b.dataset.view; localStorage.setItem(VIEW_KEY, ui.view); renderLibrary(); }));
+$("#sort-select").addEventListener("change", (e) => { ui.sort = e.target.value; renderLibrary(); });
+let qTimer = 0;
+$("#portal-search").addEventListener("input", (e) => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { ui.query = e.target.value.trim().toLowerCase(); renderLibrary(false); }, 90);
+});
+$("#active-filters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-clear]"); if (!b) return;
+  const k = b.dataset.clear;
+  if (k === "all") return clearFilters();
+  if (k === "genre") ui.genre = "all";
+  if (k === "status") ui.status = "all";
+  if (k === "query") { ui.query = ""; $("#portal-search").value = ""; }
+  renderLibrary();
+});
+$("#clear-filters").addEventListener("click", clearFilters);
+
+// ------------------------------------------------------------------ game page
+let current = null, savedScroll = 0, autoplayNext = false;
+function openGame(g, { autoplay = false } = {}) {
+  if (!g) return;
+  autoplayNext = autoplay;
+  if (location.hash === href(g)) route(); else location.hash = href(g);
+}
+function markPlayed(g) { const p = played(); p[g.id] = new Date().toISOString(); writeJSON(PLAYED_KEY, p); }
 function stopStage() {
   const stage = $("#gv-stage"), frame = $("#gv-frame");
-  if (!stage || !frame) return;
-  frame.removeAttribute("src");
-  frame.hidden = true;
+  frame.removeAttribute("src"); frame.hidden = true;
   stage.classList.remove("is-playing");
-  const acts = $("#gv-stage-actions"); if (acts) acts.hidden = true;
-  const play = $("#gv-play"); if (play) play.hidden = false;
-}
-function showHome() {
-  stopStage();
-  currentGame = null;
-  document.body.classList.remove("game-view");
-  const gv = $("#game-view"); if (gv) gv.hidden = true;
-  if (savedScroll) { window.scrollTo(0, savedScroll); savedScroll = 0; }
-}
-function showGame(g) {
-  if (!document.body.classList.contains("game-view")) savedScroll = window.scrollY;
-  currentGame = g;
-  stopStage();
-  const gv = $("#game-view");
-  gv.hidden = false;
-  document.body.classList.add("game-view");
-  $("#gv-title").textContent = displayTitle(g);
-  $("#gv-subtitle").textContent = g.subtitle || "";
-  $("#gv-meta").textContent = metaOf(g) + (g.status ? " · " + g.status : "");
-  $("#gv-tags").innerHTML = (g.tags || []).map((t) => `<span class="p-tag gv-tag">${esc(t)}</span>`).join("");
-  const blocked = FRAME_BLOCKED.has(g.id);
-  $("#gv-play").textContent = blocked ? "PLAY ON ORIGINAL SITE ↗" : "▶ PLAY";
-  $("#gv-note").textContent = blocked
-    ? "This game blocks embedding — it launches full-screen on its own site."
-    : "Plays instantly right here, click the game to take control. ESC or STOP returns to the poster.";
-  const ext = $("#gv-external");
-  ext.href = g.url || "#";
-  $("#gv-external-stage").href = g.url || "#";
-  $("#gv-desc").textContent = g.desc || "No description yet.";
-  const bits = [];
-  if (g.assets) bits.push(`${g.assets.models3d || 0} 3D models · ${g.assets.images || 0} images · ${g.assets.audio || 0} audio on board`);
-  if (Array.isArray(g.models_detected) && g.models_detected.length)
-    bits.push("Built with " + g.models_detected.map((m) => `${m[0]} ×${m[1]}`).join(" · "));
-  const prov = $("#gv-provenance");
-  prov.innerHTML = bits.map((x) => `<span>${esc(x)}</span>`).join("");
-  prov.hidden = !bits.length;
-  const sc = g.scorecard || {};
-  const rows = [["Playability", sc.playability], ["Systems", sc.systems], ["Content", sc.content], ["Polish", sc.polish], ["Tooling", sc.tooling]]
-    .filter(([, v]) => typeof v === "number");
-  $("#gv-score").innerHTML = `<h3>Scorecard</h3>` +
-    rows.map(([k, v]) => `<div class="gv-sc-row"><span>${k}</span><span class="gv-sc-bar"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("") +
-    (typeof sc.overall === "number" ? `<div class="gv-sc-overall"><span>Overall</span><strong class="metal-text">${sc.overall}</strong></div>` : "");
-  const rel = games.filter((x) => x.id !== g.id)
-    .sort((x, y) => ((y.engine === g.engine) - (x.engine === g.engine)) || ((featuredIds.has(y.id) ? 1 : 0) - (featuredIds.has(x.id) ? 1 : 0)))
-    .slice(0, 6);
-  const relHost = $("#gv-related");
-  relHost.innerHTML = "";
-  for (const r of rel) {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "b-tile gv-rel";
-    btn.innerHTML = `<span class="gv-rel-art"></span><span class="gv-rel-title">${esc(displayTitle(r))}</span>`;
-    artInto(btn.querySelector(".gv-rel-art"), r, "p-cover");
-    tintFromImage(btn.querySelector("img"), r);
-    btn.addEventListener("click", () => { location.hash = "#/game/" + encodeURIComponent(r.id); });
-    relHost.appendChild(btn);
-  }
-  artInto($("#gv-poster"), g, "gv-cover");
-  window.scrollTo(0, 0);
-  const gs = window.gsap;
-  if (gs && !REDUCED) gs.fromTo("#game-view > *", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: "power3.out", clearProps: "opacity" });
+  $("#gv-stage-actions").hidden = true;
+  $("#gv-play").hidden = false;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 function playStage() {
-  const g = currentGame; if (!g) return;
-  if (FRAME_BLOCKED.has(g.id)) { if (g.url) window.open(g.url, "_blank", "noopener"); return; }
-  const stage = $("#gv-stage"), frame = $("#gv-frame");
+  const g = current; if (!g) return;
+  markPlayed(g);
+  if (FRAME_BLOCKED.has(g.id) || !g.url) { if (g.url) window.open(g.url, "_blank", "noopener"); return; }
+  const frame = $("#gv-frame");
   if (frame.getAttribute("src") !== g.url) frame.src = g.url;
   frame.hidden = false;
-  stage.classList.add("is-playing");
+  $("#gv-stage").classList.add("is-playing");
   $("#gv-stage-actions").hidden = false;
   $("#gv-play").hidden = true;
+  if (innerWidth < 980) $("#gv-stage").scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
   try { frame.focus(); frame.contentWindow?.focus(); } catch {}
+}
+function showHome() {
+  if (!document.body.classList.contains("game-view")) return;
+  stopStage();
+  current = null;
+  document.body.classList.remove("game-view");
+  $("#game-view").hidden = true;
+  $("#home-view").hidden = false;
+  document.title = "NU Launch — play AI-built browser games instantly";
+  renderShelves(); // "Jump back in" picks up what was just played
+  scrollTo(0, savedScroll); savedScroll = 0;
+}
+function showGame(g) {
+  if (!document.body.classList.contains("game-view")) savedScroll = scrollY;
+  current = g;
+  stopStage();
+  document.body.classList.add("game-view");
+  $("#home-view").hidden = true;
+  $("#game-view").hidden = false;
+  document.title = `${titleOf(g)} — play free in your browser · NU Launch`;
+
+  const gv = $("#game-view");
+  const t = tintCache.get(g.id) || { h: hueFromId(g.id), s: 66 };
+  gv.style.setProperty("--accent", accentOf(t));
+  const bd = $("#gv-backdrop"); bd.replaceChildren(); if (g.thumb) bd.appendChild(artEl(g, { eager: true }));
+  const genre = primaryGenre(g);
+  $("#gv-crumb-genre").textContent = genre?.name || engineOf(g);
+  $("#gv-meta").textContent = [genre?.name, engineOf(g), g.year].filter(Boolean).join("  ·  ");
+  $("#gv-title").textContent = titleOf(g);
+  $("#gv-subtitle").textContent = subOf(g);
+  $("#gv-tags").innerHTML = (isEarly(g) ? `<span class="nl-tag nl-tag-hot">Early access</span>` : "") +
+    (g.tags || []).map((x) => `<span class="nl-tag${x === "17+" ? " nl-tag-m" : ""}">${esc(x)}</span>`).join("");
+
+  const blocked = FRAME_BLOCKED.has(g.id) || !g.url;
+  $("#gv-playlabel").textContent = blocked ? "Play on the game's own site ↗" : "Play in browser";
+  $("#gv-cta span").textContent = blocked ? "Play now — opens new tab" : "Play now — free";
+  $("#gv-note").textContent = blocked
+    ? "This game blocks embedding, so it opens full-screen on its own site."
+    : "Click the game to give it your keyboard and mouse. Press Esc or Stop to come back.";
+  const ext = $("#gv-external"), ext2 = $("#gv-external-stage");
+  ext.href = ext2.href = g.url || "#"; ext.hidden = !g.url;
+
+  const fav = $("#gv-fav"); fav.dataset.fav = g.id; fav.hidden = !!g.local;
+  syncFavs();
+
+  $("#gv-desc").textContent = g.desc || "The creator hasn't written a description yet.";
+  const a = g.assets || {};
+  const facts = [
+    ["Engine", engineOf(g)],
+    ["Build", isEarly(g) ? "Early access" : g.local ? "In QA" : "Released"],
+    ["Year", g.year],
+    ["3D models", a.models3d],
+    ["Audio files", a.audio],
+    ["Project size", g.size_bytes ? fmtBytes(g.size_bytes) : null],
+  ].filter(([, v]) => v !== undefined && v !== null && v !== "");
+  $("#gv-facts").innerHTML = facts.map(([k, v]) => `<div class="gv-fact"><span>${esc(k)}</span><b>${esc(typeof v === "number" ? v.toLocaleString() : v)}</b></div>`).join("");
+  const tools = Array.isArray(g.models_detected) ? g.models_detected : [];
+  const prov = $("#gv-provenance");
+  prov.innerHTML = tools.length ? `<span>Made with</span>` + tools.map((m) => `<span class="nl-tag">${esc(m[0])} <b style="opacity:.6;margin-left:5px">×${esc(m[1])}</b></span>`).join("") : "";
+  prov.hidden = !tools.length;
+
+  const sc = g.scorecard || {};
+  const rows = [["Playability", sc.playability], ["Systems", sc.systems], ["Content", sc.content], ["Polish", sc.polish], ["Tooling", sc.tooling]].filter(([, v]) => typeof v === "number");
+  const box = $("#gv-score");
+  box.hidden = !rows.length && typeof sc.overall !== "number";
+  box.innerHTML = `<h3>Studio scorecard <small>estimate, not a review</small></h3>` +
+    (typeof sc.overall === "number" ? `<div class="gv-sc-top"><div class="gv-ring" style="--v:${sc.overall}"><b>${sc.overall}</b></div><p>How finished this build is, scored by the studio across five areas.</p></div>` : "") +
+    rows.map(([k, v]) => `<div class="gv-sc-row"><span>${k}</span><span class="gv-sc-bar"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join("");
+
+  const myG = genresOf(g);
+  const rel = games.filter((x) => x.id !== g.id && !x.local)
+    .map((x) => ({ x, w: genresOf(x).filter((G) => myG.includes(G)).length * 10 + (x.engine === g.engine ? 2 : 0) + (picks.has(x.id) ? 1 : 0) + score(x) / 100 }))
+    .sort((p, q) => q.w - p.w).slice(0, 10).map((p) => p.x);
+  renderRow($("#gv-related"), rel);
+  $("#gv-related").scrollLeft = 0;
+
+  $("#gv-poster").replaceChildren(artEl(g, { eager: true }));
+  scrollTo(0, 0);
+  $("#gv-back").focus({ preventScroll: true });
+  if (autoplayNext) { autoplayNext = false; playStage(); }
 }
 function route() {
   const m = location.hash.match(/^#\/game\/(.+)$/);
-  const g = m ? games.find((x) => x.id === decodeURIComponent(m[1])) : null;
-  if (g) showGame(g); else showHome();
+  const g = m ? byId(decodeURIComponent(m[1])) : null;
+  if (g) return showGame(g);
+  const wasGame = document.body.classList.contains("game-view");
+  showHome();
+  const id = location.hash.slice(1);
+  const target = id && !id.startsWith("/") && id !== "arcade" ? document.getElementById(id) : null;
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: wasGame || REDUCED ? "auto" : "smooth", block: "start" }));
+  else if (location.hash === "#/") scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
 }
-$("#gv-play")?.addEventListener("click", playStage);
-$("#gv-stop")?.addEventListener("click", () => stopStage());
-$("#gv-full")?.addEventListener("click", () => {
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  else $("#gv-stage")?.requestFullscreen?.().catch(() => {});
-});
-$("#gv-external")?.addEventListener("click", (e) => { if (!currentGame?.url) e.preventDefault(); });
-$("#gv-arcade")?.addEventListener("click", enterArcade);
-$("#gv-back")?.addEventListener("click", () => { location.hash = ""; });
-$("#gv-share")?.addEventListener("click", async (e) => {
-  const btn = e.currentTarget, old = btn.textContent;
-  try { await navigator.clipboard.writeText(location.href); btn.textContent = "LINK COPIED ✓"; }
-  catch { btn.textContent = "COPY THIS PAGE URL"; }
-  setTimeout(() => { btn.textContent = old; }, 1600);
-});
 addEventListener("hashchange", route);
+$("#gv-play").addEventListener("click", playStage);
+$("#gv-cta").addEventListener("click", playStage);
+$("#gv-stop").addEventListener("click", stopStage);
+$("#gv-full").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else $("#gv-stage").requestFullscreen?.().catch(() => {});
+});
+$("#gv-fav").addEventListener("click", (e) => toggleList(e.currentTarget.dataset.fav, e.currentTarget));
+$("#gv-arcade").addEventListener("click", () => $("#enter")?.click());
+$("#gv-back").addEventListener("click", () => {
+  if (history.length > 1 && savedScroll) history.back(); else location.hash = "#library-browser";
+});
+$("#gv-share").addEventListener("click", async (e) => {
+  const label = e.currentTarget.querySelector("span");
+  try { await navigator.clipboard.writeText(location.href); label.textContent = "Copied ✓"; toast("Link copied — share it anywhere"); }
+  catch { label.textContent = "Copy the URL"; }
+  setTimeout(() => { label.textContent = "Copy link"; }, 1800);
+});
 
-function fillBentoTile(el, g) {
-  if (!el || !g) return;
-  el.setAttribute("aria-label", "Play " + displayTitle(g));
-  el.innerHTML = "";
-  artInto(el, g, "b-cover");
-  const shade = document.createElement("span");
-  shade.className = "b-shade";
-  const meta = document.createElement("div");
-  meta.className = "b-game-meta";
-  meta.innerHTML = `<div><h2>${esc(displayTitle(g))}</h2><p>${esc(metaOf(g))}</p></div><span class="b-play">\u25B6 PLAY</span>`;
-  el.append(shade, meta);
-  el.addEventListener("click", () => openGame(g));
+// ------------------------------------------------------------------ command palette
+const pal = { open: false, items: [], sel: 0, opener: null };
+const ACTIONS = [
+  { label: "Surprise me", hint: "Open a random game", ico: "🎲", run: () => surprise() },
+  { label: "Browse the whole library", hint: "Filters, genres and sorting", ico: "▦", run: () => { location.hash = "#library-browser"; } },
+  { label: "Fly into the 3D arcade", hint: "The cabinet view", ico: "◇", run: () => $("#enter")?.click() },
+  { label: "Submit a game", hint: "Run the QA gate", ico: "↑", run: () => { location.hash = "#submit"; } },
+];
+function highlight(text, q) {
+  const s = esc(text); if (!q) return s;
+  const words = q.split(/\s+/).filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return words.length ? s.replace(new RegExp(`(${words.join("|")})`, "ig"), "<mark>$1</mark>") : s;
 }
-
-function tile(g) {
-  const b = badgeOf(g);
-  const el = document.createElement("button");
-  el.type = "button"; el.className = "b-tile p-tile";
-  el.innerHTML = `<div class="p-art"><span class="p-badge p-badge-ph"></span><span class="p-playchip">▶ PLAY</span></div><div class="p-meta"><strong>${esc(displayTitle(g))}</strong><span>${esc(metaOf(g))}</span></div>`;
-  const badge = el.querySelector(".p-badge");
-  const playchip = el.querySelector(".p-playchip");
-  badge.className = "p-badge " + b.cls;
-  badge.textContent = b.text;
-  artInto(el.querySelector(".p-art"), g, "p-cover");
-  el.querySelector(".p-art").prepend(badge, playchip);
-  el.setAttribute("aria-label", "Play " + displayTitle(g));
-  el.addEventListener("click", () => openGame(g));
-  return el;
-}
-
-function matches(g) {
-  const b = badgeOf(g);
-  if (engineFilter && (g.engine || g.kind) !== engineFilter) return false;
-  if (filter !== "all" && b.key !== filter) return false;
-  if (!query) return true;
-  return [g.title, g.id, g.engine, g.kind, g.status, ...(g.tags || [])].join(" ").toLowerCase().includes(query);
-}
-
-function renderFeed() {
-  const shown = games.filter(matches);
-  if (sortMode === "az") shown.sort((a, b) => displayTitle(a).localeCompare(displayTitle(b)));
-  else if (sortMode === "newest") shown.sort((a, b) => (b.year || 0) - (a.year || 0) || displayTitle(a).localeCompare(displayTitle(b)));
-  else if (sortMode === "engine") shown.sort((a, b) => String(a.engine || a.kind || "").localeCompare(String(b.engine || b.kind || "")) || displayTitle(a).localeCompare(displayTitle(b)));
-  else shown.sort((a, b) => (featuredIds.has(b.id) ? 1 : 0) - (featuredIds.has(a.id) ? 1 : 0));
-  $("#feed-grid").replaceChildren(...shown.map(tile));
-  $("#feed-empty").hidden = shown.length > 0;
-  const real = games.filter((g) => !g.local).length;
-  $("#feed-note").textContent = shown.length === real ? `${real} games` : `${shown.length} of ${real} games`;
-  const gs = window.gsap;
-  if (gs && shown.length && !REDUCED)
-    gs.fromTo("#feed-grid .p-tile", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.028, ease: "power3.out", overwrite: true, clearProps: "opacity" });
-}
-
-function renderBento() {
-  const feat = featured(games);
-  const playable = feat.filter((g) => g.url);
-  const picks = [...playable, ...feat.filter((g) => !playable.includes(g))];
-  fillBentoTile($("#bento-lead"), picks[0]);
-  fillBentoTile($("#bento-second"), picks[1]);
-  fillBentoTile($("#bento-third"), picks[2]);
-  $("#board-list").innerHTML = feat.slice(0, 4).map((g) =>
-    `<li><b>${esc(displayTitle(g))}</b><span>${esc([g.engine || g.kind, g.year].filter(Boolean).join(" · "))}</span></li>`).join("");
-  const real = games.filter((g) => !g.local);
-  const playableNow = games.filter((g) => g.url).length;
-  $("#catalog-pill").textContent = `${real.length} Three.js games · instantly playable`;
-}
-
-function loadLocal() {
-  try {
-    return (JSON.parse(localStorage.getItem(LS_KEY) || "[]")).map((s, i) =>
-      ({ id: "local-" + i, title: s.title, engine: s.genre, url: s.url || null, thumb: false, local: true }));
-  } catch { return []; }
-}
-
-function renderDashboard() {
-  const counts = { all: games.length, boom: 0, live: 0, cabinet: 0 };
-  for (const g of games) counts[badgeOf(g).key]++;
-  document.querySelectorAll("[data-count]").forEach((el) => {
-    const end = counts[el.dataset.count] ?? 0;
-    const gs = window.gsap;
-    if (gs && !REDUCED) {
-      const obj = { v: 0 };
-      gs.to(obj, { v: end, duration: 0.8, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(obj.v); } });
-    } else el.textContent = end;
-  });
-  const byEngine = new Map();
-  for (const g of games) { const e = g.engine || g.kind; if (e) byEngine.set(e, (byEngine.get(e) || 0) + 1); }
-  const rows = [...byEngine.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const max = rows[0]?.[1] || 1;
-  const list = $("#engine-list");
-  if (list) list.innerHTML = rows.map(([name, n]) =>
-    `<li><button type="button" class="p-engine-row" data-engine="${esc(name)}"><span>${esc(name)}</span><span class="p-ebar"><i style="width:${Math.round((n / max) * 100)}%"></i></span><b>${n}</b></button></li>`).join("");
-  const gs2 = window.gsap;
-  if (gs2 && !REDUCED)
-    gs2.from("#engine-list .p-ebar i", { scaleX: 0, transformOrigin: "left center", duration: 0.8, stagger: 0.035, ease: "power3.out", clearProps: "scaleX" });
-}
-
-function tintFromImage(img, game) {
-  try {
-    const tile = img.closest(".b-tile"); if (!tile) return;
-    const cv = document.createElement("canvas"); cv.width = cv.height = 16;
-    const ctx = cv.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, 16, 16);
-    const d = ctx.getImageData(0, 0, 16, 16).data;
-    const hslOf = (r, g, b) => {
-      const mx = Math.max(r, g, b) / 255, mn = Math.min(r, g, b) / 255, l = (mx + mn) / 2;
-      if (mx === mn) return [220, 0.08, l];
-      const dlt = mx - mn;
-      const s = l > 0.5 ? dlt / (2 - mx - mn) : dlt / (mx + mn);
-      let h = mx === (r / 255) ? ((g - b) / 255 / dlt + (g < b ? 6 : 0)) : mx === (g / 255) ? (b - r) / 255 / dlt + 2 : (r - g) / 255 / dlt + 4;
-      return [h * 60, s, l];
-    };
-    let r = 0, g = 0, b = 0, n = 0, sr = 0, sg = 0, sb = 0, sn = 0;
-    for (let i = 0; i < d.length; i += 16) {
-      const pr = d[i], pg = d[i + 1], pb = d[i + 2];
-      r += pr; g += pg; b += pb; n++;
-      if (hslOf(pr, pg, pb)[1] > 0.28) { sr += pr; sg += pg; sb += pb; sn++; }
-    }
-    let [h, s, l] = sn >= 3 ? hslOf(sr / sn, sg / sn, sb / sn) : hslOf(r / n, g / n, b / n);
-    if (sn < 3) {
-      // monochrome art: deterministic spectral identity from the game id
-      const seed = String(game?.id || game?.title || "nu-launch");
-      let hash = 0; for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-      const hues = [190, 205, 225, 258, 285, 318, 340, 16, 36, 158, 174];
-      h = hues[hash % hues.length]; s = 0.62;
-      l = Math.min(0.62, Math.max(0.5, l));
-    }
-    l = Math.min(0.68, Math.max(0.42, l));
-    tile.style.setProperty("--glow", `hsla(${Math.round(h)} ${Math.round(Math.min(88, s * 100 + 14))} ${Math.round(l * 100)}% / 0.55)`);
-  } catch {}
-}
-
-async function boot() {
-  let catalog = [];
-  try {
-    const res = await fetch(STATIC ? "games.json" : "/api/games");
-    if (res.ok) catalog = (await res.json()).games || [];
-  } catch {}
-  if (!catalog.length) {
-    try {
-      const res2 = await fetch("games.json");
-      if (res2.ok) catalog = (await res2.json()).games || [];
-    } catch {}
+function palSearch(q) {
+  const items = [];
+  if (!q) {
+    games.filter((g) => picks.has(g.id) && !g.local).sort((a, b) => score(b) - score(a)).slice(0, 5)
+      .forEach((g) => items.push({ kind: "game", group: "Staff picks", g }));
+  } else {
+    const ws = q.split(/\s+/);
+    games.map((g) => {
+      const t = titleOf(g).toLowerCase(), hay = [t, g.subtitle, g.id, g.engine, g.desc, ...(g.tags || []), ...genresOf(g).map((G) => G.name)].join(" ").toLowerCase();
+      if (!ws.every((w) => hay.includes(w))) return null;
+      const w = (t.startsWith(q) ? 100 : 0) + (t.includes(q) ? 50 : 0) + ws.filter((x) => t.includes(x)).length * 10 + score(g) / 100;
+      return { g, w };
+    }).filter(Boolean).sort((a, b) => b.w - a.w).slice(0, 8)
+      .forEach(({ g }) => items.push({ kind: "game", group: "Games", g }));
   }
-  games = [...loadLocal(), ...catalog].filter((g) => (g.local ? !!g.url : isThree(g) && !!g.url));
-  featuredIds = new Set(featured(games).map((g) => g.id));
-  renderBento();
-  renderFeed();
-  renderDashboard();
-  route();
-  initGsap();
+  GENRES.filter((G) => !q || G.name.toLowerCase().includes(q) || G.tags.some((t) => t.toLowerCase().includes(q)))
+    .filter((G) => games.some((g) => genresOf(g).includes(G))).slice(0, q ? 3 : 6)
+    .forEach((G) => items.push({ kind: "genre", group: "Genres", G }));
+  ACTIONS.filter((a) => !q || (a.label + " " + a.hint).toLowerCase().includes(q))
+    .forEach((a) => items.push({ kind: "action", group: "Actions", a }));
+  return items;
 }
-
-$("#launch-btn")?.addEventListener("click", enterArcade);
-$("#portal-search")?.addEventListener("input", (e) => { engineFilter = null; query = e.target.value.trim().toLowerCase(); renderFeed(); });
-$("#engine-list")?.addEventListener("click", (e) => {
-  const btn = e.target.closest(".p-engine-row"); if (!btn) return;
-  engineFilter = engineFilter === btn.dataset.engine ? null : btn.dataset.engine;
-  query = "";
-  const s = $("#portal-search"); if (s) s.value = engineFilter || "";
-  renderFeed();
-});
-$("#sort-select")?.addEventListener("change", (e) => { sortMode = e.target.value; renderFeed(); });
-document.querySelector(".p-rail")?.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-filter]"); if (!btn) return;
-  setFilter(btn.dataset.filter);
-});
-function setFilter(f) {
-  filter = f;
-  document.querySelectorAll("[data-filter]").forEach((c) => c.classList.toggle("on", c.dataset.filter === f));
-  renderFeed();
+function palRender() {
+  const q = $("#pal-input").value.trim().toLowerCase();
+  pal.items = palSearch(q);
+  pal.sel = Math.min(pal.sel, Math.max(0, pal.items.length - 1));
+  const list = $("#pal-list");
+  if (!pal.items.length) { list.innerHTML = `<li class="nl-pal-none">No games match “${esc(q)}”.</li>`; return; }
+  let group = "", html = "";
+  pal.items.forEach((it, i) => {
+    if (it.group !== group) { group = it.group; html += `<li class="nl-pal-group" role="presentation">${esc(group)}</li>`; }
+    let ico, title, sub;
+    if (it.kind === "game") {
+      const src = thumbSrc(it.g);
+      ico = src ? `<img src="${src}" alt="">` : `<span class="nl-pal-ico">▶</span>`;
+      title = highlight(titleOf(it.g), q); sub = highlight([subOf(it.g), primaryGenre(it.g)?.name].filter(Boolean).join(" · "), q);
+    } else if (it.kind === "genre") {
+      ico = `<span class="nl-pal-ico" style="background:linear-gradient(135deg,${it.G.g1},${it.G.g2})"></span>`;
+      title = highlight(it.G.name, q); sub = plural(games.filter((g) => genresOf(g).includes(it.G)).length, "game");
+    } else {
+      ico = `<span class="nl-pal-ico">${it.a.ico}</span>`; title = highlight(it.a.label, q); sub = esc(it.a.hint);
+    }
+    html += `<li class="nl-pal-item" role="option" id="pal-opt-${i}" data-i="${i}" aria-selected="${i === pal.sel}">${ico}<span class="nl-pal-txt"><strong>${title}</strong><small>${sub}</small></span><span class="nl-pal-go">Enter ↵</span></li>`;
+  });
+  list.innerHTML = html;
+  $("#pal-input").setAttribute("aria-activedescendant", "pal-opt-" + pal.sel);
 }
-document.querySelectorAll("[data-goto-filter]").forEach((a) =>
-  a.addEventListener("click", () => setTimeout(() => setFilter(a.dataset.gotoFilter), 50)));
+function palMove(d) {
+  if (!pal.items.length) return;
+  pal.sel = (pal.sel + d + pal.items.length) % pal.items.length;
+  $$("#pal-list .nl-pal-item").forEach((li) => li.setAttribute("aria-selected", String(+li.dataset.i === pal.sel)));
+  $(`#pal-opt-${pal.sel}`)?.scrollIntoView({ block: "nearest" });
+  $("#pal-input").setAttribute("aria-activedescendant", "pal-opt-" + pal.sel);
+}
+function palRun(i) {
+  const it = pal.items[i]; if (!it) return;
+  closePalette(false);
+  if (it.kind === "game") openGame(it.g);
+  else if (it.kind === "genre") { setGenre(it.G.id); scrollToLibrary(); }
+  else it.a.run();
+}
+function openPalette(seed = "") {
+  if (pal.open || document.body.classList.contains("in-arcade")) return;
+  pal.open = true; pal.opener = document.activeElement; pal.sel = 0;
+  $("#palette").hidden = false;
+  document.body.classList.add("pal-open");
+  const inp = $("#pal-input"); inp.value = seed; palRender();
+  inp.focus();
+  requestAnimationFrame(() => { if (pal.open && document.activeElement !== inp) inp.focus(); });
+}
+function closePalette(restore = true) {
+  if (!pal.open) return;
+  pal.open = false;
+  $("#palette").hidden = true;
+  document.body.classList.remove("pal-open");
+  if (restore) pal.opener?.focus?.({ preventScroll: true });
+}
+$("#open-palette").addEventListener("click", () => openPalette());
+$("#pal-input").addEventListener("input", () => { pal.sel = 0; palRender(); });
+$("#pal-list").addEventListener("click", (e) => { const li = e.target.closest(".nl-pal-item"); if (li) palRun(+li.dataset.i); });
+$("#pal-list").addEventListener("pointermove", (e) => {
+  const li = e.target.closest(".nl-pal-item"); if (!li || +li.dataset.i === pal.sel) return;
+  pal.sel = +li.dataset.i; palMove(0);
+});
+$("#palette").addEventListener("click", (e) => { if (e.target.closest("[data-close-palette]")) closePalette(); });
 
-$("#submit-form")?.addEventListener("submit", async (e) => {
+// ------------------------------------------------------------------ keyboard
+// The cabinet (main.js) maps Enter/Space/arrows/WASD/P/C/1/5 to "fly into the arcade".
+// On this scrolling page those keys belong to the page, so they stop here (capture phase);
+// default actions still run, so Space scrolls and Enter still presses the focused button.
+const CABINET_KEYS = new Set(["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "A", "d", "D", "w", "W", "s", "S", "p", "P", "c", "C", "1", "5", "Backspace", "Tab"]);
+addEventListener("keydown", (e) => {
+  if (document.body.classList.contains("in-arcade") || $("#landing").classList.contains("gone")) return;
+  if (pal.open) {
+    if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); palMove(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palMove(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); palRun(pal.sel); }
+    else if (e.key === "Tab") e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+  const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
+  if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopPropagation(); openPalette(); return; }
+  if (e.key === "/" && !typing) { e.preventDefault(); e.stopPropagation(); openPalette(); return; }
+  if (e.key === "Escape" && document.body.classList.contains("game-view")) {
+    e.stopPropagation();
+    if (!$("#gv-frame").hidden) stopStage(); else $("#gv-back").click();
+    return;
+  }
+  if (e.key === "Escape" && typing && e.target.id === "portal-search" && e.target.value) {
+    e.target.value = ""; ui.query = ""; renderLibrary(false); e.stopPropagation(); return;
+  }
+  if (CABINET_KEYS.has(e.key)) e.stopPropagation();
+}, true);
+
+// ------------------------------------------------------------------ chrome: top bar, nav, toast, surprise
+const top = $("#nl-top");
+let raf = 0;
+addEventListener("scroll", () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    top.classList.toggle("scrolled", scrollY > 12);
+    let active = "discover";
+    if (!document.body.classList.contains("game-view")) {
+      for (const [id, key] of [["library-browser", "library"], ["mylist", "mylist"], ["submit", "submit"]]) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.35) active = key;
+      }
+      // library sits below "my list": prefer the last section whose top has passed
+    } else active = "library";
+    $$(".nl-nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === active));
+  });
+}, { passive: true });
+
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function surprise() {
+  const pool = games.filter((g) => g.url && !g.local && g.id !== current?.id);
+  if (pool.length) openGame(pool[Math.floor(Math.random() * pool.length)]);
+}
+$("#surprise").addEventListener("click", surprise);
+
+// ------------------------------------------------------------------ submit (QA gate, stored locally)
+function loadLocal() {
+  return readJSON(SUBMIT_KEY, []).map((s, i) => ({ id: "local-" + i, title: s.title, engine: s.genre, tags: [s.genre], url: s.url || null, thumb: false, local: true, status: "in qa", desc: "Submitted from this browser. Waiting on the live boom test." }));
+}
+$("#submit-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = new FormData(e.target);
+  const form = e.currentTarget, f = new FormData(form);
   const title = String(f.get("title") || "").trim();
   const genre = String(f.get("genre") || "Arcade");
   const url = String(f.get("url") || "").trim();
@@ -343,82 +729,41 @@ $("#submit-form")?.addEventListener("submit", async (e) => {
   const items = [...qa.children];
   items.forEach((li) => (li.className = ""));
   status.textContent = "Running the gate…";
-  for (const li of items) { await wait(380); li.classList.add("ok"); }
+  for (const li of items) { await wait(REDUCED ? 0 : 360); li.classList.add("ok"); }
   if (url && !/^https?:\/\//i.test(url)) {
     items[0].className = "bad";
     status.textContent = "Gate result: the play URL needs to start with http:// or https://.";
     return;
   }
-  games.unshift({ id: "local-" + Date.now(), title, engine: genre, url: url || null, thumb: false, local: true });
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
-    saved.unshift({ title, genre, url });
-    localStorage.setItem(LS_KEY, JSON.stringify(saved.slice(0, 12)));
-  } catch {}
-  renderFeed();
-  renderDashboard();
-  status.textContent = `Passed the gate — “${title}” is in the cabinet as IN QA. Draft build: stored in this browser until creator accounts launch.`;
-  e.target.reset();
-  document.querySelector("#cabinet")?.scrollIntoView({ behavior: "smooth" });
+  const saved = readJSON(SUBMIT_KEY, []);
+  saved.unshift({ title, genre, url });
+  writeJSON(SUBMIT_KEY, saved.slice(0, 12));
+  games = [...loadLocal().filter((g) => g.url), ...games.filter((g) => !g.local)];
+  renderLibrary();
+  status.textContent = url
+    ? `Passed the gate — “${title}” is in the library as In QA. Draft build: stored in this browser until creator accounts launch.`
+    : `Passed the gate — add a play URL so “${title}” can appear in the library.`;
+  form.reset();
+  if (url) { toast(`“${title}” is in the library`); scrollToLibrary(); }
 });
 
-// Page scroll owns Space/arrows on the portal; Enter/native buttons still work.
-addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.body.classList.contains("game-view") && !$("#gv-frame")?.hidden) { e.stopPropagation(); e.preventDefault(); stopStage(); return; }
-  const landing = $("#landing");
-  if (!landing || landing.classList.contains("gone")) return;
-  if (e.target.closest?.("input, textarea, select, button, a")) return;
-  if (e.key === " " || e.key.startsWith("Arrow")) {
-    e.stopPropagation(); e.preventDefault();
-    if (e.key === " ") window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" });
+// ------------------------------------------------------------------ boot
+async function boot() {
+  let catalog = [];
+  for (const src of STATIC ? ["games.json"] : ["/api/games", "games.json"]) {
+    try { const r = await fetch(src); if (r.ok) { catalog = (await r.json()).games || []; if (catalog.length) break; } } catch {}
   }
-}, true);
-
-// GSAP choreography — guarded: without the CDN or with reduced motion the
-// page simply renders statically (hero3d.js makes the same fallback).
-function initGsap() {
-  const g = window.gsap;
-  if (!g || REDUCED) return;
-  if (window.ScrollTrigger) g.registerPlugin(window.ScrollTrigger);
-  g.from(".b-hero-copy > *", { y: 26, opacity: 0, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.1, clearProps: "opacity" });
-  if (window.ScrollTrigger) {
-    g.set(".p-tile", { opacity: 0, y: 24 });
-    ScrollTrigger.batch(".p-tile", {
-      start: "top 94%",
-      onEnter: (els) => g.to(els, { opacity: 1, y: 0, duration: 0.65, stagger: 0.045, ease: "power3.out", overwrite: true }),
-    });
-  }
-  if (matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".b-actions .btn-metal, .b-actions .btn-dark").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        const r = btn.getBoundingClientRect();
-        g.to(btn, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.28, duration: 0.4, ease: "power2.out" });
-      });
-      btn.addEventListener("pointerleave", () =>
-        g.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }));
-    });
-  }
+  // NU Launch showcase rule: Three.js + playable in the browser.
+  const isThree = (g) => /three\.js/i.test(g.engine || g.kind || "");
+  games = [...loadLocal().filter((g) => g.url), ...catalog.filter((g) => isThree(g) && g.url)];
+  picks = new Set(featured(games.filter((g) => !g.local)).map((g) => g.id));
+  const total = games.filter((g) => !g.local).length;
+  $("#catalog-pill").textContent = `${total} games`;
+  $("#open-palette").setAttribute("aria-label", `Search ${total} games`);
+  renderSpotlight();
+  renderShelves();
+  renderLibrary();
+  syncListUI();
+  route();
 }
-
-function initTilt(scope) {
-  if (!scope || !matchMedia("(pointer: fine)").matches || REDUCED) return;
-  let current = null;
-  const reset = (el) => { if (el && window.gsap) window.gsap.to(el, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out", clearProps: "transform" }); };
-  scope.addEventListener("pointermove", (e) => {
-    const t = e.target.closest(".p-tile, .b-game"); if (!t) return;
-    if (current && current !== t) reset(current);
-    current = t;
-    const r = t.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    t.style.setProperty("--mx", (px * 100) + "%");
-    t.style.setProperty("--my", (py * 100) + "%");
-    if (window.gsap) window.gsap.to(t, { rotationY: (px - 0.5) * 10, rotationX: (0.5 - py) * 8, transformPerspective: 900, duration: 0.5, ease: "power2.out", overwrite: "auto" });
-  });
-  scope.addEventListener("pointerout", (e) => {
-    if (current && !current.contains(e.relatedTarget)) { reset(current); current = null; }
-  });
-}
-initTilt(document.querySelector(".p-bento"));
-initTilt(document.querySelector("#feed-grid"));
-
 boot();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#080809">
-<title>NU Launch — AI-built browser games, machined to be played</title>
-<meta name="description" content="NU Launch is a precision launchpad for Three.js browser games: ship a preview, pass the QA gate, earn your boom. Every game plays instantly in your browser.">
+<meta name="theme-color" content="#07070a">
+<title>NU Launch — play AI-built browser games instantly</title>
+<meta name="description" content="NU Launch is a library of finished Three.js browser games. Every title plays instantly in your browser — no downloads, no installs, no accounts.">
 <meta property="og:title" content="NU Launch">
-<meta property="og:description" content="AI-built browser games, machined to be played. Free to submit, tested live, creators keep 70%.">
+<meta property="og:description" content="A library of finished AI-built browser games. Click a game, it plays. Free to submit; creators keep 70%.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23909399'/%3E%3Cstop offset='1' stop-color='%23e8e9ed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23080809'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='7' fill='none' stroke='url(%23g)' stroke-width='3' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,172 +24,258 @@
 <div id="flash" aria-hidden="true"></div>
 
 <div id="landing">
-  <header class="p-top">
-    <a class="p-brand" href="#top" aria-label="NU Launch home">
-      <svg class="p-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="none" stroke="url(#mg)" stroke-width="3"/><ellipse cx="24" cy="24" rx="21" ry="6.5" fill="none" stroke="url(#mg)" stroke-width="2.4" transform="rotate(-18 24 24)"/><circle cx="41" cy="16" r="2.2" fill="#fff"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#8f939c"/><stop offset="1" stop-color="#e6e7ea"/></linearGradient></defs></svg>
-      <span class="p-brand-word"><strong>NU</strong><small>LAUNCH</small></span>
+  <a class="nl-skip" href="#library-browser">Skip to the library</a>
+
+  <header class="nl-top" id="nl-top">
+    <a class="nl-brand" href="#/" aria-label="NU Launch home">
+      <svg class="nl-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="none" stroke="url(#mg)" stroke-width="3"/><ellipse cx="24" cy="24" rx="21" ry="6.5" fill="none" stroke="url(#mg)" stroke-width="2.4" transform="rotate(-18 24 24)"/><circle cx="41" cy="16" r="2.2" fill="#fff"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#8f939c"/><stop offset="1" stop-color="#e6e7ea"/></linearGradient></defs></svg>
+      <span class="nl-word"><strong>NU</strong><small>LAUNCH</small></span>
     </a>
-    <nav class="p-nav" aria-label="Primary">
-      <a href="#cabinet">Games</a>
-      <a href="#cabinet" data-goto-filter="boom">Featured</a>
-      <a href="#boom">Boom Test</a>
-      <a href="#submit">Submit</a>
+    <nav class="nl-nav" aria-label="Primary">
+      <a href="#/" data-nav="discover">Discover</a>
+      <a href="#library-browser" data-nav="library">Library</a>
+      <a href="#mylist" data-nav="mylist">My list <b class="nl-count" id="nav-list-count" hidden>0</b></a>
+      <a href="#submit" data-nav="submit">Submit</a>
     </nav>
-    <div class="p-top-right">
-      <span class="p-catalog-pill" id="catalog-pill">— games</span>
-      <label class="p-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="portal-search" type="search" placeholder="Search the cabinet" aria-label="Search games"></label>
-      <button id="music" type="button" class="tool" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
-      <button id="launch-btn" type="button" class="btn-metal btn-metal-sm">LAUNCH ARCADE</button>
+    <button type="button" class="nl-search-btn" id="open-palette" aria-label="Search games" aria-keyshortcuts="/ Control+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search <span class="nl-search-count" id="catalog-pill">games</span></span>
+      <kbd>/</kbd>
+    </button>
+    <div class="nl-tools">
+      <button type="button" class="nl-icon" id="surprise" title="Surprise me — open a random game" aria-label="Open a random game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg>
+      </button>
+      <button id="music" type="button" class="nl-icon tool" aria-pressed="false" aria-label="Music" title="Music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </button>
+      <button id="enter" type="button" class="nl-btn nl-btn-steel nl-btn-sm" title="Fly into the 3D arcade cabinet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        <span>3D Arcade</span>
+      </button>
     </div>
   </header>
 
-  <main id="top" class="p-main">
-    <section class="p-bento" aria-label="Featured">
-      <article class="b-tile b-hero">
-        <canvas id="hero-3d" aria-hidden="true"></canvas>
-        <div class="b-hero-copy">
-          <h1>AI games,<br><span class="metal-text">machined</span><br>to be played.</h1>
-          <p class="b-sub">A precision launchpad for Three.js browser games. Every title below plays instantly — no downloads, no installs.</p></p>
-          <div class="b-actions">
-            <button id="enter" type="button" class="btn-metal btn-metal-lg"><span>ENTER THE CABINET</span></button>
-            <a class="btn-dark btn-metal-lg" href="#cabinet">BROWSE GAMES</a>
+  <main id="top" class="nl-main">
+    <!-- ============ DISCOVER ============ -->
+    <div id="home-view">
+      <section class="nl-spot" id="spotlight" aria-roledescription="carousel" aria-label="Featured games">
+        <div class="nl-spot-media" id="spot-media" aria-hidden="true"></div>
+        <div class="nl-spot-veil" aria-hidden="true"></div>
+        <div class="nl-spot-inner">
+          <div class="nl-spot-copy" id="spot-copy" aria-live="polite">
+            <p class="nl-kicker"><span class="nl-dot"></span><span id="spot-kicker">Featured</span></p>
+            <h1 id="spot-title">&nbsp;</h1>
+            <p class="nl-spot-sub" id="spot-sub"></p>
+            <p class="nl-spot-desc" id="spot-desc"></p>
+            <div class="nl-spot-tags" id="spot-tags"></div>
+            <div class="nl-spot-actions">
+              <button type="button" class="nl-btn nl-btn-play nl-btn-lg" id="spot-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play now</span></button>
+              <button type="button" class="nl-btn nl-btn-glass nl-btn-lg" id="spot-details">Game details</button>
+              <button type="button" class="nl-fav nl-fav-lg" id="spot-fav" aria-pressed="false" aria-label="Add to my list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+            </div>
           </div>
+          <div class="nl-spot-rail" id="spot-rail" role="tablist" aria-label="Choose a featured game"></div>
         </div>
-      </article>
+      </section>
 
-      <button type="button" class="b-tile b-game" id="bento-lead" aria-label="Play featured game"></button>
-      <button type="button" class="b-tile b-game" id="bento-second" aria-label="Play featured game"></button>
+      <section class="nl-band" id="continue-band" hidden aria-labelledby="continue-h">
+        <div class="nl-band-head"><h2 id="continue-h">Jump back in</h2><span class="nl-note">games you've played on this device</span>
+          <div class="nl-scroll-btns"><button type="button" class="nl-arrow" data-scroll="continue-row" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" class="nl-arrow" data-scroll="continue-row" data-dir="1" aria-label="Scroll right">›</button></div>
+        </div>
+        <div class="nl-row" id="continue-row"></div>
+      </section>
 
-      <article class="b-tile b-board">
-        <h2>Featured shelf</h2>
-        <ol id="board-list"></ol>
-      </article>
+      <section class="nl-band" aria-labelledby="picks-h">
+        <div class="nl-band-head"><h2 id="picks-h">Staff picks</h2><span class="nl-note">the most finished builds in the library</span>
+          <div class="nl-scroll-btns"><button type="button" class="nl-arrow" data-scroll="picks-row" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" class="nl-arrow" data-scroll="picks-row" data-dir="1" aria-label="Scroll right">›</button></div>
+        </div>
+        <div class="nl-row nl-row-tall" id="picks-row"></div>
+      </section>
 
-      <button type="button" class="b-tile b-game" id="bento-third" aria-label="Play featured game"></button>
+      <section class="nl-band" aria-labelledby="genres-h">
+        <div class="nl-band-head"><h2 id="genres-h">Browse by genre</h2></div>
+        <div class="nl-genres" id="genre-tiles"></div>
+      </section>
 
-      <article class="b-tile b-submit-cta">
-        <h2>Built something?</h2>
-        <p>Free to submit. Automatic QA, then a live boom test against real players.</p>
-        <a class="btn-metal" href="#submit">SUBMIT A GAME</a>
-      </article>
-    </section>
+      <section class="nl-band" id="mylist" aria-labelledby="mylist-h">
+        <div class="nl-band-head"><h2 id="mylist-h">My list</h2><span class="nl-note" id="mylist-note">saved on this device</span>
+          <div class="nl-scroll-btns"><button type="button" class="nl-arrow" data-scroll="mylist-row" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" class="nl-arrow" data-scroll="mylist-row" data-dir="1" aria-label="Scroll right">›</button></div>
+        </div>
+        <div class="nl-row" id="mylist-row"></div>
+        <p class="nl-empty-inline" id="mylist-empty">Tap the <span aria-hidden="true">♡</span> on any game to keep it here.</p>
+      </section>
 
-    <section class="p-section" id="cabinet">
-      <div class="p-sec-head">
-        <h2>The cabinet</h2>
-        <span class="p-sec-note" id="feed-note"></span>
-      </div>
-      <div class="p-dash">
-        <aside class="b-tile p-rail" aria-label="Dashboard filters">
-          <h3>Status</h3>
-          <button type="button" class="p-rail-item on" data-filter="all"><span>All games</span><b data-count="all">—</b></button>
-          <button type="button" class="p-rail-item" data-filter="boom"><span>Featured shelf</span><b data-count="boom">—</b></button>
-          <h3>Engines &amp; stacks</h3>
-          <ul class="p-engines" id="engine-list"></ul>
-          <p class="p-rail-note">Live counts from the catalog. Tap an engine to filter.</p>
-        </aside>
-        <div class="p-dash-main">
-          <div class="p-toolbar">
-            <label class="p-sort">Sort
+      <!-- ============ LIBRARY BROWSER ============ -->
+      <section class="nl-lib" id="library-browser" aria-labelledby="lib-h">
+        <div class="nl-lib-head">
+          <div>
+            <h2 id="lib-h">The library</h2>
+            <p class="nl-note" id="feed-note" role="status"></p>
+          </div>
+          <label class="nl-lib-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="portal-search" type="search" placeholder="Filter by title, genre, tag…" aria-label="Filter the library" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="nl-filterbar" id="filterbar">
+          <div class="nl-chips" id="genre-chips" role="toolbar" aria-label="Genre"></div>
+          <div class="nl-filter-right">
+            <div class="nl-seg" role="group" aria-label="Build status">
+              <button type="button" class="on" data-status="all">All</button>
+              <button type="button" data-status="playable">Released</button>
+              <button type="button" data-status="alpha">Early access</button>
+            </div>
+            <label class="nl-select">
+              <span class="sr-only">Sort</span>
               <select id="sort-select" aria-label="Sort games">
-                <option value="curated">Featured first</option>
-                <option value="az">A – Z</option>
-                <option value="newest">Newest</option>
-                <option value="engine">Engine</option>
+                <option value="curated">Recommended</option>
+                <option value="az">Title A–Z</option>
+                <option value="content">Biggest worlds</option>
+                <option value="mylist">My list first</option>
               </select>
             </label>
+            <div class="nl-seg nl-view" role="group" aria-label="Layout">
+              <button type="button" class="on" data-view="grid" aria-label="Grid view" title="Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+              <button type="button" data-view="list" aria-label="List view" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="5" height="4" rx="1"/><path d="M12 7h8"/><rect x="4" y="15" width="5" height="4" rx="1"/><path d="M12 17h8"/></svg></button>
+            </div>
           </div>
-          <div class="p-feed-grid" id="feed-grid"></div>
         </div>
-      </div>
-      <p class="p-empty" id="feed-empty" hidden>Nothing in the cabinet matches that search. Clear it — or submit the game you're looking for.</p>
-    </section>
+        <div class="nl-active" id="active-filters" hidden></div>
 
-    <section class="p-section" id="boom">
-      <div class="p-sec-head"><h2>Ship. Test. Boom.</h2><span class="p-sec-note">the launch pipeline</span></div>
-      <div class="p-steps">
-        <article class="b-tile p-step"><span class="p-step-n">01</span><h3>Ship a preview</h3><p>Upload a web build. The gate checks load size, boot errors, and input before your game is allowed in front of players.</p></article>
-        <article class="b-tile p-step"><span class="p-step-n">02</span><h3>Pass the boom test</h3><p>Every title faces live players in the feed. Hold attention and it earns the featured shelf — no pay-to-win, no editor favourites.</p></article>
-        <article class="b-tile p-step"><span class="p-step-n">03</span><h3>Keep 70%</h3><p>Submitting is free. When revenue switches on, creators keep 70% of net, paid monthly from $25. Non-exclusive by default — your game, your rules.</p></article>
-      </div>
-    </section>
+        <div class="nl-grid" id="feed-grid"></div>
+        <div class="nl-empty" id="feed-empty" hidden>
+          <strong>No games match that.</strong>
+          <span>Try a different word, or clear the filters.</span>
+          <button type="button" class="nl-btn nl-btn-glass" id="clear-filters">Clear filters</button>
+        </div>
+      </section>
 
-    <section class="p-section p-split" id="submit">
-      <div class="p-submit-copy">
-        <div class="p-sec-head"><h2>Submit a game</h2></div>
-        <p>Huge numbers of games are now built with AI assistance. NU Launch exists for the ones a human actually finished, tuned, and playtested. Pass the gate and your game joins the cabinet.</p>
-        <ul class="p-gate-list">
-          <li>Initial download under 20 MB</li>
-          <li>Boots clean — no console errors</li>
-          <li>Keyboard and touch input</li>
-          <li>No external requests at boot</li>
-        </ul>
-      </div>
-      <form id="submit-form" class="p-form b-tile">
-        <label>Game title<input name="title" required maxlength="60" placeholder="e.g. Neon Driftline" autocomplete="off"></label>
-        <label>Genre<select name="genre"><option>Arcade</option><option>Action</option><option>Racing</option><option>Puzzle</option><option>RPG</option><option>Horror</option><option>Other</option></select></label>
-        <label>Play URL (optional)<input name="url" type="url" placeholder="https://your-game.example" autocomplete="off"></label>
-        <label class="p-check"><input type="checkbox" name="ai" required> AI-assisted, and I tested this build end to end</label>
-        <button type="submit" class="btn-metal btn-metal-lg">RUN THE QA GATE</button>
-        <ul class="p-qa" id="qa-list" hidden>
-          <li>Build loads with no errors</li>
-          <li>Initial download under 20 MB</li>
-          <li>Keyboard + touch input present</li>
-          <li>No external requests at boot</li>
-        </ul>
-        <p class="p-small" id="submit-status" role="status"></p>
-      </form>
-    </section>
-<section id="game-view" class="gv-section" hidden aria-label="Game page">
-      <button id="gv-back" type="button" class="pl-btn gv-back">← ALL GAMES</button>
-      <div class="gv-head">
-        <h2 id="gv-title"></h2>
-        <p id="gv-subtitle" class="gv-sub"></p>
-        <p id="gv-meta" class="gv-meta"></p>
-        <div id="gv-tags" class="gv-tags"></div>
-      </div>
-      <div class="gv-stage b-tile" id="gv-stage">
-        <div class="gv-poster" id="gv-poster"></div>
-        <button id="gv-play" type="button" class="btn-metal gv-playbig">▶ PLAY</button>
-        <iframe id="gv-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-modals allow-top-navigation-by-user-activation" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
-        <div class="gv-stage-actions" id="gv-stage-actions" hidden>
-          <button id="gv-stop" type="button" class="pl-btn">STOP</button>
-          <button id="gv-full" type="button" class="pl-btn">FULLSCREEN</button>
-          <a id="gv-external-stage" class="pl-btn" target="_blank" rel="noopener">OPEN ORIGINAL ↗</a>
+      <!-- ============ SUBMIT ============ -->
+      <section class="nl-submit" id="submit" aria-labelledby="submit-h">
+        <div class="nl-submit-copy">
+          <p class="nl-kicker"><span class="nl-dot"></span>For creators</p>
+          <h2 id="submit-h">Built something?<br><span class="nl-metal">Ship it here.</span></h2>
+          <p>Lots of games are built with AI help now. NU Launch is for the ones a human actually finished, tuned and playtested.</p>
+          <ol class="nl-steps">
+            <li><b>Ship a preview</b><span>Upload a web build. The gate checks load size, boot errors and input before players see it.</span></li>
+            <li><b>Pass the boom test</b><span>Every title faces real players. Hold their attention and it earns the featured shelf.</span></li>
+            <li><b>Keep 70%</b><span>Submitting is free. When revenue switches on, creators keep 70% of net. Non-exclusive.</span></li>
+          </ol>
         </div>
-      </div>
-      <p id="gv-note" class="gv-note"></p>
-      <div class="gv-actions">
-        <a id="gv-external" class="btn-metal" target="_blank" rel="noopener">OPEN ORIGINAL SITE ↗</a>
-        <button id="gv-share" type="button" class="btn-dark">COPY LINK</button>
-        <button id="gv-arcade" type="button" class="btn-dark">OPEN IN CABINET</button>
-      </div>
-      <div class="gv-cols">
-        <div class="gv-desc-wrap">
-          <h3>About</h3>
-          <p id="gv-desc"></p>
-          <div id="gv-provenance" class="gv-prov"></div>
+        <form id="submit-form" class="nl-form">
+          <h3>Run the QA gate</h3>
+          <label>Game title<input name="title" required maxlength="60" placeholder="e.g. Neon Driftline" autocomplete="off"></label>
+          <div class="nl-form-row">
+            <label>Genre<select name="genre"><option>Arcade</option><option>Action</option><option>Shooter</option><option>Racing</option><option>Puzzle</option><option>RPG</option><option>Horror</option><option>Other</option></select></label>
+            <label>Play URL<input name="url" type="url" placeholder="https://your-game.example" autocomplete="off"></label>
+          </div>
+          <label class="nl-check"><input type="checkbox" name="ai" required><span>AI-assisted, and I tested this build end to end</span></label>
+          <button type="submit" class="nl-btn nl-btn-steel nl-btn-lg">Run the gate</button>
+          <ul class="nl-qa" id="qa-list" hidden>
+            <li>Build loads with no errors</li>
+            <li>Initial download under 20 MB</li>
+            <li>Keyboard + touch input present</li>
+            <li>No external requests at boot</li>
+          </ul>
+          <p class="nl-small" id="submit-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- ============ GAME PAGE ============ -->
+    <section id="game-view" class="gv" hidden aria-label="Game page">
+      <div class="gv-backdrop" id="gv-backdrop" aria-hidden="true"></div>
+      <div class="gv-wrap">
+        <nav class="gv-crumbs" aria-label="Breadcrumb">
+          <button id="gv-back" type="button" class="gv-backbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
+          <span aria-hidden="true">/</span><span id="gv-crumb-genre"></span>
+        </nav>
+        <div class="gv-layout">
+          <div class="gv-maincol">
+            <div class="gv-stage" id="gv-stage">
+              <div class="gv-poster" id="gv-poster"></div>
+              <button id="gv-play" type="button" class="gv-playbig"><span class="gv-playring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="gv-playlabel" id="gv-playlabel">Play in browser</span></button>
+              <iframe id="gv-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-modals allow-top-navigation-by-user-activation" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+              <div class="gv-stage-actions" id="gv-stage-actions" hidden>
+                <button id="gv-stop" type="button" class="gv-chipbtn">Stop <kbd>Esc</kbd></button>
+                <button id="gv-full" type="button" class="gv-chipbtn">Fullscreen</button>
+                <a id="gv-external-stage" class="gv-chipbtn" target="_blank" rel="noopener">New tab ↗</a>
+              </div>
+            </div>
+            <p id="gv-note" class="gv-note"></p>
+
+            <div class="gv-about">
+              <h2 class="gv-h">About this game</h2>
+              <p id="gv-desc"></p>
+              <div class="gv-facts" id="gv-facts"></div>
+              <div id="gv-provenance" class="gv-prov"></div>
+            </div>
+          </div>
+
+          <aside class="gv-side">
+            <div class="gv-card">
+              <p class="gv-meta" id="gv-meta"></p>
+              <h1 id="gv-title"></h1>
+              <p id="gv-subtitle" class="gv-sub"></p>
+              <div id="gv-tags" class="gv-tags"></div>
+              <button type="button" class="nl-btn nl-btn-play nl-btn-lg gv-cta" id="gv-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play now — free</span></button>
+              <div class="gv-mini">
+                <button type="button" class="nl-btn nl-btn-glass" id="gv-fav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span>Add to list</span></button>
+                <button id="gv-share" type="button" class="nl-btn nl-btn-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>
+              </div>
+              <ul class="gv-points">
+                <li>Runs in your browser — nothing to install</li>
+                <li>No account needed</li>
+                <li id="gv-input-hint">Keyboard &amp; mouse</li>
+              </ul>
+              <div class="gv-links">
+                <a id="gv-external" target="_blank" rel="noopener">Open original site ↗</a>
+                <button id="gv-arcade" type="button">Open in 3D arcade</button>
+              </div>
+            </div>
+            <div class="gv-card gv-score" id="gv-score"></div>
+          </aside>
         </div>
-        <aside class="b-tile gv-score" id="gv-score"></aside>
+
+        <section class="gv-more" aria-labelledby="gv-rel-h">
+          <div class="nl-band-head"><h2 id="gv-rel-h">More like this</h2></div>
+          <div class="nl-row" id="gv-related"></div>
+        </section>
       </div>
-      <h3 class="gv-rel-head">Keep playing</h3>
-      <div class="gv-related" id="gv-related"></div>
     </section>
   </main>
 
-  <footer class="p-foot">
-    <p class="ld-text" role="status"></p>
-    <p class="p-fine">NU Launch — a machined cabinet for AI-built browser games. Draft build: submissions are stored locally until creator accounts launch.</p>
+  <footer class="nl-foot">
+    <div class="nl-foot-in">
+      <a class="nl-brand" href="#/" aria-label="NU Launch home"><span class="nl-word"><strong>NU</strong><small>LAUNCH</small></span></a>
+      <p>A library of finished browser games built with AI help. Every title is tested live before it lands here.</p>
+      <p class="ld-text" role="status"></p>
+      <p class="nl-fine">Draft build: submissions and your list are stored in this browser until creator accounts launch.</p>
+    </div>
   </footer>
 </div>
+
+<!-- command palette -->
+<div class="nl-pal" id="palette" hidden>
+  <div class="nl-pal-scrim" data-close-palette></div>
+  <div class="nl-pal-box" role="dialog" aria-modal="true" aria-label="Search games">
+    <div class="nl-pal-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="pal-input" type="text" placeholder="Search games, genres, tags…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="nl-pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
+    <div class="nl-pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+<div class="nl-toast" id="toast" role="status" aria-live="polite"></div>
 
 <div id="app" hidden></div>
 <section id="library" class="sr-only" aria-label="All games"><h2>All games</h2><ul id="lib-list"></ul></section>
 <noscript><style>#landing,#stage{display:none}#library{position:static;width:auto;height:auto;clip:auto;padding:24px}</style></noscript>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script type="module" src="arcade/main.js"></script>
-<script type="module" src="arcade/hero3d.js"></script>
 <script type="module" src="arcade/portal.js"></script>
 </body>
 </html>
