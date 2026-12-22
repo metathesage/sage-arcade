@@ -172,5 +172,35 @@
     "url": "https://sage-arrakis.aoxmetatron.workers.dev",
     "status": "deployed",
     "httpStatus": 200
+  },
+  "ten-moons": {
+    "worker": "sage-ten-moons",
+    "url": "https://sage-ten-moons.aoxmetatron.workers.dev/",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "oxblood": {
+    "worker": "sage-oxblood",
+    "url": "https://sage-oxblood.aoxmetatron.workers.dev/",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "marble-hall": {
+    "worker": "sage-marble-hall",
+    "url": "https://sage-marble-hall.aoxmetatron.workers.dev/",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "celestial-reach": {
+    "worker": "sage-celestial-reach",
+    "url": "https://sage-celestial-reach.aoxmetatron.workers.dev/",
+    "status": "deployed",
+    "httpStatus": 200
+  },
+  "winter-collection": {
+    "worker": "sage-winter-collection",
+    "url": "https://sage-winter-collection.aoxmetatron.workers.dev/",
+    "status": "deployed",
+    "httpStatus": 200
   }
 }

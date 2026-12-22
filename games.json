@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24 22:20",
+  "generated": "2026-12-22 16:06",
   "games": [
     {
       "id": "nulight",
@@ -1971,6 +1971,243 @@
         "tooling": 12,
         "overall": 12
       }
+    },
+    {
+      "id": "ten-moons",
+      "title": "TEN MOONS",
+      "subtitle": "Ink & Cel Moon-Hunting FPS",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Ten Moons",
+      "status": "playable",
+      "kind": "web",
+      "raw": true,
+      "tags": [
+        "FPS",
+        "Roguelite",
+        "Story"
+      ],
+      "desc": "Ten moons rise over a snowbound shrine and nine are lying. Fight yokai for moonsilver, then shoot the false moons down: each one is a Fate card with a gift and a price. Three bosses, seven operators, two endings, full Xbox pad support.",
+      "size_bytes": 11256699,
+      "file_count": 62,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/ten-moons.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 23,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.46,
+        "high": 2.99,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 82,
+        "systems": 82,
+        "content": 74,
+        "polish": 82,
+        "tooling": 72,
+        "overall": 78
+      },
+      "port": 8933
+    },
+    {
+      "id": "oxblood",
+      "title": "OXBLOOD",
+      "subtitle": "One Ox, Ten Thousand Porcelain Soldiers",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Oxblood",
+      "status": "playable",
+      "kind": "web",
+      "raw": true,
+      "tags": [
+        "Horde",
+        "Roguelite",
+        "Action"
+      ],
+      "desc": "Play Beko, an ox-horned girl with a temple bell for a hammer, and break an army of exactly ten thousand porcelain soldiers on a giant painted plate. Three bosses, glaze upgrades and fusions, two endings. Pad, keyboard or touch.",
+      "size_bytes": 2821571,
+      "file_count": 19,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/oxblood.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 84,
+        "systems": 78,
+        "content": 72,
+        "polish": 86,
+        "tooling": 65,
+        "overall": 77
+      },
+      "port": 8934
+    },
+    {
+      "id": "marble-hall",
+      "title": "MARBLE HALL .50",
+      "subtitle": "First-Person Reload Lab",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Marble Hall",
+      "status": "playable",
+      "kind": "web",
+      "raw": true,
+      "tags": [
+        "FPS",
+        "Firing Range"
+      ],
+      "desc": "A .50 pistol reload lab in a white marble sculpture hall. Shoot plaster casts, run five kinds of reload, then replay any of them in study mode: orbit it, step it frame by frame, or take the pistol apart.",
+      "size_bytes": 13027089,
+      "file_count": 29,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/marble-hall.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 17,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.34,
+        "high": 2.21,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 76,
+        "systems": 74,
+        "content": 48,
+        "polish": 88,
+        "tooling": 68,
+        "overall": 71
+      },
+      "port": 8935
+    },
+    {
+      "id": "nu-light-labs",
+      "title": "NU LIGHT LABS",
+      "subtitle": "TL-9 Tilly // Cel-Shaded Shooter",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Nu Light Labs v63",
+      "status": "playable",
+      "kind": "web",
+      "url": "https://nulight-labs.aoxmetatron.workers.dev/",
+      "tags": [
+        "FPS",
+        "Horde",
+        "Story"
+      ],
+      "desc": "The cel-shaded shooter behind NU LIGHT: a firing range, horde nights, Frostbloom valley, Host Match, the painted Fate Deck, a story campaign and Lantern Dawn, ten minutes to hold the line until sunrise.",
+      "size_bytes": 20760127,
+      "file_count": 149,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/nu-light-labs.jpg",
+      "assets": {
+        "models3d": 39,
+        "images": 22,
+        "audio": 81
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 16.19,
+        "high": 71.08,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 88,
+        "systems": 86,
+        "content": 86,
+        "polish": 84,
+        "tooling": 80,
+        "overall": 85
+      },
+      "port": 8936
+    },
+    {
+      "id": "celestial-reach",
+      "title": "CELESTIAL REACH",
+      "subtitle": "NU LIGHT Arena Walkthrough",
+      "engine": "Three.js",
+      "path": null,
+      "status": "alpha",
+      "kind": "web-single",
+      "single_file": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Celestial Reach/index.html",
+      "tags": [
+        "Arena",
+        "Procedural"
+      ],
+      "desc": "A floating NU LIGHT arena under a ringed moon. Orbit the whole map, then drop in and run its bridges between Zenith Tower, Frostspire and the Lunar Gardens. A map to explore, no combat yet.",
+      "size_bytes": 35733,
+      "file_count": 1,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/celestial-reach.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 58,
+        "systems": 40,
+        "content": 45,
+        "polish": 84,
+        "tooling": 50,
+        "overall": 55
+      },
+      "port": 8937
+    },
+    {
+      "id": "winter-collection",
+      "title": "WINTER COLLECTION",
+      "subtitle": "Snow Bestiary & Ice Armory",
+      "engine": "Three.js",
+      "path": "C:\\Users\\young/Desktop/ALCYONE INDUSTRIES/Games/Winter Collection",
+      "status": "playable",
+      "kind": "web",
+      "raw": true,
+      "tags": [
+        "Garden",
+        "Showcase"
+      ],
+      "desc": "An interactive 3D gallery of TL-9's winter creatures and ice weapons. Turn each one, play its moves and read how it fights, from the nine-tailed Frostfang Fox to the Frostbound sniper. A viewer, not a match.",
+      "size_bytes": 881870,
+      "file_count": 2,
+      "thumb": "C:/Users/young/SAGE-ARCADE/web/thumbs/winter-collection.jpg",
+      "assets": {
+        "models3d": 0,
+        "images": 0,
+        "audio": 0
+      },
+      "models_detected": [],
+      "api_cost_est": {
+        "low": 0.0,
+        "high": 0.0,
+        "note": "Asset-generation only (images/3D/audio). Upper bound counts pack & reference art too. LLM coding/subscriptions not measurable offline \u2014 excluded."
+      },
+      "year": "2026",
+      "scorecard": {
+        "playability": 60,
+        "systems": 50,
+        "content": 70,
+        "polish": 82,
+        "tooling": 55,
+        "overall": 63
+      },
+      "port": 8938
     }
   ]
 }

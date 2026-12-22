@@ -14,6 +14,7 @@ HOME = r"C:\Users\young"
 SAGEGAMES = os.path.join(HOME, r"OneDrive\Documents\Desktop\GAME D3V\GAMES\SAGEGAMES")
 D3V = os.path.join(HOME, r"OneDrive\Documents\Desktop\GAME D3V")
 DESK = os.path.join(HOME, r"OneDrive\Documents\Desktop")
+ALCYONE = os.path.join(HOME, "Desktop", "ALCYONE INDUSTRIES", "Games")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _wa = os.path.join(D3V, "GAMES", "halo-waifu-arena")
 _cands = [os.path.join(_wa, "halo-waifu-unity-webgl", "Build", "WebGL"), os.path.join(_wa, "halo-waifu-unity", "Build", "WebGL")]
@@ -275,6 +276,38 @@ GAMES = [
          tags=["Survival","UE5"],
          score=(12,12,12,10,12),
          desc="Early survival prototype, no maps yet. Dormant: UE 5.8 removed 2026-11-23."),
+    # --- Alcyone Industries folder, added 2026-12-22. raw=True: host_games copies every file (Marble Hall loads .txt data)
+    dict(id="ten-moons", title="TEN MOONS", subtitle="Ink & Cel Moon-Hunting FPS", engine="Three.js",
+         path=os.path.join(ALCYONE, "Ten Moons"), status="playable", kind="web", raw=True,
+         tags=["FPS","Roguelite","Story"],
+         score=(82,82,74,82,72),
+         desc="Ten moons rise over a snowbound shrine and nine are lying. Fight yokai for moonsilver, then shoot the false moons down: each one is a Fate card with a gift and a price. Three bosses, seven operators, two endings, full Xbox pad support."),
+    dict(id="oxblood", title="OXBLOOD", subtitle="One Ox, Ten Thousand Porcelain Soldiers", engine="Three.js",
+         path=os.path.join(ALCYONE, "Oxblood"), status="playable", kind="web", raw=True,
+         tags=["Horde","Roguelite","Action"],
+         score=(84,78,72,86,65),
+         desc="Play Beko, an ox-horned girl with a temple bell for a hammer, and break an army of exactly ten thousand porcelain soldiers on a giant painted plate. Three bosses, glaze upgrades and fusions, two endings. Pad, keyboard or touch."),
+    dict(id="marble-hall", title="MARBLE HALL .50", subtitle="First-Person Reload Lab", engine="Three.js",
+         path=os.path.join(ALCYONE, "Marble Hall"), status="playable", kind="web", raw=True,
+         tags=["FPS","Firing Range"],
+         score=(76,74,48,88,68),
+         desc="A .50 pistol reload lab in a white marble sculpture hall. Shoot plaster casts, run five kinds of reload, then replay any of them in study mode: orbit it, step it frame by frame, or take the pistol apart."),
+    dict(id="nu-light-labs", title="NU LIGHT LABS", subtitle="TL-9 Tilly // Cel-Shaded Shooter", engine="Three.js",
+         path=os.path.join(ALCYONE, "Nu Light Labs v63"), status="playable", kind="web", url="https://nulight-labs.aoxmetatron.workers.dev/",
+         tags=["FPS","Horde","Story"],
+         score=(88,86,86,84,80),
+         desc="The cel-shaded shooter behind NU LIGHT: a firing range, horde nights, Frostbloom valley, Host Match, the painted Fate Deck, a story campaign and Lantern Dawn, ten minutes to hold the line until sunrise."),
+    dict(id="celestial-reach", title="CELESTIAL REACH", subtitle="NU LIGHT Arena Walkthrough", engine="Three.js",
+         path=None, scan_path=os.path.join(ALCYONE, "Celestial Reach"), status="alpha", kind="web-single",
+         single_file=os.path.join(ALCYONE, "Celestial Reach", "index.html"),
+         tags=["Arena","Procedural"],
+         score=(58,40,45,84,50),
+         desc="A floating NU LIGHT arena under a ringed moon. Orbit the whole map, then drop in and run its bridges between Zenith Tower, Frostspire and the Lunar Gardens. A map to explore, no combat yet."),
+    dict(id="winter-collection", title="WINTER COLLECTION", subtitle="Snow Bestiary & Ice Armory", engine="Three.js",
+         path=os.path.join(ALCYONE, "Winter Collection"), status="playable", kind="web", raw=True,
+         tags=["Garden","Showcase"],
+         score=(60,50,70,82,55),
+         desc="An interactive 3D gallery of TL-9's winter creatures and ice weapons. Turn each one, play its moves and read how it fights, from the nine-tailed Frostfang Fox to the Frostbound sniper. A viewer, not a match."),
 ]
 
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
@@ -295,7 +328,7 @@ MODEL_PATTERNS = [
     (r"sdxl|stable[-_ ]?diffusion|sd_xl", "Stable Diffusion"),
     (r"flux", "FLUX"),
     (r"midjourney|mj_", "Midjourney"),
-    (r"suno|udio", "Suno/Udio"),
+    (r"suno|(?<!a)udio", "Suno/Udio"),
     (r"elevenlabs", "ElevenLabs"),
 ]
 COST_IMAGE = (0.02, 0.13)

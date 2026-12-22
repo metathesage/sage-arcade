@@ -27,10 +27,7 @@
     "url": "https://sage-dead-girl-walking.aoxmetatron.workers.dev/"
   },
   "yuuka-arena": {
-    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/",
-    "files": 5,
-    "bytes": 1161810,
-    "compressedBytes": 1161810
+    "url": "https://sage-yuuka-arena.aoxmetatron.workers.dev/"
   },
   "goodneighbor": {
     "url": "https://sage-goodneighbor.aoxmetatron.workers.dev/"
@@ -84,15 +81,42 @@
     "url": "https://sage-daybreak-plaza.aoxmetatron.workers.dev/"
   },
   "waifu-arena-halo": {
-    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/",
-    "files": 419,
-    "bytes": 2014297871,
-    "compressedBytes": 1056648856
+    "url": "https://sage-waifu-arena-halo.aoxmetatron.workers.dev/"
   },
   "waifu-arena-unity": {
     "url": "https://sage-waifu-arena-unity.aoxmetatron.workers.dev/"
   },
   "arrakis": {
     "url": "https://sage-arrakis.aoxmetatron.workers.dev/"
+  },
+  "ten-moons": {
+    "url": "https://sage-ten-moons.aoxmetatron.workers.dev/",
+    "files": 62,
+    "bytes": 11256699,
+    "compressedBytes": 11256699
+  },
+  "oxblood": {
+    "url": "https://sage-oxblood.aoxmetatron.workers.dev/",
+    "files": 19,
+    "bytes": 2821571,
+    "compressedBytes": 2821571
+  },
+  "marble-hall": {
+    "url": "https://sage-marble-hall.aoxmetatron.workers.dev/",
+    "files": 29,
+    "bytes": 13027089,
+    "compressedBytes": 13027089
+  },
+  "celestial-reach": {
+    "url": "https://sage-celestial-reach.aoxmetatron.workers.dev/",
+    "files": 1,
+    "bytes": 35733,
+    "compressedBytes": 35733
+  },
+  "winter-collection": {
+    "url": "https://sage-winter-collection.aoxmetatron.workers.dev/",
+    "files": 2,
+    "bytes": 881870,
+    "compressedBytes": 881870
   }
 }

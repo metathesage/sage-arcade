@@ -21,15 +21,15 @@ function sourceFor(game) {
   return existsSync(path.join(dist, 'index.html')) ? dist : game.path;
 }
 
-function copyFiltered(source, destination) {
+function copyFiltered(source, destination, raw = false) {   // raw: ship every file (self-contained builds whose data is .txt)
   if (!existsSync(source)) throw new Error(`Missing source: ${source}`);
   for (const entry of readdirSync(source, { withFileTypes: true })) {
-    if (skipDirs.has(entry.name) || skipFiles.test(entry.name)) continue;
+    if (!raw && (skipDirs.has(entry.name) || skipFiles.test(entry.name))) continue;
     const input = path.join(source, entry.name);
     const output = path.join(destination, entry.name);
     if (entry.isDirectory()) {
       mkdirSync(output, { recursive: true });
-      copyFiltered(input, output);
+      copyFiltered(input, output, raw);
     } else {
       cpSync(input, output);
     }
@@ -164,7 +164,7 @@ function prepare(game) {
     cpSync(game.single_file, path.join(destination, 'index.html'));
   } else {
     const source = sourceFor(game);
-    copyFiltered(source, destination);
+    copyFiltered(source, destination, game.raw);
     fixAssetCase(destination);
     stageNodeModules(source, destination);
   }
@@ -191,7 +191,7 @@ function prepare(game) {
 }
 
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.split('=')[1]?.split(',');
-const allTargets = games.filter((game) => game.kind.startsWith('web') && !['nulight', 'frostline', 'noir-last-stand'].includes(game.id));
+const allTargets = games.filter((game) => game.kind.startsWith('web') && !['nulight', 'frostline', 'noir-last-stand', 'nu-light-labs'].includes(game.id));
 const targets = only ? allTargets.filter((game) => only.includes(game.id)) : allTargets;
 const manifest = {
   'noir-last-stand': { url: 'https://spooky-waifu-last-stand.aoxmetatron.workers.dev/' },

@@ -24,7 +24,7 @@ if (fs.existsSync(path.join(root, 'hosting', 'verification.json'))) {
 }
 // thumbs: the local server reads g.thumb (an absolute path); the public build ships only a flag and a /thumb/<id> rewrite
 const rewrites = [];
-const clean = list.map(({ path: _p, port: _q, launch: _l, single_file: _s, thumb, ...g }) => {
+const clean = list.map(({ path: _p, port: _q, launch: _l, single_file: _s, raw: _r, thumb, ...g }) => {
   let has = false;
   if (thumb) { const base = String(thumb).split(/[\\/]/).pop(); if (fs.existsSync(path.join(out, 'thumbs', base))) { rewrites.push(`/thumb/${g.id} /thumbs/${base} 200`); has = true; } }
   let url = hosted[g.id]?.url || g.url;
